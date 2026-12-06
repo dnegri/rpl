@@ -93,6 +93,9 @@
   .body > :has(+ .ref) { margin-bottom: 18px; }
   .body > .ref { margin-top: auto; flex: none; height: 64px; overflow: hidden; font-size: 14.5px; display: flex; align-items: center; }
   .frame.ph { display: flex; align-items: center; justify-content: center; background: var(--faint); color: var(--muted); font-size: 18px; text-align: center; padding: 24px; }
+  .flow.math .node { padding: 14px 18px; }
+  .flow.math .node .eq { font-size: 23px; margin-top: 8px; white-space: nowrap; }
+  .flow.math .node .d { margin-top: 6px; }
 </style>
 </head>
 <body data-foot="KINGS · RPL &nbsp;|&nbsp; CROMA/SPHINCS key features · Day 2, Dec 17, 2026">
@@ -135,21 +138,25 @@
   </div>
 </section>
 
-<!-- 2 · CROMA methods · CROMA flow -->
-<section class="slide" data-title="CROMA flow">
-  <div class="hdr"><h2>CROMA: how one calculation runs</h2><span class="sec">2 · CROMA methods</span></div>
+<!-- 2 · CROMA methods · MOC theory -->
+<section class="slide" data-title="MOC theory">
+  <div class="hdr"><h2>CROMA: MOC turns the transport PDE into ODEs along rays</h2><span class="sec">2 · CROMA methods</span></div>
   <div class="body">
-    <div class="row" style="flex:1">
-      <figure class="fr col" style="flex:1.55"><div class="frame"><img src="assets/methods/flow_croma.png" alt=""></div></figure>
-      <div class="col" style="flex:0.75;justify-content:center">
-        <table class="t cmp"><tr><th>Piece</th><th>Role</th></tr>
-          <tr><td>MOC</td><td>transport accuracy in every region</td></tr>
-          <tr class="pick"><td>CMFD</td><td>global flux shape and k with few unknowns; D̂ keeps the MOC answer</td></tr>
-          <tr><td>CMR</td><td>one-group rebalance that speeds up the CMFD iterations</td></tr>
-          <tr><td>1-D axial</td><td>couples the planes in 3-D</td></tr>
-          <tr><td>CRAM</td><td>burns every region between states</td></tr></table>
-      </div>
+    <div class="flow math">
+      <div class="node"><div class="t">1 · A PDE in x, y, z</div>
+        <div class="eq">Ω<sub>x</sub>∂ψ/∂x + Ω<sub>y</sub>∂ψ/∂y + Ω<sub>z</sub>∂ψ/∂z + Σ<sub>t</sub>ψ = Q</div>
+        <div class="d">three derivatives mixed: a spatial mesh would be needed</div></div>
+      <div class="arr">→</div>
+      <div class="node on"><div class="t">2 · Follow the neutron</div>
+        <div class="eq">dψ/ds = Ω·∇ψ &nbsp;⇒&nbsp; dψ/ds + Σ<sub>t</sub>ψ = Q</div>
+        <div class="d">on the line r(s) = r<sub>0</sub> + sΩ, the chain rule gives dx/ds = Ω<sub>x</sub>, …: one ODE in s</div></div>
+      <div class="arr">→</div>
+      <div class="node"><div class="t">3 · Exact on each segment</div>
+        <div class="eq">ψ<sub>out</sub> = ψ<sub>in</sub>e<sup>−Σ<sub>t</sub>ℓ</sup> + (Q/Σ<sub>t</sub>)(1 − e<sup>−Σ<sub>t</sub>ℓ</sup>)</div>
+        <div class="d">flat Σ<sub>t</sub>, Q over length ℓ; 2-D MOC uses ℓ = ℓ<sub>xy</sub> / sin θ per polar angle θ</div></div>
     </div>
+    <figure class="fr mt" style="flex:1"><div class="frame"><img src="assets/methods/moc_characteristics.png" alt=""></div>
+      <figcaption>The lines r<sub>0</sub> + sΩ are the characteristics: a∂u/∂x + b∂u/∂y = c becomes du/ds = c along dx/ds = a, dy/ds = b. For transport (a, b) = (Ω<sub>x</sub>, Ω<sub>y</sub>) is constant, so the characteristics are straight rays. Σ<sub>t</sub> and Q in the plot are illustrative.</figcaption></figure>
   </div>
 </section>
 
@@ -210,8 +217,8 @@
   <div class="hdr"><h2>CROMA: 2D/1D for 3-D cores</h2><span class="sec">2 · CROMA methods</span></div>
   <div class="body">
     <div class="row" style="flex:1">
-      <div class="col" style="flex:1">
-        <figure class="fr" style="flex:1"><div class="frame"><img src="assets/charts/croma_2d1d_schematic.png" alt=""></div></figure>
+      <div class="col" style="flex:1.95">
+        <figure class="fr" style="flex:1"><div class="frame"><img src="assets/methods/croma_2d1d_iso.png" alt=""></div></figure>
         <table class="t cmp mt"><tr><th>3-D approach</th><th>Radial</th><th>Axial</th><th>Cost</th></tr>
           <tr><td>Full 3-D MOC</td><td>3-D rays</td><td>3-D rays</td><td>very high</td></tr>
           <tr class="pick"><td>2D/1D ✓</td><td>2-D MOC per plane</td><td>1-D per pin column</td><td>≈ planes × 2-D</td></tr></table>
@@ -274,45 +281,25 @@
 
 <!-- 2 · CROMA methods · Depletion -->
 <section class="slide" data-title="Depletion">
-  <div class="hdr"><h2>CROMA: depletion by CRAM on the full chain</h2><span class="sec">2 · CROMA methods</span></div>
+  <div class="hdr"><h2>CROMA: depletion on the whole chain, accurate over long steps</h2><span class="sec">2 · CROMA methods</span></div>
   <div class="body">
-    <div class="row" style="flex:1">
-      <figure class="fr col" style="flex:0.72"><div class="frame"><img src="assets/methods/depletion_methods_v.png" alt=""></div></figure>
-      <div class="col" style="flex:1.28;justify-content:center">
-        <table class="t cmp"><tr><th>Solver</th><th>Idea</th><th>Weak point</th><th>Where</th></tr>
-          <tr><td>Linear chains</td><td>Bateman sums along straight chains</td><td>loops cut; near-equal rates cancel</td><td>SPHINCS option</td></tr>
-          <tr><td>Krylov + Taylor</td><td>exp of a small Arnoldi matrix</td><td>stiffest rows set aside; I-135, Sm-149 oscillate on long chains</td><td>SPHINCS default (39 nuclides)</td></tr>
-          <tr class="pick"><td>CRAM-16 ✓</td><td>e<sup>AΔt</sup> ≈ α<sub>0</sub> + 2Re Σ α<sub>k</sub>(AΔt − θ<sub>k</sub>I)<sup>−1</sup></td><td>error ~10<sup>−15</sup> on the whole negative axis</td><td>CROMA, 295 nuclides: ≤ 0.8 pcm vs the full 1444</td></tr></table>
+    <figure class="fr" style="flex:1"><div class="frame"><img src="assets/methods/depletion_chains.png" alt=""></div></figure>
+    <div class="row mt" style="gap:28px">
+      <div class="col" style="flex:1">
+        <table class="t cmp tight2"><tr><th>Solver</th><th>Chain</th><th>Where</th></tr>
+          <tr><td>Linear chains</td><td>cut into straight chains; loops cut</td><td>SPHINCS option</td></tr>
+          <tr><td>Krylov + Taylor</td><td>as it is; stiffest rows set aside, I-135 and Sm-149 oscillate</td><td>SPHINCS default, 39 nuclides</td></tr>
+          <tr class="pick"><td>CRAM-16 ✓</td><td>as it is; error ~10<sup>−15</sup> on the negative axis</td><td>CROMA, 295 nuclides: ≤ 0.8 pcm vs full 1444</td></tr></table>
+      </div>
+      <div class="col" style="flex:1">
+        <table class="t cmp tight2"><tr><th>Gd lattice, 1000 MWd/tU steps</th><th>What it does</th><th class="num">k at 4000</th></tr>
+          <tr><td><code>pc</code> (default)</td><td>rates held constant in the step</td><td class="num">−1000 pcm</td></tr>
+          <tr class="pick"><td><code>gd_treatment: quadratic</code></td><td>Gd rates follow N(Gd155 + Gd157)</td><td class="num">+27 pcm</td></tr>
+          <tr class="pick"><td><code>integrator: qeqi</code></td><td>rates follow past transports, 10 sub-steps</td><td class="num">−50 pcm</td></tr>
+          <tr class="pick"><td><code>type: semi</code> + both</td><td>one transport per step</td><td class="num">−291 pcm</td></tr></table>
       </div>
     </div>
-    <p class="ref"><b>Reference</b>for ≤ 0.8 pcm, CROMA with the full 1444-nuclide ENDF/B-VII.1 chain, same binary and decks: 9 assembly depletions (APR1400, i-SMR, YGN3), 215 states.</p>
-  </div>
-</section>
-
-<!-- 2 · CROMA methods · Depletion integrators -->
-<section class="slide" data-title="Depletion integrators">
-  <div class="hdr"><h2>CROMA: depletion integrators for long steps</h2><span class="sec">2 · CROMA methods</span></div>
-  <div class="body">
-    <figure class="fr" style="height:270px"><div class="frame"><img src="assets/functions/depl_integrators.png" alt=""></div></figure>
-    <div class="row mt" style="flex:1;gap:28px">
-      <div class="col" style="flex:1.25">
-        <table class="t cmp tight2"><tr><th>Option</th><th>What it does</th><th>Use when</th></tr>
-          <tr><td><code>type: full · semi</code></td><td>two solves per step (end state reported) or one</td><td>production · scoping, core follow</td></tr>
-          <tr><td><code>corrector_min_step</code></td><td>short steps take one solve until 0.5 GWd/MTU has burned</td><td>automatic; about half the time</td></tr>
-          <tr class="pick"><td><code>integrator: pc · leqi · qeqi</code></td><td>rates constant, or a polynomial in time through past transports</td><td>long steps</td></tr>
-          <tr class="pick"><td><code>gd_treatment: quadratic</code></td><td>Gd rates follow N(Gd155+Gd157) through the step; no extra solve</td><td>gadolinia, long steps</td></tr>
-          <tr><td>Depleting rods · restart · power history</td><td>absorber burns; start from a saved burnup; power per step</td><td>core follow, cycles</td></tr></table>
-      </div>
-      <div class="col" style="flex:0.75">
-        <table class="t cmp tight2"><tr><th>Gd lattice, 1000 MWd/tU steps</th><th class="num">k at 4000</th></tr>
-          <tr><td>full · pc · none</td><td class="num">−1000 pcm</td></tr>
-          <tr class="pick"><td>full · pc · quadratic</td><td class="num">+27 pcm</td></tr>
-          <tr class="pick"><td>full · qeqi · none</td><td class="num">−50 pcm</td></tr>
-          <tr class="pick"><td>semi · qeqi · quadratic (1 solve)</td><td class="num">−291 pcm</td></tr></table>
-        <p class="cap">Measured in montex, which uses the same integrators and keys.</p>
-      </div>
-    </div>
-    <p class="ref"><b>Reference</b>montex Monte Carlo depletion of the same YGN3 16×16 lattice with 8 Gd rods (500 ppm, transient xenon) in 100 MWd/tU steps with full · pc · none; ENDF/B-VII.1, 10⁶ histories × 40 active cycles per transport, σ 9–15 pcm per run. montex shares these integrators and keys with CROMA.</p>
+    <p class="ref"><b>Reference</b>≤ 0.8 pcm: CROMA with the full 1444-nuclide ENDF/B-VII.1 chain, 9 assembly depletions, 215 states. k at 4000: montex, same YGN3 Gd lattice in 100 MWd/tU steps (full · pc · none), σ 9–15 pcm; montex shares these integrators and keys.</p>
   </div>
 </section>
 
