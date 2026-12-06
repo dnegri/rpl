@@ -116,7 +116,7 @@
       <div class="node on"><div class="t">SPHINCS</div><div class="d">pin-by-pin 3-D core · depletion · coefficients · load follow</div></div>
     </div>
     <div class="grid3 mt" style="flex:1">
-      <figure class="fr"><div class="frame"><img src="assets/charts/moc_modular_rays.png" alt=""></div><figcaption>IFBA lattices: RMS 45 pcm (subgroup library 486) · one GPU 200× a conventional lattice code · one YAML input</figcaption></figure>
+      <figure class="fr"><div class="frame"><img src="assets/charts/moc_modular_rays.png" alt=""></div><figcaption>IFBA lattices: RMS 45 pcm (Subgroup 486) · one GPU 200× a conventional lattice code · one YAML input</figcaption></figure>
       <figure class="fr"><div class="frame"><img src="assets/hybrid/higa_fig08_SPH_iteration_scheme.png" alt=""></div><figcaption>No input file: <code>hybrid a01.croma</code>, self-test included</figcaption></figure>
       <figure class="fr"><div class="frame"><img src="assets/sphincs/kaist_p4_wholecore_pin_power.png" alt=""></div><figcaption>APR1400 3-D: within 49 pcm of McCARD in 8 of 9 states</figcaption></figure>
     </div>
@@ -130,7 +130,7 @@
     <div class="grid3" style="row-gap:26px;flex:1;align-content:center">
       <div class="card"><div class="k">Part 1</div><div class="t">Code system</div><div class="d">CROMA → HYBRID → SPHINCS</div></div>
       <div class="card"><div class="k">Part 2</div><div class="t">CROMA methods</div><div class="d">MOC, CMFD, 2D/1D, scattering, depletion</div></div>
-      <div class="card"><div class="k">Part 3</div><div class="t">CROMA libraries</div><div class="d">subgroup, RSE-MS, ESSM</div></div>
+      <div class="card"><div class="k">Part 3</div><div class="t">CROMA libraries</div><div class="d">Subgroup, RSE-MS, ESSM</div></div>
       <div class="card"><div class="k">Part 4</div><div class="t">CROMA results</div><div class="d">accuracy first, then speed</div></div>
       <div class="card"><div class="k">Part 5</div><div class="t">CROMA functions</div><div class="d">assembly to 3-D core</div></div>
       <div class="card"><div class="k">Part 6</div><div class="t">CROMA ease of use</div><div class="d">YAML, schema, include, errors</div></div>
@@ -191,7 +191,7 @@
       
     </div>
     <p class="src mt">Modular ray tracing: Cho et al., JNST 45, 740 (2008); Tang &amp; Zhang, ANE 36, 1013 (2009). CMFD-accelerated MOC: Stimpson et al., PHYSOR 2014.</p>
-    <p class="ref"><b>Reference</b>≤ 13 pcm against a conventional MOC code with the same subgroup library and the same YGN-3 16×16 decks: 12 loadings × 72 burnups to 60 MWd/kgHM, 500 ppm, equilibrium xenon.</p>
+    <p class="ref"><b>Reference</b>≤ 13 pcm against a conventional MOC code, both with Subgroup and the same YGN-3 16×16 decks: 12 loadings × 72 burnups to 60 MWd/kgHM, 500 ppm, equilibrium xenon.</p>
   </div>
 </section>
 
@@ -275,7 +275,7 @@
         <h3 class="sub">Rod equivalence <span class="muted small">· B4C, Ag-In-Cd, Hf</span></h3>
         <figure class="fr" style="height:205px"><div class="frame"><img src="assets/charts/ore_schematic.png" alt=""></div></figure>
         <figure class="fr mt" style="height:205px"><div class="frame"><img src="assets/charts/ore_rodded_dk.png" alt=""></div></figure>
-        <p class="cap">One 1-D cylinder solve per absorber kind during the run; on by default with the ESSM library</p>
+        <p class="cap">One 1-D cylinder solve per absorber kind during the run; on by default with ESSM</p>
       </div>
     </div>
     <p class="ref"><b>Reference</b>montex continuous-energy Monte Carlo, ENDF/B-VII.1, U-238 resonance-scattering kernel on: VERA IFBA lattices (σ 5–9 pcm) and the rodded lattice sets (σ 5–11 pcm).</p>
@@ -312,19 +312,19 @@
   <div class="body">
     <div class="grid3" style="flex:1">
       <div class="col libm">
-        <h3 class="sub">Subgroup <span class="muted small">· subgroup library</span></h3>
+        <h3 class="sub">Subgroup</h3>
         <figure class="fr" style="flex:1"><div class="frame"><img src="assets/charts/lib_subgroup.png" alt=""></div></figure>
         <p class="one"><b>Levels fixed in the library</b> · one MOC solve per level</p>
         <p class="src">Levitt, NSE 49 (1972); Cullen, NSE 55 (1974); Joo et al., ANE 36 (2009)</p>
       </div>
       <div class="col libm">
-        <h3 class="sub">RSE-MS <span class="muted small">· RSE-MS library</span></h3>
+        <h3 class="sub">RSE-MS</h3>
         <figure class="fr" style="flex:1"><div class="frame"><img src="assets/charts/lib_rsems.png" alt=""></div></figure>
         <p class="one"><b>Modes from slowing-down spectra</b> · one MOC solve per mode</p>
         <p class="src">Kondo et al., NSE 195, 694 (2021); Hébert, NSE 200, S77 (2026)</p>
       </div>
       <div class="col libm">
-        <h3 class="sub">ESSM <span class="muted small">· ESSM library</span></h3>
+        <h3 class="sub">ESSM</h3>
         <figure class="fr" style="flex:1"><div class="frame"><img src="assets/charts/lib_essm.png" alt=""></div></figure>
         <p class="one"><b>Table σ(σ<sub>b</sub>, T)</b> · MOC gives σ<sub>b</sub>, iterate</p>
         <p class="src">Williams &amp; Kim, PHYSOR 2012; Jessee et al. (Polaris), PHYSOR 2014; Kim et al., J. Nucl. Eng. 7 (2026)</p>
@@ -347,7 +347,7 @@
           <tr><td>Nuclides, depletion</td><td>270</td><td>1439</td><td>295</td></tr>
           <tr><td>Scope</td><td colspan="3">every CROMA function: 2-D, 3-D, depletion, branches, T/H, GPU</td></tr>
           <tr><td>i-SMR depletion, RMS</td><td>243 pcm</td><td>16 pcm</td><td>94 pcm</td></tr>
-          <tr><td>Cost vs subgroup</td><td>1</td><td>1.7–1.9× (CPU)</td><td>1.04–1.10× (GPU)</td></tr>
+          <tr><td>Cost vs Subgroup</td><td>1</td><td>1.7–1.9× (CPU)</td><td>1.04–1.10× (GPU)</td></tr>
           <tr><td>Access</td><td>by technical agreement</td><td>in-house</td><td><b class="navy">public, recommended</b> (checksum, commit, version stamped)</td></tr>
         </table>
       </div>
@@ -387,7 +387,7 @@
   <div class="hdr"><h2>CROMA: BEAVRS, measured boron and rod worths</h2><span class="sec">4 · CROMA results</span></div>
   <div class="body">
     <figure class="fr" style="flex:1"><div class="frame"><img src="assets/methods/libs_beavrs.png" alt=""></div>
-      <figcaption>BEAVRS cycle 1 HZP, 3-D, 38 planes; RSE-MS rods out only. Bank walk RMS: subgroup 16.4, ESSM 9.2 ppm.</figcaption></figure>
+      <figcaption>BEAVRS cycle 1 HZP, 3-D, 38 planes; RSE-MS rods out only. Bank walk RMS: Subgroup 16.4, ESSM 9.2 ppm.</figcaption></figure>
     <p class="ref"><b>Reference</b>measured plant data, BEAVRS release 3.0.2 (MIT), cycle 1 hot zero power: critical boron in five rod states and seven bank worths.</p>
   </div>
 </section>
@@ -399,11 +399,11 @@
     <div class="row" style="flex:1">
       <figure class="fr col">
         <div class="frame"><img src="assets/croma/apr1400_3d_axial_power_vs_mccard.png" alt=""></div>
-        <figcaption>APR1400 3-D (APR04), 9 states, <b>subgroup library</b>: axial power vs McCARD</figcaption>
+        <figcaption>APR1400 3-D (APR04), 9 states, <b>Subgroup</b>: axial power vs McCARD</figcaption>
       </figure>
       <figure class="fr col">
         <div class="frame"><img src="assets/croma/beavrs_hfp_boron_letdown_vs_measured.png" alt=""></div>
-        <figcaption>BEAVRS cycles 1–2, <b>subgroup library</b>: critical boron vs plant measurement (cycle 2 letdown RMS 8.8 ppm)</figcaption>
+        <figcaption>BEAVRS cycles 1–2, <b>Subgroup</b>: critical boron vs plant measurement (cycle 2 letdown RMS 8.8 ppm)</figcaption>
       </figure>
     </div>
     <p class="ref"><b>Reference</b>APR1400: McCARD, ENDF/B-VII.1, 500,000 histories × 500 active cycles, σ 4 pcm (benchmark book). BEAVRS: measured boron letdown, cycle 1 hot full power, 29 points. C5G7-3D: multigroup MCNP, 500 million histories.</p>
@@ -519,7 +519,7 @@ core:
     <div class="row" style="flex:1">
       <figure class="fr col" style="flex:1.45">
         <div class="frame"><video src="assets/video/croma_usability.mp4" data-poster="assets/video/croma_usability_poster.jpg" muted playsinline data-autoplay></video></div>
-        <figcaption>Recorded on the lab server: i-SMR 17×17 assembly from the manual, ESSM library</figcaption>
+        <figcaption>Recorded on the lab server: i-SMR 17×17 assembly from the manual, ESSM</figcaption>
       </figure>
       <div class="col" style="flex:0.75;justify-content:center">
         <div class="dl"><div class="k">Input</div><div class="v">one YAML file</div><div class="k">Errors</div><div class="v">all at once, each with its line</div><div class="k"><code>--yaml-test</code></div><div class="v">check without running</div><div class="k">Output</div><div class="v">one HDF5 file; <code>.out</code> sections by name</div></div>
@@ -612,8 +612,8 @@ core:
       </div>
     </div>
     <figure class="fr mt" style="flex:1"><div class="frame"><img src="assets/sphincs/refl_apr1400_9states.png" alt=""></div>
-      <figcaption>APR1400 2-D benchmark, 9 states, SPHINCS pin-by-pin 4 groups vs CROMA (subgroup library). W. J. Lee, S. H. Cho, S. G. Hong (Hanyang Univ.), J. Yoon (KINGS), KNS 2026.</figcaption></figure>
-    <p class="ref"><b>Reference</b>CROMA 2-D with the subgroup library (47 groups, ENDF/B-VII.1), all rods out, no xenon; CROMA also produced the cross sections.</p>
+      <figcaption>APR1400 2-D benchmark, 9 states, SPHINCS pin-by-pin 4 groups vs CROMA (Subgroup). W. J. Lee, S. H. Cho, S. G. Hong (Hanyang Univ.), J. Yoon (KINGS), KNS 2026.</figcaption></figure>
+    <p class="ref"><b>Reference</b>CROMA 2-D with Subgroup (47 groups, ENDF/B-VII.1), all rods out, no xenon; CROMA also produced the cross sections.</p>
   </div>
 </section>
 
@@ -903,8 +903,8 @@ LINE  984, THE KEYWORD [../../../hybrid/apr1400.refl.ref.RE.hbd] :  CAN NOT OPEN
   <div class="body">
     <div class="grid2x2" style="grid-template-columns: 1fr 1fr">
       <div class="grp"><div class="gh"><b>CROMA</b><span>in progress</span></div><div class="dl">
-        <div class="k">ESSM at subgroup speed</div><div class="v">3-D with T/H: today 3.0× subgroup time on a GPU; target about 1.1–1.3×</div>
-        <div class="k">RSE-MS release</div><div class="v">within 2× subgroup time, GPU and MPI, Windows; accuracy no worse</div>
+        <div class="k">ESSM at Subgroup speed</div><div class="v">3-D with T/H: today 3.0× Subgroup time on a GPU; target about 1.1–1.3×</div>
+        <div class="k">RSE-MS release</div><div class="v">within 2× Subgroup time, GPU and MPI, Windows; accuracy no worse</div>
         <div class="k">40–45 groups</div><div class="v">fewer groups from the 47-group library, accuracy kept</div></div></div>
       <div class="grp"><div class="gh"><b>HYBRID · SPHINCS</b><span>in progress</span></div><div class="dl">
         <div class="k">ISC</div><div class="v">from the research branch into the release</div>
@@ -940,14 +940,14 @@ LINE  984, THE KEYWORD [../../../hybrid/apr1400.refl.ref.RE.hbd] :  CAN NOT OPEN
   </div>
 </section>
 
-<!-- Appendix · ESSM vs subgroup -->
-<section class="slide" data-title="ESSM vs subgroup">
-  <div class="hdr"><h2>Appendix · CROMA: ESSM vs subgroup, ten test sets</h2><span class="sec">Appendix</span></div>
+<!-- Appendix · ESSM vs Subgroup -->
+<section class="slide" data-title="ESSM vs Subgroup">
+  <div class="hdr"><h2>Appendix · CROMA: ESSM vs Subgroup, ten test sets</h2><span class="sec">Appendix</span></div>
   <div class="body">
     <div class="row" style="flex:1">
       <figure class="fr col" style="flex:1">
         <div class="frame"><img src="assets/charts/essm_vs_subgroup_rms.png" alt=""></div>
-        <figcaption>RMS of the k error per test set (number of cases), pcm. ESSM library at default settings. ESSM has the lower RMS in every set. APR1400 2-D core, assembly power RMS: 1.49 % vs 3.30 %.</figcaption>
+        <figcaption>RMS of the k error per test set (number of cases), pcm. ESSM at default settings. ESSM has the lower RMS in every set. APR1400 2-D core, assembly power RMS: 1.49 % vs 3.30 %.</figcaption>
       </figure>
     </div>
     <p class="ref"><b>Reference</b>montex Monte Carlo, ENDF/B-VII.1, resonance-scattering kernel on, for every set: lattices σ 5–11 pcm; i-SMR depletion 600,000 histories × 200 active cycles, full · pc · none; APR1400 2-D core σ 3–5 pcm.</p>
@@ -968,7 +968,7 @@ LINE  984, THE KEYWORD [../../../hybrid/apr1400.refl.ref.RE.hbd] :  CAN NOT OPEN
         <figcaption>2-D i-SMR core, rods in (case C1), 26.5 GWd/t: assembly power error, %. RMS 1.22 → 0.30 %; run time +2–5 %.</figcaption>
       </figure>
     </div>
-    <p class="ref"><b>Reference</b>CROMA 2-D MOC lattice depletion along each history: 47 groups, ENDF/B-VII.1, subgroup resonance, rays 0.02 cm · 8 · 4, k to 10⁻⁶, 77 burnups to 60 GWd/tHM. Same library and chain as the tables: this checks the two-step chain, not absolute accuracy. SPHINCS: 8 groups.</p>
+    <p class="ref"><b>Reference</b>CROMA 2-D MOC lattice depletion along each history: 47 groups, ENDF/B-VII.1, Subgroup resonance, rays 0.02 cm · 8 · 4, k to 10⁻⁶, 77 burnups to 60 GWd/tHM. Same library and chain as the tables: this checks the two-step chain, not absolute accuracy. SPHINCS: 8 groups.</p>
   </div>
 </section>
 
