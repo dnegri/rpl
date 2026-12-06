@@ -534,7 +534,7 @@ core:
   <div class="body">
     <div class="term" style="font-size:20px;padding:14px 20px">$ hybrid a01.croma          →  a01.hbd  ·  format detected  ·  self-test  ·  RESULT: PASS</div>
     <div class="flow sm mt">
-      <div class="node"><div class="t">*2hybrid</div><div class="d">read CROMA, MONTEX, PRAGMA, … into one format</div></div><div class="arr">→</div>
+      <div class="node"><div class="t">*2hybrid</div><div class="d">read CROMA, MONTEX, … into one format</div></div><div class="arr">→</div>
       <div class="node"><div class="t">isotope</div><div class="d">34 nuclides + residual</div></div><div class="arr">→</div>
       <div class="node on"><div class="t">sph</div><div class="d">pin SPH factors, SPHINCS inside</div></div><div class="arr">→</div>
       <div class="node"><div class="t">df · hom</div><div class="d">DF and reflector γ · nodal 2-group homogenization</div></div><div class="arr">→</div>
@@ -570,7 +570,7 @@ core:
           <tr class="pick"><td>Core solver · data</td><td>new interface condition (SP3: two per face) · 4 faces × G</td><td>unchanged · 1 × G</td></tr></table>
         <p class="one"><b>HYBRID writes both tablesets:</b> pin-wise with SPH, and 2-group nodal with assembly ADF.</p>
     </div></div>
-    <p class="ref"><b>Reference</b>the transport solution of each problem: CROMA for the i-SMR assembly; a direct whole-core transport code for C5G7 (Cho et al. 2021); PRAGMA Monte Carlo, 10 M histories per cycle, σ ≈ 3 pcm, for the checkerboard.</p>
+    <p class="ref"><b>Reference</b>the transport solution of each problem: CROMA for the i-SMR assembly; a direct whole-core transport code for C5G7 (Cho et al. 2021); MONTEX Monte Carlo, 10 M histories per cycle, σ ≈ 3 pcm, for the checkerboard.</p>
   </div>
 </section>
 
@@ -670,7 +670,7 @@ core:
         
       </div>
     </div>
-    <p class="ref"><b>Reference</b>checkerboard: PRAGMA Monte Carlo, σ ≈ 3 pcm. Rod cusping: SPHINCS with a plane boundary at the rod tip, the largest error over the tip positions of one 10 cm plane.</p>
+    <p class="ref"><b>Reference</b>checkerboard: MONTEX Monte Carlo, σ ≈ 3 pcm. Rod cusping: SPHINCS with a plane boundary at the rod tip, the largest error over the tip positions of one 10 cm plane.</p>
   </div>
 </section>
 
@@ -701,7 +701,7 @@ core:
       <tr class="pick"><td>Pin-by-pin · <code>MESH = PIN</code> ✓</td><td>every pin, 4–8 groups, FDM</td><td>pin SPH</td><td>solved directly</td><td>HYBRID pin-wise</td></tr></table>
     <figure class="fr mt" style="flex:1"><div class="frame"><img src="assets/methods/nodal_vs_pin.png" alt=""></div>
       <figcaption>Same tables, both modes. 2-D cores at BOC vs CROMA; i-SMR 3-D vs Monte Carlo, tables from Monte Carlo lattice runs. W. J. Lee et al.</figcaption></figure>
-    <p class="ref"><b>Reference</b>2-D cores: CROMA 2-D at BOC, hot full power, rods out, equilibrium xenon (APR1400, OPR1000 500 ppm; i-SMR 0 ppm). i-SMR 3-D: PRAGMA Monte Carlo, σ 1–3 pcm, with tables from PRAGMA lattice runs.</p>
+    <p class="ref"><b>Reference</b>2-D cores: CROMA 2-D at BOC, hot full power, rods out, equilibrium xenon (APR1400, OPR1000 500 ppm; i-SMR 0 ppm). i-SMR 3-D: MONTEX Monte Carlo, σ 1–3 pcm, with HBD tables from MONTEX lattice runs.</p>
   </div>
 </section>
 
@@ -793,7 +793,7 @@ core:
       <figure class="fr col" style="flex:1"><div class="frame"><img src="assets/sphincs/nodal_pin_ismr3d_rodded_cycle.png" alt=""></div>
         <figcaption>Over the cycle: pin-by-pin pin max &lt; 4 % (nodal 11–13 %)</figcaption></figure>
     </div>
-    <p class="ref"><b>Reference</b>PRAGMA 3-D Monte Carlo, σ 1–3 pcm, critical rod position searched in PRAGMA; both SPHINCS modes with tables from CROMA (MOC XS) or PRAGMA (MC XS).</p>
+    <p class="ref"><b>Reference</b>MONTEX 3-D Monte Carlo, σ 1–3 pcm, critical rod position searched in MONTEX; both SPHINCS modes with tables from CROMA (MOC XS) or MONTEX (MC XS).</p>
   </div>
 </section>
 
@@ -991,11 +991,11 @@ LINE  984, THE KEYWORD [../../../hybrid/apr1400.refl.ref.RE.hbd] :  CAN NOT OPEN
   <div class="body">
     <div class="row" style="flex:1">
       <figure class="fr col" style="flex:1.05"><div class="frame"><img src="assets/sphincs/refl_wjlee_s33_0.png" alt=""></div>
-        <figcaption>BOC, rods out: no reflector SPH · SPH · SPH + D correction (SPHINCS − PRAGMA, %). Assembly RMS 1.62 → 0.62 %, max 3.03 → 0.90 %; rods in, RMS 1.86 → 0.96 %.</figcaption></figure>
+        <figcaption>BOC, rods out: no reflector SPH · SPH · SPH + D correction (SPHINCS − MONTEX, %). Assembly RMS 1.62 → 0.62 %, max 3.03 → 0.90 %; rods in, RMS 1.86 → 0.96 %.</figcaption></figure>
       <figure class="fr col" style="flex:1"><div class="frame"><img src="assets/sphincs/refl_wjlee_s34_0.png" alt=""></div>
         <figcaption>Over the cycle: hot-pin (top) and assembly (bottom) power error, max and RMS</figcaption></figure>
     </div>
-    <p class="ref"><b>Reference</b>PRAGMA 3-D Monte Carlo, σ 1–3 pcm; SPHINCS used 4-group pin tables from PRAGMA lattice runs.</p>
+    <p class="ref"><b>Reference</b>MONTEX 3-D Monte Carlo, σ 1–3 pcm; SPHINCS used 4-group pin HBD tables from MONTEX lattice runs.</p>
   </div>
 </section>
 
