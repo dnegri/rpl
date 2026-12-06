@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>KNF2026 Features</title>
+<link rel="stylesheet" href="shared/deck.css">
+<style>
+  table.why td { vertical-align: top; font-size: 18px; line-height: 1.38; }
+  table.why td:first-child { font-weight: 700; color: var(--navy); width: 170px; font-size: 20px; }
+  table.why td.g { color: var(--ink); font-weight: 600; }
+  table.lib td, table.lib th { font-size: 17px; vertical-align: top; }
+  table.lib th.on { border-bottom-color: var(--navy); }
+  table.lib td:first-child { color: var(--muted); width: 150px; }
+  .pend { border: 1px dashed var(--muted); color: var(--muted); padding: 16px 20px; font-size: 18px; line-height: 1.45; }
+  .pend b { color: var(--navy); }
+  .card { border-top: 3px solid var(--navy); padding-top: 12px; }
+  .card .t { font-size: 22px; font-weight: 700; color: var(--ink); }
+  .card .k { font-size: 15px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--navy); font-weight: 700; margin-bottom: 4px; }
+  .card .d { font-size: 17px; color: var(--muted); margin-top: 6px; line-height: 1.4; }
+  .card .d b { color: var(--navy); }
+  .feat { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px 22px; }
+  .feat > div { border-top: 1px solid var(--hair); padding-top: 10px; }
+  .feat .t { font-size: 19px; font-weight: 700; color: var(--navy); }
+  .feat .d { font-size: 15px; color: var(--muted); margin-top: 4px; line-height: 1.35; }
+  .flow.sm .node { padding: 12px 12px; }
+  .flow.sm .node .t { font-size: 19px; }
+  .flow.sm .node .d { font-size: 14px; }
+  .flow.sm .arr { width: 30px; font-size: 22px; }
+  .qr { display: flex; gap: 22px; }
+  .qr div { text-align: center; font-size: 15px; color: var(--muted); }
+  .qr img { width: 118px; height: 118px; display: block; margin-bottom: 6px; }
+  code { font-family: Menlo, Consolas, monospace; font-size: 0.9em; color: var(--navy); }
+  .score .stat .n { font-size: 54px; }
+  .moc figcaption b { color: var(--ink); }
+  .eq { font-family: "Cambria Math", "Times New Roman", serif; font-size: 32px; color: var(--ink); line-height: 1.2; }
+  .eq sub, .eq sup { font-size: 0.6em; }
+  .eqbox { border-top: 1px solid var(--hair); padding-top: 14px; }
+  .eqbox .l { font-size: 17px; color: var(--muted); margin-top: 8px; line-height: 1.35; }
+  .libm h3.sub { margin-bottom: 8px; }
+  .libm figure.fr { flex: none !important; height: 470px; }
+  .libm ul.b.tight li { font-size: 17px; margin-bottom: 4px; line-height: 1.35; }
+  .libm .src { margin-top: 6px; }
+  .vflow { flex-direction: column; gap: 8px; }
+  .vflow .node { padding: 10px 16px; }
+  .vflow .node .d { font-size: 18px; margin-top: 0; color: var(--body); }
+  .term { font-family: "Cascadia Mono", Menlo, Consolas, monospace; font-size: 13px; line-height: 1.45; background: var(--faint); color: var(--ink); padding: 10px 14px; white-space: pre; overflow: hidden; border-left: 3px solid var(--navy); }
+  table.t.use td { font-size: 18px; vertical-align: top; line-height: 1.35; padding: 7px 10px; }
+  table.t.use td:first-child { color: var(--navy); font-weight: 700; width: 130px; }
+  table.t.use th { font-size: 18px; }
+  .chips { display: grid; grid-template-columns: 190px 1fr; row-gap: 44px; column-gap: 20px; align-items: start; }
+  .chips .lab { font-size: 22px; font-weight: 700; color: var(--navy); padding-top: 6px; border-top: 3px solid var(--navy); }
+  .chips .set { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip { border: 1px solid var(--hair); background: var(--faint); color: var(--ink); font-size: 19px; padding: 7px 14px; }
+  .chips .chip { font-size: 24px; padding: 10px 18px; }
+  .chip.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .one { font-size: 18px; color: var(--muted); margin-top: 8px; line-height: 1.35; }
+  .one b { color: var(--navy); }
+  .eqbox2 { background: var(--faint); border-left: 4px solid var(--navy); padding: 14px 18px; }
+  .eqbox2 .eq { font-size: 26px; }
+  .eqbox2 .l { font-size: 16px; color: var(--muted); margin-top: 6px; line-height: 1.35; }
+  table.t.cmp td, table.t.cmp th { font-size: 17px; padding: 7px 10px; vertical-align: top; line-height: 1.3; }
+  table.t.cmp tr.pick td { background: var(--faint); color: var(--ink); font-weight: 600; }
+  table.t.cmp tr.pick td:first-child { border-left: 4px solid var(--navy); color: var(--navy); }
+  table.t.cmp td:first-child { white-space: nowrap; color: var(--navy); font-weight: 600; }
+  table.t.cmp.big td, table.t.cmp.big th { font-size: 20px; padding: 11px 12px; }
+  table.t.cmp.tight2 td, table.t.cmp.tight2 th { font-size: 15.5px; padding: 4px 9px; }
+  .grp { border-top: 3px solid var(--navy); padding-top: 8px; }
+  .grp .gh { display: flex; align-items: baseline; gap: 12px; margin-bottom: 8px; }
+  .grp .gh b { font-size: 23px; color: var(--navy); }
+  .grp .gh span { font-size: 18px; color: var(--muted); }
+  .dl { display: grid; grid-template-columns: max-content 1fr; column-gap: 22px; row-gap: 11px; align-items: baseline; }
+  .dl .k { font-size: 20px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+  .dl .v { font-size: 18.5px; color: var(--muted); line-height: 1.3; }
+  .grid2x2 { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; row-gap: 34px; align-content: start; margin-top: 8px; }
+  /* accent colour (user's own deck style: navy + orange) */
+  :root { --accent: #E4712A; }
+  .hdr::before { background: var(--accent); }
+  .stat .n small { color: var(--accent); }
+  table.t.cmp tr.pick td:first-child { border-left-color: var(--accent); }
+  table.t.cmp tr.pick td { background: #FDF1E9; }
+  .flow .node.on { border-color: var(--accent); }
+  .flow .node.on .t { color: var(--accent); }
+  .eqbox2 { border-left-color: var(--accent); }
+  .grp { border-top-color: var(--accent); }
+  .fgrid { display: grid; gap: 22px 26px; flex: 1; align-content: center; }
+  .fcell { display: flex; flex-direction: column; }
+  .fcell .fimg { border: 1px solid var(--hair); height: 215px; display: flex; align-items: center; justify-content: center; padding: 6px; }
+  .fcell .fimg img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .fcell .ft { font-size: 19px; font-weight: 700; color: var(--navy); margin-top: 10px; }
+  .fcell .fd { font-size: 16px; color: var(--muted); margin-top: 4px; line-height: 1.3; }
+  .ref { font-size: 15.5px; color: var(--muted); margin-top: 10px; line-height: 1.4; border-left: 3px solid var(--navy); padding: 4px 0 4px 12px; background: var(--faint); }
+  .ref b { color: var(--navy); font-weight: 700; margin-right: 6px; }
+  /* bottom line: one strip of equal cells, the same on every slide */
+  .kpi { display: grid; column-gap: 28px; margin-top: 18px; align-items: start; }
+  .kpi .stat { border-top: 2px solid var(--navy); padding-top: 10px; min-height: 104px; }
+  .kpi .stat .n { font-size: 46px; font-weight: 300; line-height: 1.2; white-space: nowrap; }
+  .kpi .stat .n small { font-size: 22px; }
+  .kpi .stat .l { font-size: 16px; margin-top: 6px; line-height: 1.3; }
+  /* fixed bottom zone: the strip and the reference line sit at the same place on every slide */
+  .body > .kpi { margin-top: auto; height: 128px; flex: none; border-top: 2px solid var(--navy); padding-top: 12px; }
+  .body > .kpi .stat { height: 114px; overflow: hidden; border-top: none; padding-top: 0; min-height: 0; }
+  .body > :not(.kpi):has(+ .kpi), .body > :not(.kpi):has(+ .ref:not(.ghost)) { margin-bottom: 18px; }
+  .body > .ref { margin-top: auto; flex: none; height: 64px; overflow: hidden; font-size: 14.5px; display: flex; align-items: center; }
+  .body > .kpi + .ref { margin-top: 12px; }
+  .body > .ref.ghost { visibility: hidden; }
+  .frame.ph { display: flex; align-items: center; justify-content: center; background: var(--faint); color: var(--muted); font-size: 18px; text-align: center; padding: 24px; }
+</style>
+</head>
+<body data-foot="KINGS · RPL &nbsp;|&nbsp; CROMA/SPHINCS key features · Day 2, Dec 17, 2026">
+<div id="stage">
+
+<!-- 1 · Code system · Key features -->
+<section class="slide" data-title="Key features">
+  <div class="hdr"><h2>CROMA · HYBRID · SPHINCS: one code system</h2><span class="sec">1 · Code system</span></div>
+  <div class="body">
+    <div class="flow">
+      <div class="node on"><div class="t">CROMA</div><div class="d">MOC transport · 2-D lattice to 3-D core · CPU / GPU</div></div>
+      <div class="arr">→</div>
+      <div class="node on"><div class="t">HYBRID</div><div class="d">pin-wise tablesets: lumping · SPH · branches · self-test</div></div>
+      <div class="arr">→</div>
+      <div class="node on"><div class="t">SPHINCS</div><div class="d">pin-by-pin 3-D core · depletion · coefficients · load follow</div></div>
+    </div>
+    <div class="grid3 mt" style="flex:1">
+      <figure class="fr"><div class="frame"><img src="assets/charts/moc_modular_rays.png" alt=""></div></figure>
+      <figure class="fr"><div class="frame"><img src="assets/hybrid/higa_fig08_SPH_iteration_scheme.png" alt=""></div></figure>
+      <figure class="fr"><div class="frame"><img src="assets/sphincs/kaist_p4_wholecore_pin_power.png" alt=""></div></figure>
+    </div>
+    <div class="kpi" style="grid-template-columns: repeat(4, 1fr)">
+      <div class="stat"><div class="n">45<small>pcm</small></div><div class="l"><b>Accuracy</b> — ESSM library, VERA IFBA lattices, RMS (subgroup 486)</div></div>
+      <div class="stat"><div class="n">200<small>×</small></div><div class="l"><b>Speed</b> — CROMA on one GPU vs a conventional lattice code on one CPU</div></div>
+      <div class="stat"><div class="n">1<small>file</small></div><div class="l"><b>Ease of use</b> — one YAML input, schema-checked before it runs</div></div>
+      <div class="stat"><div class="n">≤ 49<small>pcm</small></div><div class="l"><b>Accuracy</b> — SPHINCS, APR1400 3-D, 8 of 9 states vs McCARD</div></div>
+    </div>
+    <p class="ref ghost"></p>
+  </div>
+</section>
+
+<!-- 1 · Code system · Agenda -->
+<section class="slide" data-title="Agenda">
+  <div class="hdr"><h2>Overview: nine parts</h2><span class="sec">1 · Code system</span></div>
+  <div class="body">
+    <div class="grid3" style="row-gap:26px;flex:1;align-content:center">
+      <div class="card"><div class="k">Part 1</div><div class="t">Code system</div><div class="d">CROMA → HYBRID → SPHINCS</div></div>
+      <div class="card"><div class="k">Part 2</div><div class="t">CROMA methods</div><div class="d">MOC, CMFD, 2D/1D, scattering, depletion</div></div>
+      <div class="card"><div class="k">Part 3</div><div class="t">CROMA libraries</div><div class="d">subgroup, RSE-MS, ESSM</div></div>
+      <div class="card"><div class="k">Part 4</div><div class="t">CROMA results</div><div class="d">accuracy first, then speed</div></div>
+      <div class="card"><div class="k">Part 5</div><div class="t">CROMA functions</div><div class="d">assembly to 3-D core</div></div>
+      <div class="card"><div class="k">Part 6</div><div class="t">CROMA ease of use</div><div class="d">YAML, schema, include, errors</div></div>
+      <div class="card"><div class="k">Part 7</div><div class="t">HYBRID</div><div class="d">methods, results, modules</div></div>
+      <div class="card"><div class="k">Part 8</div><div class="t">SPHINCS</div><div class="d">methods, results, design calculations</div></div>
+      <div class="card"><div class="k">Part 9</div><div class="t">Summary · plans</div><div class="d">what you get, what comes next</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · CROMA methods · CROMA flow -->
+<section class="slide" data-title="CROMA flow">
+  <div class="hdr"><h2>CROMA: how one calculation runs</h2><span class="sec">2 · CROMA methods</span></div>
+  <div class="body">
+    <div class="row" style="flex:1">
+      <figure class="fr col" style="flex:1.55"><div class="frame"><img src="assets/methods/flow_croma.png" alt=""></div></figure>
+      <div class="col" style="flex:0.75;justify-content:center">
+        <table class="t cmp"><tr><th>Piece</th><th>Role</th></tr>
+          <tr><td>MOC</td><td>transport accuracy in every region</td></tr>
+          <tr class="pick"><td>CMFD</td><td>global flux shape and k with few unknowns; D̂ keeps the MOC answer</td></tr>
+          <tr><td>CMR</td><td>one-group rebalance that speeds up the CMFD iterations</td></tr>
+          <tr><td>1-D axial</td><td>couples the planes in 3-D</td></tr>
+          <tr><td>CRAM</td><td>burns every region between states</td></tr></table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · CROMA methods · CROMA MOC -->
+<section class="slide" data-title="CROMA MOC">
+  <div class="hdr"><h2>CROMA: MOC transport, every pin, every ray</h2><span class="sec">2 · CROMA methods</span></div>
+  <div class="body">
+    <div class="grid4 moc" style="flex:1; grid-template-columns: 1fr 1fr 1fr 1.3fr">
+      <figure class="fr"><div class="frame"><img src="assets/charts/moc_fsr_pin.png" alt=""></div>
+        <figcaption><b>Flat-source regions</b> — 52 per i-SMR fuel pin; fuel rings finer toward the rim</figcaption></figure>
+      <figure class="fr"><div class="frame"><img src="assets/charts/moc_modular_rays.png" alt=""></div>
+        <figcaption><b>Modular rays</b> — traced once per pin type and assembly type, reused in every copy</figcaption></figure>
+      <figure class="fr"><div class="frame"><img src="assets/charts/moc_cyclic_ray.png" alt=""></div>
+        <figcaption><b>Cyclic rays</b> — every ray closes on itself at reflective edges; the loops sweep in parallel</figcaption></figure>
+      <figure class="fr"><div class="frame"><img src="assets/charts/moc_quadrature.png" alt=""></div>
+        <figcaption><b>Angles</b> — 8 azimuthal per quadrant (Gauss–Legendre) × 3 optimized polar</figcaption></figure>
+    </div>
+    <div class="row mt">
+      <div class="col eqbox" style="flex:1.35">
+        <div class="eq">ψ<sub>out</sub> = ψ<sub>in</sub> e<sup>−Σ<sub>t</sub>s</sup> + (Q / Σ<sub>t</sub>) (1 − e<sup>−Σ<sub>t</sub>s</sup>)</div>
+        <div class="l">Solved exactly on every segment of every ray, rays 0.02 cm apart. Scattering P0 (transport-corrected), P1 or P2; flat or linear source.</div>
+      </div>
+      <div class="col" style="flex:1.1">
+        <table class="t cmp"><tr><th>Transport method</th><th>Geometry</th><th>Cost grows with</th></tr>
+          <tr><td>Collision probability</td><td>exact</td><td>(regions)² coupling</td></tr>
+          <tr><td>Discrete ordinates</td><td>meshed</td><td>cells × angles; ray effects</td></tr>
+          <tr class="pick"><td>MOC ✓</td><td>exact</td><td>ray segments, reused by modular rays</td></tr></table>
+      </div>
+      
+    </div>
+    <p class="src mt">Modular ray tracing: Cho et al., JNST 45, 740 (2008); Tang &amp; Zhang, ANE 36, 1013 (2009). CMFD-accelerated MOC: Stimpson et al., PHYSOR 2014.</p>
+    <div class="kpi" style="grid-template-columns: repeat(3, 1fr)">
+      <div class="stat"><div class="n">≤ 13<small>pcm</small></div><div class="l"><b>vs a conventional MOC code</b>, same library, 864 states; its ray sweep 4.7× slower</div></div>
+    </div>
+    <p class="ref"><b>Reference</b>≤ 13 pcm against a conventional MOC code with the same subgroup library and the same YGN-3 16×16 decks: 12 loadings × 72 burnups to 60 MWd/kgHM, 500 ppm, equilibrium xenon.</p>
+  </div>
+</section>
+
+<!-- 2 · CROMA methods · CMFD -->
+<section class="slide" data-title="CMFD">
+  <div class="hdr"><h2>CROMA: pin-cell CMFD acceleration</h2><span class="sec">2 · CROMA methods</span></div>
+  <div class="body">
+    <div class="row" style="flex:1">
+      <figure class="fr col" style="flex:0.8"><div class="frame"><img src="assets/methods/cmfd_concept.png" alt=""></div></figure>
+      <div class="col" style="flex:1.2">
+        <table class="t cmp"><tr><th>Scheme</th><th>Idea</th><th>Outers (3×3)</th></tr>
+          <tr><td>Source iteration</td><td>MOC sweeps only; dominance ratio near 1</td><td>~250</td></tr>
+          <tr><td>CMR</td><td>one rebalance factor per node, one group</td><td>used inside CMFD</td></tr>
+          <tr class="pick"><td>CMFD ✓</td><td>pin-cell diffusion, D̂ makes its currents equal MOC's</td><td>~25</td></tr></table>
+        <div class="eqbox2 mt"><div class="eq">D̂<sub>ij</sub> = (J<sub>FD</sub> − J<sub>MOC</sub>) / (φ<sub>i</sub> + φ<sub>j</sub>)</div>
+          <div class="l">Converged CMFD reproduces the MOC answer exactly; it only speeds up the way there.</div></div>
+        <figure class="fr mt" style="flex:1"><div class="frame"><img src="assets/methods/cmfd_evidence.png" alt=""></div>
+          <figcaption>Right: the CMR inside CMFD, multi-colour and over-relaxed; whole 3-D run 937 s → 582 s</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · CROMA methods · Methods -->
+<section class="slide" data-title="Methods">
+  <div class="hdr"><h2>CROMA: 2D/1D for 3-D cores</h2><span class="sec">2 · CROMA methods</span></div>
+  <div class="body">
+    <div class="row" style="flex:1">
+      <div class="col" style="flex:1">
+        <figure class="fr" style="flex:1"><div class="frame"><img src="assets/charts/croma_2d1d_schematic.png" alt=""></div></figure>
+        <table class="t cmp mt"><tr><th>3-D approach</th><th>Radial</th><th>Axial</th><th>Cost</th></tr>
+          <tr><td>Full 3-D MOC</td><td>3-D rays</td><td>3-D rays</td><td>very high</td></tr>
+          <tr class="pick"><td>2D/1D ✓</td><td>2-D MOC per plane</td><td>1-D per pin column</td><td>≈ planes × 2-D</td></tr></table>
+      </div>
+      <div class="col" style="flex:1">
+        <figure class="fr" style="flex:1"><div class="frame"><img src="assets/methods/c5g7_axial_solvers.png" alt=""></div>
+          <figcaption>C5G7-3D vs MCNP: axial transport (moc1d) closes the gap that axial diffusion leaves at the reflector</figcaption></figure>
+      </div>
+    </div>
+    <div class="kpi" style="grid-template-columns: repeat(3, 1fr)">
+      <div class="stat"><div class="n">15<small>pcm</small></div><div class="l"><b>from a conventional transport code</b></div></div>
+      <div class="stat"><div class="n">≈ 2<small>×</small></div><div class="l"><b>moc1d cost</b> vs axial diffusion</div></div>
+    </div>
+    <p class="ref"><b>Reference</b>multigroup MCNP with the benchmark's own 7-group cross sections, 500 million histories per configuration, σ ≈ 3 pcm (NEA C5G7 3-D report). 15 pcm: a conventional transport code on the same plane stack.</p>
+  </div>
+</section>
+
+<!-- 2 · CROMA methods · Scattering and source -->
+<section class="slide" data-title="Scattering and source">
+  <div class="hdr"><h2>CROMA: scattering order, source shape and what they cost</h2><span class="sec">2 · CROMA methods</span></div>
+  <div class="body">
+    <div class="row" style="flex:1;gap:30px">
+      <div class="col" style="flex:1.05;gap:14px;justify-content:center">
+        <div class="eqbox2"><div class="l" style="margin-top:0">1 · Scattering expanded in angle</div>
+          <div class="eq" style="font-size:23px">Σ<sub>s</sub>(Ω′→Ω) = Σ<sub>l</sub> (2l+1)/4π · Σ<sub>s,l</sub> P<sub>l</sub>(Ω′·Ω)</div></div>
+        <div class="eqbox2"><div class="l" style="margin-top:0">2 · P1 current equation folded into a P0 one</div>
+          <div class="eq" style="font-size:23px">⅓∇φ<sub>g</sub> + Σ<sub>t,g</sub> J<sub>g</sub> = Σ<sub>g′</sub> Σ<sub>s1,g′→g</sub> J<sub>g′</sub></div>
+          <div class="eq" style="font-size:23px;margin-top:4px">⇒ Σ<sub>tr,g</sub> = Σ<sub>t,g</sub> − Σ<sub>g′</sub> Σ<sub>s1,g′→g</sub> J<sub>g′</sub> / J<sub>g</sub></div>
+          <div class="l"><b>inflow</b>: exact for a flux linear in angle · <b>outflow</b>: Σ<sub>g′</sub> Σ<sub>s1,g→g′</sub> when J<sub>g′</sub>/J<sub>g</sub> is unknown · self-scatter lowered by the same amount</div></div>
+        <div class="eqbox2"><div class="l" style="margin-top:0">3 · Source shape on a ray segment</div>
+          <div class="eq" style="font-size:23px">flat: ψ<sub>out</sub> = ψ<sub>in</sub> e<sup>−τ</sup> + (q / Σ<sub>t</sub>)(1 − e<sup>−τ</sup>)</div>
+          <div class="eq" style="font-size:23px;margin-top:4px">linear: q(r) = q<sub>0</sub> + ∇q · (r − r<sub>c</sub>)</div></div>
+      </div>
+      <figure class="fr col" style="flex:0.95"><div class="frame"><img src="assets/methods/scatter_source_effects.png" alt=""></div>
+        <figcaption>k change when each approximation is removed; pre-release measurements in the CROMA manual</figcaption></figure>
+    </div>
+    <div class="kpi" style="grid-template-columns: repeat(3, 1fr)">
+      <div class="stat"><div class="n">≈ 2000<small>pcm</small></div><div class="l"><b>P0 → P2 next to a big B4C rod</b>: P1 itself fails there; rod equivalence takes over</div></div>
+      <div class="stat"><div class="n">+2–7<small>%</small></div><div class="l"><b>Inflow cost</b>: default with the RSE-MS and ESSM libraries</div></div>
+      <div class="stat"><div class="n">≈ 0<small>pcm</small></div><div class="l"><b>GdAl pins</b>: scattering-order and flat-source errors cancel</div></div>
+    </div>
+    <p class="ref"><b>Reference</b>CROMA itself with P2 scattering, linear source and fine rays, one approximation removed at a time.</p>
+  </div>
+</section>
+
+
+
+<!-- 2 · CROMA methods · Coatings and black rods -->
+<section class="slide" data-title="Coatings and black rods">
+  <div class="hdr"><h2>CROMA: thin coatings and black rods</h2><span class="sec">2 · CROMA methods</span></div>
+  <div class="body">
+    <div class="grid2" style="flex:1">
+      <div class="col">
+        <h3 class="sub">Coating sub-rays <span class="muted small">· IFBA, WABA</span></h3>
+        <figure class="fr" style="height:205px"><div class="frame"><img src="assets/charts/subray_chord.png" alt=""></div></figure>
+        <figure class="fr mt" style="height:205px"><div class="frame"><img src="assets/charts/subray_ifba_dk.png" alt=""></div></figure>
+        <p class="cap">10 µm ZrB₂: thin on average (τ 0.17), black to a grazing ray (τ 4.9); sub-rays only there, on by default</p>
+      </div>
+      <div class="col">
+        <h3 class="sub">Rod equivalence <span class="muted small">· B4C, Ag-In-Cd, Hf</span></h3>
+        <figure class="fr" style="height:205px"><div class="frame"><img src="assets/charts/ore_schematic.png" alt=""></div></figure>
+        <figure class="fr mt" style="height:205px"><div class="frame"><img src="assets/charts/ore_rodded_dk.png" alt=""></div></figure>
+        <p class="cap">One 1-D cylinder solve per absorber kind during the run; on by default with the ESSM library</p>
+      </div>
+    </div>
+    <p class="ref"><b>Reference</b>montex continuous-energy Monte Carlo, ENDF/B-VII.1, U-238 resonance-scattering kernel on: VERA IFBA lattices (σ 5–9 pcm) and the rodded lattice sets (σ 5–11 pcm).</p>
+  </div>
+</section>
+
+<!-- 2 · CROMA methods · Depletion -->
+<section class="slide" data-title="Depletion">
+  <div class="hdr"><h2>CROMA: depletion by CRAM on the full chain</h2><span class="sec">2 · CROMA methods</span></div>
+  <div class="body">
+    <div class="row" style="flex:1">
+      <figure class="fr col" style="flex:0.72"><div class="frame"><img src="assets/methods/depletion_methods_v.png" alt=""></div></figure>
+      <div class="col" style="flex:1.28;justify-content:center">
+        <table class="t cmp"><tr><th>Solver</th><th>Idea</th><th>Weak point</th><th>Where</th></tr>
+          <tr><td>Linear chains</td><td>Bateman sums along straight chains</td><td>loops cut; near-equal rates cancel</td><td>SPHINCS option</td></tr>
+          <tr><td>Krylov + Taylor</td><td>exp of a small Arnoldi matrix</td><td>stiffest rows set aside; I-135, Sm-149 oscillate on long chains</td><td>SPHINCS default (39 nuclides)</td></tr>
+          <tr class="pick"><td>CRAM-16 ✓</td><td>e<sup>AΔt</sup> ≈ α<sub>0</sub> + 2Re Σ α<sub>k</sub>(AΔt − θ<sub>k</sub>I)<sup>−1</sup></td><td>error ~10<sup>−15</sup> on the whole negative axis</td><td>CROMA, 295 nuclides</td></tr></table>
+      </div>
+    </div>
+<div class="kpi" style="grid-template-columns: repeat(3, 1fr)">
+      <div class="stat"><div class="n">≤ 0.8<small>pcm</small></div><div class="l"><b>295-nuclide chain</b> vs the full 1444, 215 states</div></div>
+      <div class="stat"><div class="n">P–C<small>+ Gd fit</small></div><div class="l"><b>Predictor–corrector</b>, densities averaged; quadratic Gd absorption fit</div></div>
+    </div>
+    <p class="ref"><b>Reference</b>for ≤ 0.8 pcm, CROMA with the full 1444-nuclide ENDF/B-VII.1 chain, same binary and decks: 9 assembly depletions (APR1400, i-SMR, YGN3), 215 states.</p>
+  </div>
+</section>
+
+<!-- 2 · CROMA methods · Depletion integrators -->
+<section class="slide" data-title="Depletion integrators">
+  <div class="hdr"><h2>CROMA: depletion integrators for long steps</h2><span class="sec">2 · CROMA methods</span></div>
+  <div class="body">
+    <figure class="fr" style="height:270px"><div class="frame"><img src="assets/functions/depl_integrators.png" alt=""></div></figure>
+    <div class="row mt" style="flex:1;gap:28px">
+      <div class="col" style="flex:1.25">
+        <table class="t cmp tight2"><tr><th>Option</th><th>What it does</th><th>Use when</th></tr>
+          <tr><td><code>type: full · semi</code></td><td>two solves per step (end state reported) or one</td><td>production · scoping, core follow</td></tr>
+          <tr><td><code>corrector_min_step</code></td><td>short steps take one solve until 0.5 GWd/MTU has burned</td><td>automatic; about half the time</td></tr>
+          <tr class="pick"><td><code>integrator: pc · leqi · qeqi</code></td><td>rates constant, or a polynomial in time through past transports</td><td>long steps</td></tr>
+          <tr class="pick"><td><code>gd_treatment: quadratic</code></td><td>Gd rates follow N(Gd155+Gd157) through the step; no extra solve</td><td>gadolinia, long steps</td></tr>
+          <tr><td>Depleting rods · restart · power history</td><td>absorber burns; start from a saved burnup; power per step</td><td>core follow, cycles</td></tr></table>
+      </div>
+      <div class="col" style="flex:0.75">
+        <table class="t cmp tight2"><tr><th>Gd lattice, 1000 MWd/tU steps</th><th class="num">k at 4000</th></tr>
+          <tr><td>full · pc · none</td><td class="num">−1000 pcm</td></tr>
+          <tr class="pick"><td>full · pc · quadratic</td><td class="num">+27 pcm</td></tr>
+          <tr class="pick"><td>full · qeqi · none</td><td class="num">−50 pcm</td></tr>
+          <tr class="pick"><td>semi · qeqi · quadratic (1 solve)</td><td class="num">−291 pcm</td></tr></table>
+        <p class="cap">Measured in montex, which uses the same integrators and keys.</p>
+      </div>
+    </div>
+    <p class="ref"><b>Reference</b>montex Monte Carlo depletion of the same YGN3 16×16 lattice with 8 Gd rods (500 ppm, transient xenon) in 100 MWd/tU steps with full · pc · none; ENDF/B-VII.1, 10⁶ histories × 40 active cycles per transport, σ 9–15 pcm per run. montex shares these integrators and keys with CROMA.</p>
+  </div>
+</section>
+
+<!-- 3 · CROMA libraries · Resonance methods -->
+<section class="slide" data-title="Resonance methods">
+  <div class="hdr"><h2>CROMA: three ways to shield resonances</h2><span class="sec">3 · CROMA libraries</span></div>
+  <div class="body">
+    <div class="grid3" style="flex:1">
+      <div class="col libm">
+        <h3 class="sub">Subgroup <span class="muted small">· subgroup library</span></h3>
+        <figure class="fr" style="flex:1"><div class="frame"><img src="assets/charts/lib_subgroup.png" alt=""></div></figure>
+        <p class="one"><b>Levels fixed in the library</b> · one MOC solve per level</p>
+        <p class="src">Levitt, NSE 49 (1972); Cullen, NSE 55 (1974); Joo et al., ANE 36 (2009)</p>
+      </div>
+      <div class="col libm">
+        <h3 class="sub">RSE-MS <span class="muted small">· RSE-MS library</span></h3>
+        <figure class="fr" style="flex:1"><div class="frame"><img src="assets/charts/lib_rsems.png" alt=""></div></figure>
+        <p class="one"><b>Modes from slowing-down spectra</b> · one MOC solve per mode</p>
+        <p class="src">Kondo et al., NSE 195, 694 (2021); Hébert, NSE 200, S77 (2026)</p>
+      </div>
+      <div class="col libm">
+        <h3 class="sub">ESSM <span class="muted small">· ESSM library</span></h3>
+        <figure class="fr" style="flex:1"><div class="frame"><img src="assets/charts/lib_essm.png" alt=""></div></figure>
+        <p class="one"><b>Table σ(σ<sub>b</sub>, T)</b> · MOC gives σ<sub>b</sub>, iterate</p>
+        <p class="src">Williams &amp; Kim, PHYSOR 2012; Jessee et al. (Polaris), PHYSOR 2014; Kim et al., J. Nucl. Eng. 7 (2026)</p>
+      </div>
+    </div>
+    <p class="cap">All three pictures use the same resonance: U-238 at 6.67 eV (single-level shape, narrow-resonance flux).</p>
+  </div>
+</section>
+
+<!-- 3 · CROMA libraries · Libraries -->
+<section class="slide" data-title="Libraries">
+  <div class="hdr"><h2>CROMA: three libraries, one code</h2><span class="sec">3 · CROMA libraries</span></div>
+  <div class="body">
+    <div class="row" style="flex:1">
+      <div class="col" style="flex:1.25">
+        <table class="t lib">
+          <tr><th></th><th style="white-space:nowrap">Subgroup</th><th style="white-space:nowrap">RSE-MS</th><th class="on" style="white-space:nowrap">ESSM</th></tr>
+          <tr><td>Resonance</td><td>subgroup</td><td>RSE-MS</td><td><b class="navy">ESSM</b></td></tr>
+          <tr><td>Groups</td><td>47</td><td>47</td><td>47</td></tr>
+          <tr><td>Nuclides</td><td>247 physical</td><td>247 evaluations</td><td>229 resonance tables, 295-nuclide chain</td></tr>
+          <tr><td>Scope</td><td>everything, incl. boron search</td><td>2-D only, no feedback</td><td>2-D and 3-D, depletion, branches, T/H, GPU</td></tr>
+          <tr><td>Access</td><td>by technical agreement</td><td>in-house</td><td><b class="navy">public, recommended</b> (checksum, commit, version stamped)</td></tr>
+        </table>
+      </div>
+      <figure class="fr col" style="flex:1">
+        <div class="frame"><img src="assets/charts/ismr_assembly_library_dk.png" alt=""></div>
+        <figcaption>i-SMR 1/8 assembly, 4.00 % UO₂, 21 burnups to 50 MWd/kgHM; RSE-MS largest +36 pcm, ESSM −154 pcm at BOC</figcaption>
+      </figure>
+    </div>
+    <div class="kpi" style="grid-template-columns: repeat(3, 1fr)">
+      <div class="stat"><div class="n">243 · 94 · 16<small>pcm</small></div><div class="l"><b>RMS, i-SMR assembly depletion</b>: subgroup · ESSM · RSE-MS</div></div>
+      <div class="stat"><div class="n">1.7–1.9<small>×</small></div><div class="l"><b>RSE-MS cost</b> vs subgroup, CPU</div></div>
+      <div class="stat"><div class="n">1.04–1.10<small>×</small></div><div class="l"><b>ESSM cost</b> vs subgroup, GPU</div></div>
+    </div>
+    <p class="ref"><b>Reference</b>montex 0.1.6 depletion of the same i-SMR 1/8 assembly (4.00 % UO₂, fuel 800 K, coolant 595 K, 0 ppm, no xenon) on CROMA's chain, σ 7–12 pcm. Subgroup and RSE-MS: a development build; ESSM: CROMA 0.3.0 on the same deck.</p>
+  </div>
+</section>
+
+<!-- 4 · CROMA results · Three libraries: accuracy -->
+<section class="slide" data-title="Three libraries: accuracy">
+  <div class="hdr"><h2>CROMA: library accuracy against Monte Carlo</h2><span class="sec">4 · CROMA results</span></div>
+  <div class="body">
+    <div class="row" style="flex:1">
+      <figure class="fr col" style="flex:1">
+        <div class="frame"><img src="assets/charts/lib_three_accuracy.png" alt=""></div>
+        <figcaption>LVS lattice set: 230 PWR assemblies (APR1400, OPR1000, i-SMR; fresh and burnt; 40 with control rods) vs montex. RMS of the k error, pcm. RSE-MS and ESSM both beat subgroup, unrodded and rodded.</figcaption>
+      </figure>
+    </div>
+    <div class="kpi" style="grid-template-columns: repeat(3, 1fr)">
+      <div class="stat"><div class="n">38 · 60<small>pcm</small></div><div class="l"><b>RSE-MS</b> — the most accurate; 2-D lattice work</div></div>
+      <div class="stat"><div class="n">105 · 142<small>pcm</small></div><div class="l"><b>ESSM</b> — every feature: 3-D, depletion, T/H, GPU</div></div>
+      <div class="stat"><div class="n">143 · 459<small>pcm</small></div><div class="l"><b>Subgroup</b> — rodded lattices are its weak point</div></div>
+    </div>
+    <p class="ref"><b>Reference</b>montex 0.1.6 continuous-energy Monte Carlo, ENDF/B-VII.1, U-238 resonance-scattering kernel on, σ 1.4–9.2 pcm; burnt lattices as fixed compositions. The RSE-MS bars come from a later campaign than the ESSM and subgroup bars.</p>
+  </div>
+</section>
+
+<!-- 4 · CROMA results · Libraries on VERA -->
+<section class="slide" data-title="Libraries on VERA">
+  <div class="hdr"><h2>CROMA: VERA, 2-D lattices to a 3-D core</h2><span class="sec">4 · CROMA results</span></div>
+  <div class="body">
+    <figure class="fr" style="flex:1"><div class="frame"><img src="assets/methods/libs_vera.png" alt=""></div>
+      <figcaption>Same CROMA build, each library at its production setting. Monte Carlo: montex with the resonance-scattering kernel; KENO values from the benchmark.</figcaption></figure>
+    <div class="kpi" style="grid-template-columns: repeat(3, 1fr)">
+      <div class="stat"><div class="n">282 · 82 · 34<small>pcm</small></div><div class="l"><b>VERA 2-D, RMS</b>: subgroup · ESSM · RSE-MS</div></div>
+      <div class="stat"><div class="n">140<small>→ 35 pcm</small></div><div class="l"><b>VERA 3-D, 13 states</b>: subgroup → ESSM, RSE-MS</div></div>
+      <div class="stat"><div class="n">14.7<small>pcm</small></div><div class="l"><b>VERA 3-D core, 15 states</b>, ESSM; bank worths within 1.4 %</div></div>
+    </div>
+    <p class="ref"><b>Reference</b>2-D: montex 0.1.6, ENDF/B-VII.1, resonance-scattering kernel on, σ 5–9 pcm. 3-D assemblies and core: continuous-energy KENO-VI values of the VERA benchmark, ENDF/B-VII.0, 5–50 billion histories, σ < 1.5 pcm.</p>
+  </div>
+</section>
+
+<!-- 4 · CROMA results · Libraries on BEAVRS -->
+<section class="slide" data-title="Libraries on BEAVRS">
+  <div class="hdr"><h2>CROMA: BEAVRS, measured boron and rod worths</h2><span class="sec">4 · CROMA results</span></div>
+  <div class="body">
+    <figure class="fr" style="flex:1"><div class="frame"><img src="assets/methods/libs_beavrs.png" alt=""></div>
+      <figcaption>BEAVRS cycle 1, hot zero power, 3-D 38 planes. Same core model; subgroup library, ESSM library 1.0.0 (CROMA 0.3.0 release), RSE-MS library build 4si (rods out only).</figcaption></figure>
+    <div class="kpi" style="grid-template-columns: repeat(3, 1fr)">
+      <div class="stat"><div class="n">−11.3<small>→ −0.8 ppm</small></div><div class="l"><b>All rods out</b>, critical boron (measured 975 ppm)</div></div>
+      <div class="stat"><div class="n">16.4<small>→ 9.2 ppm</small></div><div class="l"><b>Bank walk, RMS</b> over 5 measured states</div></div>
+      <div class="stat"><div class="n">+3.2<small>→ +1.4 %</small></div><div class="l"><b>Total rod worth</b>, 7 banks</div></div>
+    </div>
+    <p class="ref"><b>Reference</b>measured plant data, BEAVRS release 3.0.2 (MIT), cycle 1 hot zero power: critical boron in five rod states and seven bank worths.</p>
+  </div>
+</section>
+
+<!-- 4 · CROMA results · CROMA accuracy -->
+<section class="slide" data-title="CROMA accuracy">
+  <div class="hdr"><h2>CROMA: APR1400 3-D and BEAVRS letdown</h2><span class="sec">4 · CROMA results</span></div>
+  <div class="body">
+    <div class="row" style="flex:1">
+      <figure class="fr col">
+        <div class="frame"><img src="assets/croma/apr1400_3d_axial_power_vs_mccard.png" alt=""></div>
+        <figcaption>APR1400 3-D (APR04), 9 states, <b>subgroup library</b>: axial power vs McCARD</figcaption>
+      </figure>
+      <figure class="fr col">
+        <div class="frame"><img src="assets/croma/beavrs_hfp_boron_letdown_vs_measured.png" alt=""></div>
+        <figcaption>BEAVRS cycles 1–2, <b>subgroup library</b>: critical boron vs plant measurement (cycle 2 letdown RMS 8.8 ppm)</figcaption>
+      </figure>
+    </div>
+    <div class="kpi" style="grid-template-columns: repeat(3, 1fr)">
+      <div class="stat"><div class="n">974<small>ppm</small></div><div class="l"><b>BEAVRS C1 HZP boron</b>, ESSM — measured 975</div></div>
+      <div class="stat"><div class="n">≤ 13<small>pcm</small></div><div class="l"><b>k∞ vs conventional MOC code</b>, both on the subgroup library, 864 states</div></div>
+      <div class="stat"><div class="n">+116…125<small>pcm</small></div><div class="l"><b>C5G7-3D vs MCNP</b>, axial MOC; the benchmark's 7-group cross sections</div></div>
+    </div>
+    <p class="ref"><b>Reference</b>APR1400: McCARD, ENDF/B-VII.1, 500,000 histories × 500 active cycles, σ 4 pcm (benchmark book). BEAVRS: measured boron letdown, cycle 1 hot full power, 29 points. C5G7-3D: multigroup MCNP, 500 million histories.</p>
+  </div>
+</section>
+
+<!-- 4 · CROMA results · CROMA speed -->
+<section class="slide" data-title="CROMA speed">
+  <div class="hdr"><h2>CROMA: 200× faster than a conventional lattice code</h2><span class="sec">4 · CROMA results</span></div>
+  <div class="body">
+    <div class="row" style="flex:1">
+      <div class="col" style="flex:1.2">
+      <figure class="fr" style="flex:1">
+        <div class="frame"><img src="assets/charts/croma_vs_conventional_cpu.png" alt=""></div>
+        <figcaption>YGN-3, one burnup; Threadripper PRO 7985WX, both codes pinned to cores 0–31; minimum of 2–5 runs</figcaption>
+      </figure>
+      </div>
+      <div class="col" style="flex:0.8">
+        <figure class="fr" style="flex:1"><div class="frame ph">video: i-SMR lattice deck, conventional code · CROMA CPU · CROMA GPU</div><figcaption>To be recorded on the lab server (RTX 4090)</figcaption></figure>
+      </div>
+    </div>
+    <div class="kpi" style="grid-template-columns: repeat(3, 1fr)">
+      <div class="stat"><div class="n">1.4–3.8<small>×</small></div><div class="l"><b>Same CPU, same library and deck</b> as a conventional MOC code</div></div>
+      <div class="stat"><div class="n">~200<small>×</small></div><div class="l"><b>One GPU</b> vs a conventional lattice code on one CPU</div></div>
+    </div>
+    <p class="ref ghost"></p>
+  </div>
+</section>
+
+<!-- 4 · CROMA results · GPU -->
+<section class="slide" data-title="GPU">
+  <div class="hdr"><h2>CROMA: one GPU, many states</h2><span class="sec">4 · CROMA results</span></div>
+  <div class="body">
+    <div class="row" style="flex:1;gap:28px">
+      <figure class="fr col" style="flex:1.5">
+      <div class="frame"><img src="assets/charts/croma_gpu_timing.png" alt=""></div>
+      <figcaption>Left: APR1400 single-assembly cross-section deck, 432 states, Δk within 2.5 pcm of CPU. Right: APR1400 3-D quarter core, 2× EPYC 9654 host, MPI one GPU per rank</figcaption>
+    </figure>
+      <div class="col" style="flex:0.6;justify-content:center"><div class="dl"><div class="k">On the GPU</div><div class="v">MOC sweep, subgroup and ESSM resonance, 3-D CMFD, axial solves</div><div class="k">On the host</div><div class="v">cross-section assembly, T/H, boron search, depletion, edits</div></div></div>
+    </div>
+<div class="kpi" style="grid-template-columns: repeat(3, 1fr)">
+      <div class="stat"><div class="n">3–4<small>jobs</small></div><div class="l"><b>Assembly decks at once on one RTX 4090</b> — small GPU memory per job</div></div>
+    </div>
+    <p class="ref ghost"></p>
+  </div>
+</section>
+
+<!-- 4 · CROMA results · Speed vs published -->
+<section class="slide" data-title="Speed vs published">
+  <div class="hdr"><h2>CROMA: speed against published MOC codes</h2><span class="sec">4 · CROMA results</span></div>
+  <div class="body">
+    <figure class="fr" style="flex:1"><div class="frame"><img src="assets/methods/perf_vs_published.png" alt=""></div>
+      <figcaption>Published wall times as reported in the papers; CROMA measured on RTX 4090. The published side runs older GPUs and CPU clusters.</figcaption></figure>
+    <div class="kpi" style="grid-template-columns: repeat(3, 1fr)">
+      <div class="stat"><div class="n">10.8<small>×</small></div><div class="l"><b>APR1400 2-D, one GPU each</b>; MOC part 22.5×</div></div>
+      <div class="stat"><div class="n">~11<small>× per GPU</small></div><div class="l"><b>APR1400 3-D</b>: 2 GPUs, 36 planes vs 16 GPUs, 16 planes</div></div>
+      <div class="stat"><div class="n">4.8–6.0<small>×</small></div><div class="l"><b>VERA 3-D assemblies</b>: 1 GPU vs 58 CPU cores</div></div>
+    </div>
+    <p class="ref ghost"></p>
+  </div>
+</section>
+
+<!-- 5 · CROMA functions · CROMA functions -->
+<section class="slide" data-title="CROMA functions">
+  <div class="hdr"><h2>CROMA: what it computes</h2><span class="sec">5 · CROMA functions</span></div>
+  <div class="body">
+    <div class="fgrid" style="grid-template-columns: repeat(3, 1fr)">
+      <div class="fcell"><div class="fimg"><img src="assets/functions/croma_fn_assembly.png" alt=""></div><div class="ft">Assembly, 2-D</div><div class="fd">depletion with Gd, IFBA; few-group constants and ADF for HYBRID and nodal codes</div></div>
+      <div class="fcell"><div class="fimg"><img src="assets/functions/croma_fn_branch.png" alt=""></div><div class="ft">Branch calculation</div><div class="fd">boron, fuel and moderator temperature, density, rods at chosen burnups</div></div>
+      <div class="fcell"><div class="fimg"><img src="assets/functions/croma_fn_multidoc.png" alt=""></div><div class="ft">Multi-document deck</div><div class="fd">one file, one run: rod moves, boron and power changes in order</div></div>
+      <div class="fcell"><div class="fimg"><img src="assets/functions/croma_fn_th.png" alt=""></div><div class="ft">T/H feedback</div><div class="fd">closed channels and pellet conduction set Tf, Tm, density; boron search</div></div>
+      <div class="fcell"><div class="fimg"><img src="assets/functions/croma_fn_core2d.png" alt=""></div><div class="ft">2-D core</div><div class="fd">quarter or full core with reflector; APR1400 9 states</div></div>
+      <div class="fcell"><div class="fimg"><img src="assets/functions/croma_fn_core3d.png" alt=""></div><div class="ft">3-D core</div><div class="fd">2D/1D with rods, T/H, depletion, reload; one GPU per MPI rank</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · CROMA functions · Core calculations -->
+<section class="slide" data-title="Core calculations">
+  <div class="hdr"><h2>CROMA: core calculations with feedback, rods, cycles</h2><span class="sec">5 · CROMA functions</span></div>
+  <div class="body">
+    <div class="row" style="flex:1">
+      <div class="col" style="flex:1.25;justify-content:center">
+        <div class="dl"><div class="k">T/H feedback</div><div class="v">closed channels and pellet conduction set T<sub>f</sub>, T<sub>m</sub>, density</div><div class="k">Critical boron search</div><div class="v">boron found at every state</div><div class="k">Control-rod banks</div><div class="v">positions per bank; fingers into neighbour assemblies</div><div class="k">Depleting rods</div><div class="v">the absorber burns with the fuel and keeps its state</div><div class="k">Multi-cycle reload</div><div class="v"><code>shuffle_map</code> places burnt assemblies, with rotations</div><div class="k">Restart</div><div class="v">a later run starts from a saved burnup</div><div class="k">Power history</div><div class="v">each step burns at its own power</div></div>
+      </div>
+      <figure class="fr col" style="flex:0.8">
+        <div class="frame"><img src="assets/charts/beavrs_c2_reload_map.png" alt=""></div>
+        <figcaption>BEAVRS cycle 2, quarter core, from one CROMA deck: <code>core.shuffle_map</code> places each burnt assembly by its cycle-1 position.</figcaption>
+      </figure>
+    </div>
+    <div class="kpi" style="grid-template-columns: repeat(3, 1fr)">
+      <div class="stat"><div class="n">2 h 56<small>min</small></div><div class="l"><b>APR1400 3-D quarter core, a whole cycle</b> — 36 planes, T/H and boron search, 21 states; two RTX 4090</div></div>
+      <div class="stat"><div class="n">28<small>min</small></div><div class="l"><b>BEAVRS cycle 1, HZP, 3-D</b> — critical boron in all 8 rod states; one RTX 4090</div></div>
+    </div>
+    <p class="ref ghost"></p>
+  </div>
+</section>
+
+<!-- 6 · CROMA ease of use · CROMA YAML -->
+<section class="slide" data-title="CROMA YAML">
+  <div class="hdr"><h2>CROMA: YAML input with a schema</h2><span class="sec">6 · CROMA ease of use</span></div>
+  <div class="body">
+    <div class="row" style="flex:1;gap:28px">
+      <figure class="fr col" style="flex:1"><div class="frame"><img src="assets/functions/croma_input_hierarchy.png" alt=""></div>
+        <figcaption>One YAML deck: isotopes → material → cell → pin → assembly → core, declared bottom-up</figcaption></figure>
+      <div class="col" style="flex:1">
+        <div class="term" style="font-size:13px;white-space:pre-wrap;word-break:break-all"># yaml-language-server: $schema=https://dnegri.github.io/croma/schema/croma.schema.json</div>
+        <figure class="fr mt" style="flex:1"><div class="frame"><video src="assets/video/vscode_schema.mp4" data-poster="assets/video/vscode_schema_poster.jpg" muted playsinline data-autoplay></video></div>
+          <figcaption>VS Code with the YAML extension, the manual's i-SMR deck: key and value completion, hover help, a misspelt key flagged</figcaption></figure>
+        <div class="dl mt"><div class="k">Schema</div><div class="v">published for CROMA, SPHINCS and MONTEX; the code checks the same schema</div><div class="k">Editor</div><div class="v">completion, hover help, errors while typing</div><div class="k">Run</div><div class="v"><code>--yaml-test</code> checks a deck without running it</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · CROMA ease of use · CROMA include -->
+<section class="slide" data-title="CROMA include">
+  <div class="hdr"><h2>CROMA: keep the model in files, include them</h2><span class="sec">6 · CROMA ease of use</span></div>
+  <div class="body">
+    <div class="row" style="flex:1">
+      <figure class="fr col" style="flex:1"><div class="frame"><img src="assets/methods/include_tree.png" alt=""></div>
+        <figcaption>Compounds, fuels and the core geometry kept once; every case deck includes them. The manual's BEAVRS model is built this way.</figcaption></figure>
+      <div class="col" style="flex:1">
+        <p class="one" style="margin-top:0"><b>fuels.yaml</b> · fuel materials, saved once</p>
+        <div class="term" style="font-size:14px">material:
+  - { id: UO2_40, density: 10.29, temperature: 900.0,
+      type: fuel, depletable: true, isotope_unit: weight_percent,
+      isotopes: { U235: 4.0 } }
+  - { id: UO2G8, density: 9.95, temperature: 900.0,
+      type: fuel, depletable: true, isotope_unit: weight_percent,
+      isotopes: { U235: 3.2, Gd2O3: 8.0 } }</div>
+        <p class="one"><b>hzp.yaml</b> · one case: include the model, write the state</p>
+        <div class="term" style="font-size:14px">include: [compositions.yaml, fuels.yaml, core_ismr.yaml]
+
+core:
+  mod_temp: 583.0
+  fuel_temp: 583.0</div>
+        <div class="dl"><div class="k">Merging</div><div class="v">maps by key, records by <code>id</code>: a case can override one entry</div><div class="k">Path or URL</div><div class="v">and the <code>.out</code> echoes every included file</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · CROMA ease of use · Ease of use -->
+<section class="slide" data-title="Ease of use">
+  <div class="hdr"><h2>CROMA: every error at once, output by name</h2><span class="sec">6 · CROMA ease of use</span></div>
+  <div class="body">
+    <div class="row" style="flex:1">
+      <figure class="fr col" style="flex:1.45">
+        <div class="frame"><video src="assets/video/croma_usability.mp4" data-poster="assets/video/croma_usability_poster.jpg" muted playsinline data-autoplay></video></div>
+        <figcaption>Recorded on the lab server: i-SMR 17×17 assembly from the manual, ESSM library</figcaption>
+      </figure>
+      <div class="col" style="flex:0.75;justify-content:center">
+        <div class="dl"><div class="k">Input</div><div class="v">one YAML file</div><div class="k">Errors</div><div class="v">all at once, each with its line</div><div class="k"><code>--yaml-test</code></div><div class="v">check without running</div><div class="k">Output</div><div class="v">one HDF5 file; <code>.out</code> sections by name</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · HYBRID · HYBRID pipeline -->
+<section class="slide" data-title="HYBRID pipeline">
+  <div class="hdr"><h2>HYBRID: no input file, modules you combine</h2><span class="sec">7 · HYBRID</span></div>
+  <div class="body">
+    <div class="term" style="font-size:20px;padding:14px 20px">$ hybrid a01.croma          →  a01.hbd  ·  format detected  ·  self-test  ·  RESULT: PASS</div>
+    <div class="flow sm mt">
+      <div class="node"><div class="t">*2hybrid</div><div class="d">read CROMA, MONTEX, PRAGMA, … into one format</div></div><div class="arr">→</div>
+      <div class="node"><div class="t">isotope</div><div class="d">34 nuclides + residual</div></div><div class="arr">→</div>
+      <div class="node on"><div class="t">sph</div><div class="d">pin SPH factors, SPHINCS inside</div></div><div class="arr">→</div>
+      <div class="node"><div class="t">df · hom</div><div class="d">DF and reflector γ · nodal 2-group homogenization</div></div><div class="arr">→</div>
+      <div class="node"><div class="t">func</div><div class="d">branch functions → .hbd</div></div><div class="arr">→</div>
+      <div class="node on"><div class="t">test</div><div class="d">re-solve every state, PASS / FAIL</div></div>
+    </div>
+    <table class="t cmp big mt2"><tr><th>Purpose</th><th>Command</th><th>Modules</th></tr>
+      <tr class="pick"><td>Pin-wise fuel table</td><td><code>hybrid a01.croma</code></td><td>2hybrid → isotope → sph → func → test</td></tr>
+      <tr><td>Nodal 2-group table</td><td><code>hybrid --hom on --adf on a01.croma</code></td><td>2hybrid → isotope → hom → func</td></tr>
+      <tr><td>Radial reflector</td><td><code>hybrid.refl --type CROMA --df auto radial.croma</code></td><td>2hybrid → sph → df (γ)</td></tr>
+      <tr><td>Axial reflector</td><td><code>hybrid.axrefl --df auto core_axial.h5</code></td><td>2hybrid → sph → df (γ)</td></tr>
+      <tr><td>History correction</td><td><code>hybrid --dhc …</code></td><td>adds DHC tables to the .hbd</td></tr>
+      <tr><td>Check a table</td><td><code>hybrid_test a01.hbd</code></td><td>test</td></tr></table>
+  </div>
+</section>
+
+<!-- 7 · HYBRID · SPH vs DF -->
+<section class="slide" data-title="SPH vs DF">
+  <div class="hdr"><h2>HYBRID: SPH for pin-wise equivalence</h2><span class="sec">7 · HYBRID</span></div>
+  <div class="body">
+    <div class="row" style="flex:1">
+      <figure class="fr col" style="flex:1.5"><div class="frame"><img src="assets/methods/sph_vs_df.png" alt=""></div><figcaption>Two pins: transport flux (grey) and the homogenized solution (navy)</figcaption></figure>
+      <figure class="fr col" style="flex:0.75"><div class="frame"><img src="assets/methods/sph_effect.png" alt=""></div>
+        <figcaption>≤ 16 SPH iterations per state (312 states, |Δk| &lt; 10<sup>−6</sup>)</figcaption></figure>
+    </div>
+    <div class="row mt"><div class="col">
+        <table class="t cmp tight2"><tr><th></th><th>Discontinuity factors</th><th>SPH ✓</th></tr>
+          <tr><td>Corrects at</td><td>the faces</td><td>the volume</td></tr>
+          <tr><td>Pin cross sections</td><td>flux-weighted, unchanged</td><td>Σ and D scaled by μ</td></tr>
+          <tr><td>Pin-average flux</td><td>= transport</td><td>= transport / μ</td></tr>
+          <tr><td>Flux at a face</td><td>jumps: f<sub>A</sub>φ<sub>A</sub> = f<sub>B</sub>φ<sub>B</sub></td><td>continuous</td></tr>
+          <tr><td>Keeps</td><td>reaction rates and every face current</td><td>reaction rates and each pin's net leakage</td></tr>
+          <tr class="pick"><td>Core solver · data</td><td>new interface condition (SP3: two per face) · 4 faces × G</td><td>unchanged · 1 × G</td></tr></table>
+        <p class="one"><b>HYBRID writes both tablesets:</b> pin-wise with SPH, and 2-group nodal with assembly ADF.</p>
+    </div></div>
+    <p class="ref"><b>Reference</b>the transport solution of each problem: CROMA for the i-SMR assembly; a direct whole-core transport code for C5G7 (Cho et al. 2021); PRAGMA Monte Carlo, 10 M histories per cycle, σ ≈ 3 pcm, for the checkerboard.</p>
+  </div>
+</section>
+
+<!-- 7 · HYBRID · Tableset -->
+<section class="slide" data-title="Tableset">
+  <div class="hdr"><h2>HYBRID: 34 nuclides per pin, branch functions</h2><span class="sec">7 · HYBRID</span></div>
+  <div class="body">
+    <div class="row" style="flex:1">
+      <div class="col" style="flex:1">
+        <table class="t cmp"><tr><th>Kept per pin</th><th>Nuclides</th><th>Why</th></tr>
+          <tr><td>Actinides</td><td>20 heavy nuclides, U to Cm</td><td>fuel burns, Pu builds up</td></tr>
+          <tr><td>Xenon</td><td>I-135, Xe-135</td><td>poison that follows power</td></tr>
+          <tr><td>Samarium chain</td><td>Nd-147, Pm-147, Pm-148, Pm-148m, Pm-149, Sm-149</td><td>Sm-149 and the Pm that feeds it; Pm-148m absorbs strongly</td></tr>
+          <tr><td>Boron, water</td><td>B-10, H<sub>2</sub>O</td><td>set by ppm and T/H density</td></tr>
+          <tr><td>Burnable absorbers</td><td>Gd, Er, B-10 lumps</td><td>burn out over the cycle</td></tr>
+          <tr class="pick"><td>Residual</td><td>everything else, one macroscopic term</td><td>keeps Σ exact</td></tr></table>
+      </div>
+      <div class="col" style="flex:0.9">
+        <table class="t cmp"><tr><th>Table type</th><th>Keeps</th><th>Gap</th></tr>
+          <tr><td>Macroscopic</td><td>small</td><td>no pin-wise Xe, Sm, depletion</td></tr>
+          <tr><td>Full microscopic</td><td>everything</td><td>size, chain</td></tr>
+          <tr class="pick"><td>Lumped + residual ✓</td><td>34 nuclides burn per pin; Σ exact</td><td>—</td></tr></table>
+        <div class="eqbox2 mt2"><div class="eq" style="font-size:23px">Σ = Σ<sub>i</sub> N<sub>i</sub>σ<sub>i</sub> + Σ<sub>res</sub>,&nbsp; σ<sub>i</sub>(b, x) = σ<sub>i</sub><sup>ref</sup>(b) + Σ<sub>j</sub>Σ<sub>n≤3</sub> a<sub>ijn</sub>(b) Δx<sub>j</sub><sup>n</sup></div>
+          <div class="l">x: boron, √T<sub>f</sub>, T<sub>m</sub>, moderator density, xenon · quadratic in burnup</div></div>
+        
+        
+      </div>
+    </div>
+    <div class="kpi" style="grid-template-columns: repeat(3, 1fr)">
+      <div class="stat"><div class="n">0.1<small>pcm</small></div><div class="l"><b>Reconstruction</b>, 34 lattices to 65 GWd/MTU</div></div>
+      <div class="stat"><div class="n">−0.07…+2.8<small>pcm</small></div><div class="l"><b>YGN-3, 432 states</b></div></div>
+    </div>
+    <p class="ref"><b>Reference</b>the lattice code's own k at every tabulated state, re-solved by SPHINCS from the table.</p>
+  </div>
+</section>
+
+<!-- 7 · HYBRID · Reflector -->
+<section class="slide" data-title="Reflector">
+  <div class="hdr"><h2>HYBRID: reflector D correction</h2><span class="sec">7 · HYBRID</span></div>
+  <div class="body">
+    <div class="row" style="height:250px">
+      <figure class="fr col" style="flex:1"><div class="frame"><img src="assets/sphincs/refl_wjlee_s07_0.png" alt=""></div>
+        <figcaption>Minicore for reflector XS: fuel, baffle, water (CROMA)</figcaption></figure>
+      <figure class="fr col" style="flex:1.05"><div class="frame"><img src="assets/sphincs/refl_kns_gamma_by_group.png" alt=""></div>
+        <figcaption>γ by group: &gt; 1 in the fast group, &lt; 1 below</figcaption></figure>
+      <div class="col" style="flex:0.9;justify-content:center">
+        <div class="eqbox2"><div class="eq">J<sup>hom</sup><sub>s</sub>(γ) = J<sup>het</sup><sub>s</sub></div>
+          <div class="eq" style="margin-top:6px">D<sub>refl</sub> ← γ̄ · D<sup>SPH</sup><sub>refl</sub></div>
+          <div class="l">After SPH converges; closed form, no extra iteration; fuel XS and core solver unchanged</div></div>
+      </div>
+    </div>
+    <figure class="fr mt" style="flex:1"><div class="frame"><img src="assets/sphincs/refl_apr1400_9states.png" alt=""></div>
+      <figcaption>APR1400 2-D benchmark, 9 states, SPHINCS pin-by-pin 4 groups vs CROMA (subgroup library). W. J. Lee, S. H. Cho, S. G. Hong (Hanyang Univ.), J. Yoon (KINGS), KNS 2026.</figcaption></figure>
+    <p class="ref"><b>Reference</b>CROMA 2-D with the subgroup library (47 groups, ENDF/B-VII.1), all rods out, no xenon; CROMA also produced the cross sections.</p>
+  </div>
+</section>
+
+<!-- 7 · HYBRID · HYBRID verification -->
+<section class="slide" data-title="HYBRID verification">
+  <div class="hdr"><h2>HYBRID: self-test on every tableset</h2><span class="sec">7 · HYBRID</span></div>
+  <div class="body">
+    <div class="row" style="flex:1">
+      <div class="col" style="flex:1.35">
+        <table class="t">
+          <tr><th>Check</th><th class="num">Result</th></tr>
+          <tr><td>Self-test, CROMA YGN-3 fuel, 432 states — k reconstruction</td><td class="num">−0.07 … +2.8 pcm</td></tr>
+          <tr><td>Self-test, i-SMR assemblies A1 / A8 — SPH reconstruction</td><td class="num">−0.20 / −0.24 pcm</td></tr>
+          <tr><td>34 YGN-3 lattices, 0–65 GWd/MTU — reconstruction</td><td class="num">0.1 pcm</td></tr>
+          <tr><td>Same, SPHINCS depletion trajectory vs CROMA</td><td class="num">24–38 pcm</td></tr>
+          <tr><td>Radial reflector, full-core self-test</td><td class="num">149.5 pcm (gate 1000)</td></tr>
+          <tr><td>APR1400 2-D core, HZP 1000 ppm — assembly power RMS</td><td class="num">0.45–1.16 %</td></tr>
+        </table>
+        <p class="cap">Built-in gates below: every run ends with RESULT: PASS or FAIL.</p>
+      </div>
+    </div>
+    <div class="kpi" style="grid-template-columns: repeat(3, 1fr)">
+      <div class="stat"><div class="n">30<small>pcm</small></div><div class="l"><b>Single assembly</b>, every case</div></div>
+      <div class="stat"><div class="n">300<small>pcm</small></div><div class="l"><b>Depletion trajectory</b></div></div>
+      <div class="stat"><div class="n">1000<small>pcm</small></div><div class="l"><b>Radial full core</b></div></div>
+    </div>
+    <p class="ref"><b>Reference</b>the lattice code's own k at every tabulated state, re-solved by SPHINCS from the table (a check of the table, not of the core model). APR1400 2-D core: the 2-D lattice code result.</p>
+  </div>
+</section>
+
+<!-- 7 · HYBRID · Reflector APR1400 3-D -->
+<section class="slide" data-title="Reflector APR1400 3-D">
+  <div class="hdr"><h2>HYBRID: reflector correction, APR1400 3-D</h2><span class="sec">7 · HYBRID</span></div>
+  <div class="body">
+    <div class="row" style="flex:1">
+      <figure class="fr col" style="flex:1.05"><div class="frame"><img src="assets/sphincs/refl_kns_apr1400_3d_maps.png" alt=""></div>
+        <figcaption>V06 (HFP, 1000 ppm): assembly (top) and pin (bottom) power error, SPH · SPH + D correction</figcaption></figure>
+      <figure class="fr col" style="flex:0.9"><div class="frame"><img src="assets/sphincs/refl_kns_apr1400_3d_axial.png" alt=""></div>
+        <figcaption>Axial power vs CROMA 3-D; circles mark spacer-grid layers</figcaption></figure>
+    </div>
+    <div class="kpi" style="grid-template-columns: repeat(3, 1fr)">
+      <div class="stat"><div class="n">+25.9<small>→ +0.2 pcm</small></div><div class="l"><b>k-eff</b> vs CROMA 3-D (1.00794)</div></div>
+      <div class="stat"><div class="n">2.55<small>→ 0.96 %</small></div><div class="l"><b>Assembly power, max</b></div></div>
+      <div class="stat"><div class="n">4.08<small>→ 2.08 %</small></div><div class="l"><b>Pin power, max</b></div></div>
+    </div>
+    <p class="ref"><b>Reference</b>CROMA 3-D, V06 (hot full power, 1000 ppm), spacer grids smeared, k 1.00794; SPHINCS used 4-group pin tables from CROMA.</p>
+  </div>
+</section>
+
+<!-- 8 · SPHINCS · SPHINCS method -->
+<section class="slide" data-title="SPHINCS method">
+  <div class="hdr"><h2>SPHINCS: every pin, in 3-D</h2><span class="sec">8 · SPHINCS</span></div>
+  <div class="body">
+    <div class="row" style="flex:1">
+      <figure class="fr col" style="flex:0.8"><div class="frame"><img src="assets/sphincs/kaist_p4_wholecore_pin_power.png" alt=""></div>
+        <figcaption>Whole core, every fuel rod</figcaption></figure>
+      <figure class="fr col" style="flex:1"><div class="frame"><img src="assets/charts/sphincs_2d1d_schematic.png" alt=""></div>
+        <figcaption>2D/1D with a 2-group assembly CMFD</figcaption></figure>
+      <div class="col" style="flex:0.95;justify-content:center">
+        <table class="t cmp"><tr><th>Pin operator</th><th>Unknowns</th><th>Transport error</th></tr>
+          <tr><td>SP3</td><td>≈ 2× diffusion</td><td>partly in the operator</td></tr>
+          <tr class="pick"><td>Diffusion FDM ✓</td><td>1 per pin, group</td><td>absorbed by SPH</td></tr></table>
+        
+        
+      </div>
+    </div>
+    <div class="kpi" style="grid-template-columns: repeat(3, 1fr)">
+      <div class="stat"><div class="n">31.8<small>s vs 303 s</small></div><div class="l"><b>2D/1D vs whole-core 3-D FDM</b>, 32 threads</div></div>
+      <div class="stat"><div class="n">100<small>→ 6.4 pcm</small></div><div class="l"><b>Rod cusping</b>, flux-weighted, no tuning</div></div>
+    </div>
+    <p class="ref"><b>Reference</b>checkerboard: PRAGMA Monte Carlo, σ ≈ 3 pcm. Rod cusping: SPHINCS with a plane boundary at the rod tip, the largest error over the tip positions of one 10 cm plane.</p>
+  </div>
+</section>
+
+<!-- 8 · SPHINCS · SPHINCS flow -->
+<section class="slide" data-title="SPHINCS flow">
+  <div class="hdr"><h2>SPHINCS: how one calculation runs</h2><span class="sec">8 · SPHINCS</span></div>
+  <div class="body">
+    <div class="row" style="flex:1">
+      <figure class="fr col" style="flex:1.55"><div class="frame"><img src="assets/methods/flow_sphincs.png" alt=""></div></figure>
+      <div class="col" style="flex:0.75;justify-content:center">
+        <table class="t cmp"><tr><th>Piece</th><th>Role</th></tr>
+          <tr><td>Radial 2-D pass</td><td>pin detail in each plane</td></tr>
+          <tr><td>Axial 1-D pass</td><td>couples the planes</td></tr>
+          <tr class="pick"><td>Assembly CMFD</td><td>global shape and k, 2 groups, Wielandt shift</td></tr>
+          <tr><td>T/H, searches</td><td>feedback; critical boron, rod, ASI</td></tr>
+          <tr><td>Depletion</td><td>39 nuclides in every pin</td></tr></table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · SPHINCS · Pin and nodal -->
+<section class="slide" data-title="Pin and nodal">
+  <div class="hdr"><h2>SPHINCS: pin-by-pin and nodal in one code</h2><span class="sec">8 · SPHINCS</span></div>
+  <div class="body">
+    <table class="t cmp"><tr><th>Mode</th><th>Unknowns</th><th>Equivalence</th><th>Pin power</th><th>Tables</th></tr>
+      <tr><td>Nodal · <code>MESH = NODE</code></td><td>assembly nodes, 2 groups, SENM</td><td>assembly ADF</td><td>reconstructed from form functions</td><td>HYBRID nodal</td></tr>
+      <tr class="pick"><td>Pin-by-pin · <code>MESH = PIN</code> ✓</td><td>every pin, 4–8 groups, FDM</td><td>pin SPH</td><td>solved directly</td><td>HYBRID pin-wise</td></tr></table>
+    <figure class="fr mt" style="flex:1"><div class="frame"><img src="assets/methods/nodal_vs_pin.png" alt=""></div>
+      <figcaption>Same tables, both modes. 2-D cores at BOC vs CROMA; i-SMR 3-D vs Monte Carlo, tables from Monte Carlo lattice runs. W. J. Lee et al.</figcaption></figure>
+    <p class="ref"><b>Reference</b>2-D cores: CROMA 2-D at BOC, hot full power, rods out, equilibrium xenon (APR1400, OPR1000 500 ppm; i-SMR 0 ppm). i-SMR 3-D: PRAGMA Monte Carlo, σ 1–3 pcm, with tables from PRAGMA lattice runs.</p>
+  </div>
+</section>
+
+<!-- 8 · SPHINCS · DHC method -->
+<section class="slide" data-title="DHC method">
+  <div class="hdr"><h2>SPHINCS: depletion history correction (DHC)</h2><span class="sec">8 · SPHINCS</span></div>
+  <div class="body">
+    <div class="row" style="flex:1">
+      <figure class="fr col" style="flex:1.1"><div class="frame"><img src="assets/sphincs/dhc_history_variable.png" alt=""></div>
+        <figcaption>Each node carries burnup-averaged history variables: H<sub>TM</sub>, H<sub>TF</sub> (√T<sub>f</sub>), H<sub>P</sub> (ln P), H<sub>rod</sub>. Zero on the reference history.</figcaption></figure>
+      <figure class="fr col" style="flex:0.9"><div class="frame"><img src="assets/sphincs/dhc_rod_fluence.png" alt=""></div>
+        <figcaption>Rod absorption vs rod thermal fluence: eight rodded histories, one curve. Rod terms are indexed by fluence.</figcaption></figure>
+    </div>
+    <div class="row mt" style="gap:24px">
+      <div class="eqbox2 col" style="flex:1.3"><div class="eq">σ<sub>i,g,p</sub> = σ<sup>ref</sup>(b) + branches(ΔS) + Δσ<sup>DHC</sup>(b, H)</div>
+        <div class="eq" style="margin-top:6px">Δσ<sub>i</sub> = α<sub>i</sub>H<sub>TM</sub> + β<sub>i</sub>H<sub>TM</sub>² + γ<sub>i</sub>H<sub>TF</sub> + π<sub>i</sub>H<sub>P</sub> + rod(Φ) + Gd</div></div>
+      
+    </div>
+    <div class="kpi" style="grid-template-columns: repeat(3, 1fr)">
+      <div class="stat"><div class="n">10<small>depletions</small></div><div class="l"><b>CROMA runs</b> per rodded assembly type; per nuclide, group, pin</div></div>
+    </div>
+    <p class="ref ghost"></p>
+  </div>
+</section>
+
+<!-- 8 · SPHINCS · ISC method -->
+<section class="slide" data-title="ISC method">
+  <div class="hdr"><h2>SPHINCS: isotope-indicated spectrum correction (ISC)</h2><span class="sec">8 · SPHINCS</span></div>
+  <div class="body">
+    <div class="row" style="flex:1">
+      <figure class="fr col" style="flex:0.95"><div class="frame"><img src="assets/sphincs/isc_pu239_indicator.png" alt=""></div>
+        <figcaption>Same burnup, different history, different Pu-239: the isotopes remember.</figcaption></figure>
+      <div class="col" style="flex:1.05;justify-content:center">
+        <div class="eqbox2"><div class="eq" style="font-size:23px">σ(n, u) ≈ σ(n<sub>0</sub>, u<sub>0</sub>) + ∂σ/∂u·Δu + <b class="navy">∂σ/∂n·Δn</b> + <b class="navy">Δnᵀ ∂²σ/∂n∂u·Δu</b></div>
+          <div class="l">nominal · branches (today's tables) · <b class="navy">spectral correction</b> · <b class="navy">branch-coefficient correction</b></div></div>
+        <div class="eqbox2 mt"><div class="eq" style="font-size:23px">n = [N<sub>Xe135</sub>, N<sub>Sm149</sub>, ln N<sub>Pu239</sub>, N<sub>U235</sub>]</div>
+          <div class="eq" style="font-size:23px;margin-top:6px">b = argmin ‖Nb − r‖² + λ²‖b‖²</div>
+          <div class="l">Four indicator isotopes per node; Tikhonov fit to off-nominal libraries. Rod absorber burnout from the fluence seen while inserted.</div></div>
+        
+      </div>
+    </div>
+    <div class="kpi" style="grid-template-columns: repeat(3, 1fr)">
+      <div class="stat"><div class="n">9<small>depletions</small></div><div class="l"><b>Lattice runs</b> per assembly type</div></div>
+    </div>
+    <p class="ref ghost"></p>
+  </div>
+</section>
+
+<!-- 8 · SPHINCS · Lattice depletion vs CROMA -->
+<section class="slide" data-title="Lattice depletion vs CROMA">
+  <div class="hdr"><h2>SPHINCS: assembly depletion tracks CROMA</h2><span class="sec">8 · SPHINCS</span></div>
+  <div class="body">
+    <figure class="fr" style="flex:1">
+      <div class="frame"><img src="assets/sphincs/sphincs_vs_croma_lattice_depletion.png" alt=""></div>
+      <figcaption>YGN3 16×16 lattices, 1.28–4.50 w/o, with and without gadolinia. CROMA 2-D MOC (47 groups) → HYBRID tableset → SPHINCS re-depletes the same lattice: no leakage, no feedback, fixed boron.</figcaption>
+    </figure>
+    <div class="kpi" style="grid-template-columns: repeat(3, 1fr)">
+      <div class="stat"><div class="n">≤ 38<small>pcm</small></div><div class="l"><b>k∞ difference</b>, every lattice, every burnup to 65 GWd/MTU</div></div>
+      <div class="stat"><div class="n">24–27<small>pcm</small></div><div class="l"><b>Largest difference at 4.50 w/o</b>; it shrinks as enrichment rises</div></div>
+      <div class="stat"><div class="n">0.1<small>pcm</small></div><div class="l"><b>Tableset reconstruction</b>: the gap is depletion, not interpolation</div></div>
+    </div>
+    <p class="ref"><b>Reference</b>CROMA 2-D MOC depletion of each lattice, 47 groups condensed to 4, rays 0.02 cm · 8 azimuthal · 3 polar, CMFD; 68 burnups to 65 GWd/MTU; 500 ppm, Tf 960.95 K, Tm 585.4 K, equilibrium xenon on both sides.</p>
+  </div>
+</section>
+
+<!-- 8 · SPHINCS · APR1400 vs McCARD -->
+<section class="slide" data-title="APR1400 vs McCARD">
+  <div class="hdr"><h2>SPHINCS: APR1400 3-D, 9 states vs McCARD</h2><span class="sec">8 · SPHINCS</span></div>
+  <div class="body">
+    <figure class="fr" style="flex:1">
+      <div class="frame"><img src="assets/charts/apr04_keff_vs_mccard.png" alt=""></div>
+      <figcaption>KAERI APR1400 benchmark APR04: 241 FA, 9 FA types; CZP / HZP / HFP × 0 / 1000 / 2000 ppm. SPHINCS with 4-group pin-wise XS from PRAGMA lattice runs</figcaption>
+    </figure>
+    <div class="kpi" style="grid-template-columns: repeat(4, 1fr)">
+      <div class="stat"><div class="n">≤ 49<small>pcm</small></div><div class="l"><b>SPHINCS</b>, 8 of 9 states</div></div>
+      <div class="stat"><div class="n">117<small>pcm</small></div><div class="l"><b>SPHINCS</b>, CZP 0 ppm (worst)</div></div>
+      <div class="stat"><div class="n">218–402<small>pcm</small></div><div class="l"><b>Whole-core transport codes A–C</b>, worst state</div></div>
+      <div class="stat"><div class="n">0.6–1.5<small>%</small></div><div class="l"><b>Assembly power RMS</b>, SPHINCS</div></div>
+    </div>
+    <p class="ref"><b>Reference</b>McCARD, ENDF/B-VII.1, 500,000 histories × 500 active cycles, σ 4 pcm (benchmark book). SPHINCS tables: PRAGMA 2-D lattice runs, 4 groups with SPH.</p>
+  </div>
+</section>
+
+<!-- 8 · SPHINCS · i-SMR vs Monte Carlo -->
+<section class="slide" data-title="i-SMR vs Monte Carlo">
+  <div class="hdr"><h2>SPHINCS: i-SMR 3-D depletion vs Monte Carlo</h2><span class="sec">8 · SPHINCS</span></div>
+  <div class="body">
+    <div class="grid3" style="flex:1">
+      <figure class="fr"><div class="frame"><img src="assets/sphincs/higa_fig34_ismr3d_keff_vs_MC.png" alt=""></div>
+        <figcaption>k-eff and its difference over the cycle</figcaption></figure>
+      <figure class="fr"><div class="frame"><img src="assets/sphincs/higa_fig35_ismr3d_asm_power_err.png" alt=""></div>
+        <figcaption>Assembly power error: RMS (blue), max (green)</figcaption></figure>
+      <figure class="fr"><div class="frame"><img src="assets/sphincs/higa_fig37_ismr3d_radial_peaking_err.png" alt=""></div>
+        <figcaption>Radial peaking factor and its error</figcaption></figure>
+    </div>
+    <div class="kpi" style="grid-template-columns: repeat(4, 1fr)">
+      <div class="stat"><div class="n">&lt; 100<small>pcm</small></div><div class="l"><b>k-eff</b> at most burnups; 144 pcm at 2 GWd/MTU (fast Gd burnout)</div></div>
+      <div class="stat"><div class="n">&lt; 1.0<small>%</small></div><div class="l"><b>Assembly power RMS</b>, the whole cycle</div></div>
+      <div class="stat"><div class="n">±1<small>%</small></div><div class="l"><b>Radial peaking factor</b> error</div></div>
+      <div class="stat"><div class="n">19–26<small>pcm</small></div><div class="l"><b>Single assemblies</b>, HIGA and Gd, depleted: k RMS</div></div>
+    </div>
+    <p class="ref"><b>Reference</b>PRAGMA 3-D Monte Carlo, 160 M particles per cycle, 25 inactive + 50 active cycles, σ 1–2 pcm; Tf 900 K, Tm 595 K fixed, no T/H, to 20 GWd/MTU. SPHINCS tables from PRAGMA lattice runs (σ 4–5 pcm).</p>
+  </div>
+</section>
+
+<!-- 8 · SPHINCS · Nodal vs pin rodded -->
+<section class="slide" data-title="Nodal vs pin rodded">
+  <div class="hdr"><h2>SPHINCS: nodal vs pin-by-pin, rods in</h2><span class="sec">8 · SPHINCS</span></div>
+  <div class="body">
+    <div class="row" style="flex:1">
+      <figure class="fr col" style="flex:1.25"><div class="frame"><img src="assets/sphincs/nodal_pin_ismr3d_rodded_maps.png" alt=""></div>
+        <figcaption>BOC, R3/R4 banks in, SPHINCS − PRAGMA (%). Nodal and pin-by-pin, each with tables from CROMA (MOC XS) and from Monte Carlo lattice runs (MC XS).</figcaption></figure>
+      <figure class="fr col" style="flex:1"><div class="frame"><img src="assets/sphincs/nodal_pin_ismr3d_rodded_cycle.png" alt=""></div>
+        <figcaption>Over the cycle: hot-pin (top) and assembly (bottom) power error, max and RMS</figcaption></figure>
+    </div>
+    <div class="kpi" style="grid-template-columns: repeat(3, 1fr)">
+      <div class="stat"><div class="n">12.6<small>→ 3.9 %</small></div><div class="l"><b>Pin power, max</b>, nodal → pin-by-pin</div></div>
+      <div class="stat"><div class="n">3.77<small>→ 1.87 %</small></div><div class="l"><b>Assembly power, max</b></div></div>
+      <div class="stat"><div class="n">&lt; 4<small>%</small></div><div class="l"><b>Pin max error over the whole cycle</b>, pin-by-pin (nodal 11–13 %)</div></div>
+    </div>
+    <p class="ref"><b>Reference</b>PRAGMA 3-D Monte Carlo, σ 1–3 pcm, critical rod position searched in PRAGMA; both SPHINCS modes with tables from CROMA (MOC XS) or PRAGMA (MC XS).</p>
+  </div>
+</section>
+
+<!-- 8 · SPHINCS · DHC histories -->
+<section class="slide" data-title="DHC histories">
+  <div class="hdr"><h2>SPHINCS: DHC results across histories</h2><span class="sec">8 · SPHINCS</span></div>
+  <div class="body">
+    <figure class="fr" style="flex:1"><div class="frame"><img src="assets/sphincs/dhc_histories.png" alt=""></div>
+      <figcaption>Reference: CROMA lattice depletion along each history. Numbers: RMS with DHC, pcm.</figcaption></figure>
+    <div class="kpi" style="grid-template-columns: repeat(3, 1fr)">
+      <div class="stat"><div class="n">≤ 35<small>pcm</small></div><div class="l"><b>Temperature and power histories</b>, with DHC</div></div>
+      <div class="stat"><div class="n">79 · 63<small>→ 15 · 14 pcm</small></div><div class="l"><b>0 ppm · 1000 ppm</b> boron histories</div></div>
+      <div class="stat"><div class="n">≤ 95<small>pcm</small></div><div class="l"><b>Rods in, moving rods, load follow</b> (were 600–1423)</div></div>
+    </div>
+    <p class="ref"><b>Reference</b>CROMA 2-D MOC lattice depletion along each history (47 groups, ENDF/B-VII.1, rays 0.02 cm · 8 · 4). i-SMR: 77 burnups to 60 GWd/tHM, 0 ppm. 16×16: 500 ppm tables, 47 → 8 groups. Same library and chain as the tables: a two-step consistency check.</p>
+  </div>
+</section>
+
+<!-- 8 · SPHINCS · ISC -->
+<section class="slide" data-title="ISC">
+  <div class="hdr"><h2>SPHINCS: ISC results, off-nominal histories</h2><span class="sec">8 · SPHINCS</span></div>
+  <div class="body">
+    <div class="row" style="flex:1">
+      <figure class="fr col" style="flex:1"><div class="frame"><img src="assets/sphincs/isc_validation_rms.png" alt=""></div><figcaption>WH 17×17 i-SMR assembly</figcaption></figure>
+      <figure class="fr col" style="flex:1"><div class="frame"><img src="assets/sphincs/isc_s39_1.png" alt=""></div><figcaption>CE 16×16 assembly</figcaption></figure>
+    </div>
+    <div class="row"><p class="cap">Validation histories, kept out of the fit. B: boron (ppm) · Tm: moderator temperature (K) · Tf: fuel temperature (K) · P: power. Grey: today's 2-group tables; blue: ISC.</p></div>
+    <div class="kpi" style="grid-template-columns: repeat(4, 1fr)">
+      <div class="stat"><div class="n">612<small>→ 104 pcm</small></div><div class="l"><b>WH 17×17</b>, rodded histories, k∞ RMS</div></div>
+      <div class="stat"><div class="n">488<small>→ 139 pcm</small></div><div class="l"><b>WH 17×17</b>, unrodded</div></div>
+      <div class="stat"><div class="n">936<small>→ 113 pcm</small></div><div class="l"><b>CE 16×16</b>, rodded</div></div>
+      <div class="stat"><div class="n">470<small>→ 143 pcm</small></div><div class="l"><b>CE 16×16</b>, unrodded</div></div>
+    </div>
+    <p class="ref"><b>Reference</b>2-D MOC lattice depletion along each history (0–72 MWd/kgHM, 47 groups). Corrected side: 2-group nodal with ISC, the method of SPHINCS's ISC.</p>
+  </div>
+</section>
+
+<!-- 8 · SPHINCS · SPHINCS speed -->
+<section class="slide" data-title="SPHINCS speed">
+  <div class="hdr"><h2>SPHINCS: a whole cycle in a minute or two</h2><span class="sec">8 · SPHINCS</span></div>
+  <div class="body">
+    <div class="row" style="flex:1">
+      <div class="col" style="flex:1.05">
+        <figure class="fr" style="flex:1"><div class="frame"><img src="assets/charts/sphincs_cycle_timing.png" alt=""></div>
+          <figcaption>3-D pin-by-pin depletion with T/H feedback, one workstation, 16 OpenMP threads</figcaption></figure>
+      </div>
+      <div class="col" style="flex:0.95">
+        <figure class="fr" style="flex:1"><div class="frame ph">video: i-SMR cycle 1, 3-D depletion, live run</div><figcaption>To be recorded on the lab server</figcaption></figure>
+      </div>
+    </div>
+    <div class="kpi" style="grid-template-columns: repeat(3, 1fr)">
+      <div class="stat"><div class="n">4<small>s</small></div><div class="l"><b>One i-SMR 3-D core</b>, pin by pin</div></div>
+      <div class="stat"><div class="n">1162<small>s</small></div><div class="l"><b>12 chained cycles</b>, OPR1000 (YGN3)</div></div>
+      <div class="stat"><div class="n">41,772<small>pins</small></div><div class="l"><b>OPR1000 full core</b>, every pin solved</div></div>
+    </div>
+    <p class="ref ghost"></p>
+  </div>
+</section>
+
+<!-- 8 · SPHINCS · SPHINCS design -->
+<section class="slide" data-title="SPHINCS design">
+  <div class="hdr"><h2>SPHINCS: design calculations, one card each</h2><span class="sec">8 · SPHINCS</span></div>
+  <div class="body">
+    <div class="fgrid" style="grid-template-columns: repeat(4, 1fr)">
+      <div class="fcell"><div class="fimg"><img src="assets/functions/sphincs_fn_search.png" alt=""></div><div class="ft">Critical searches · %STD</div><div class="fd">boron, rod position, power, ASI to a target</div></div>
+      <div class="fcell"><div class="fimg"><img src="assets/functions/sphincs_fn_coef.png" alt=""></div><div class="ft">Coefficients · %FTC %MTC %ITC</div><div class="fd">i-SMR: −2.3 pcm/K; −69.5 and −71.8 pcm/°C</div></div>
+      <div class="fcell"><div class="fimg"><img src="assets/functions/sphincs_fn_rodworth.png" alt=""></div><div class="ft">Rod worth · %RW</div><div class="fd">i-SMR R4 bank: 1205 pcm</div></div>
+      <div class="fcell"><div class="fimg"><img src="assets/functions/sphincs_fn_depl.png" alt=""></div><div class="ft">Depletion to EOC · %DEP</div><div class="fd">stops at zero boron; YGN3 c1–12 within ±40 ppm</div></div>
+      <div class="fcell"><div class="fimg"><img src="assets/functions/sphincs_fn_multicycle.png" alt=""></div><div class="ft">Multi-cycle · restart</div><div class="fd">12 YGN3 cycles chained in 1162 s</div></div>
+      <div class="fcell"><div class="fimg"><img src="assets/functions/sphincs_fn_loadfollow.png" alt=""></div><div class="ft">Load follow · %FLX</div><div class="fd">100 → 50 → 100 % every day</div></div>
+      <div class="fcell"><div class="fimg"><img src="assets/functions/sphincs_fn_transient.png" alt=""></div><div class="ft">Transient · %TRN</div><div class="fd">rod ejection, rod motion</div></div>
+      <div class="fcell"><div class="fimg"><img src="assets/functions/sphincs_fn_coupling.png" alt=""></div><div class="ft">Coupling · preCICE</div><div class="fd">system, CFD and fuel performance codes</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · SPHINCS · Cores computed -->
+<section class="slide" data-title="Cores computed">
+  <div class="hdr"><h2>SPHINCS: cores computed so far</h2><span class="sec">8 · SPHINCS</span></div>
+  <div class="body">
+    <div class="grid3" style="row-gap:30px">
+      <div class="card"><div class="k">i-SMR · design</div><div class="t">3-D depletion vs Monte Carlo</div><div class="d">k ≤ 144 pcm · assembly RMS &lt; 1 %</div></div>
+      <div class="card"><div class="k">i-SMR · manual model</div><div class="t">Cycle 1, 3-D with feedback</div><div class="d"><b>72 s</b> per cycle · 5 cycles</div></div>
+      <div class="card"><div class="k">OPR1000 · YGN3</div><div class="t">Cycles 1–12</div><div class="d">EOC boron <b>±40 ppm</b> · 1162 s</div></div>
+      <div class="card"><div class="k">APR1400 · SKN3</div><div class="t">Cycles 1–2</div><div class="d">C1 456.6 EFPD · ASI ±0.005</div></div>
+      <div class="card"><div class="k">APR1400 · APR04</div><div class="t">9-state benchmark</div><div class="d">≤ 49 pcm in 8 of 9 states</div></div>
+      <div class="card"><div class="k">CROMA</div><div class="t">Lattice to core</div><div class="d">81 lattices · 18 cores · BEAVRS · C5G7</div></div>
+    </div>
+    <div class="row mt2" style="flex:1">
+      <figure class="fr col"><div class="frame"><img src="assets/sphincs/manual_home_ygn3c1_pin_power.png" alt=""></div><figcaption>YGN3 cycle 1, 41,772 pins</figcaption></figure>
+      <figure class="fr col"><div class="frame"><img src="assets/sphincs/higa_fig46_ismr_core_and_rod_map.png" alt=""></div><figcaption>i-SMR core and rod banks</figcaption></figure>
+      <figure class="fr col"><div class="frame"><img src="assets/croma/c5g7_3d_radial_pinpower.png" alt=""></div><figcaption>C5G7-3D (CROMA)</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · SPHINCS · SPHINCS ease of use -->
+<section class="slide" data-title="SPHINCS ease of use">
+  <div class="hdr"><h2>SPHINCS: maps in any form, every error listed</h2><span class="sec">8 · SPHINCS</span></div>
+  <div class="body">
+    <div class="row" style="flex:1">
+      <figure class="fr col" style="flex:1.1">
+        <div class="frame"><img src="assets/sphincs/quarter_map_unfold.png" alt=""></div>
+        <figcaption><code>LP_MAP</code>, <code>SHUF_MAP</code>, <code>GEO_MAP</code>, <code>GEO_ROT</code>: full core or south-east quarter, told apart by their length, whatever part is solved. Schematic.</figcaption>
+      </figure>
+      <div class="col" style="flex:0.9;justify-content:center">
+        <div class="dl"><div class="k">Quarter or full maps</div><div class="v">unfolded by SPHINCS</div><div class="k">Every input error listed</div><div class="v">with line and allowed value</div><div class="k">Plant models by URL</div><div class="v">one <code>include:</code> line</div></div>
+        <div class="term mt" style="font-size:13px">include: [https://dnegri.github.io/sphincs/models/opr1000-ygn3.yaml]
+
+core:
+  cycle: 1</div>
+        <div class="term mt" style="white-space:pre-wrap;word-break:break-all">-PERR:
+LINE  984, THE KEYWORD [../../../hybrid/apr1400.refl.ref.RE.hbd] :  CAN NOT OPEN FILE</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 · Summary · Summary -->
+<section class="slide" data-title="Summary">
+  <div class="hdr"><h2>Summary: accuracy, speed, ease of use, features</h2><span class="sec">9 · Summary</span></div>
+  <div class="body">
+    
+    <div class="grid3" style="column-gap:40px;margin-top:6px">
+      <div class="grp"><div class="gh"><b>CROMA</b><span>lattice to 3-D core</span></div><div class="dl"><div class="k">Accuracy</div><div class="v">ESSM IFBA RMS 45 pcm; BEAVRS boron −0.8 ppm</div><div class="k">Speed</div><div class="v">200× a conventional lattice code; 10.8× published GPU MOC</div><div class="k">Use</div><div class="v">one YAML file, schema, include</div></div></div>
+      <div class="grp"><div class="gh"><b>HYBRID</b><span>lattice output to tables</span></div><div class="dl"><div class="k">Input</div><div class="v">none: hybrid a01.croma</div><div class="k">Methods</div><div class="v">pin SPH, nodal ADF, reflector γ, DHC</div><div class="k">Check</div><div class="v">self-test on every table</div></div></div>
+      <div class="grp"><div class="gh"><b>SPHINCS</b><span>every pin, every design case</span></div><div class="dl"><div class="k">Accuracy</div><div class="v">APR1400 3-D ≤ 49 pcm in 8 of 9 states</div><div class="k">Speed</div><div class="v">i-SMR 3-D core in 4 s, a cycle in 72 s</div><div class="k">Design</div><div class="v">searches, coefficients, load follow, cycles</div></div></div>
+    </div>
+    <div class="row" style="flex:1;align-items:center">
+      <div class="col">
+        <h3 class="sub">Use your 6-month license</h3>
+        <p class="muted" style="font-size:22px">Start from the manuals. Tell us what breaks and what you need.</p>
+      </div>
+      <div class="qr">
+        <div><img src="assets/qr/croma.svg" alt="">CROMA</div>
+        <div><img src="assets/qr/sphincs.svg" alt="">SPHINCS</div>
+        <div><img src="assets/qr/montex.svg" alt="">MONTEX</div>
+        <div><img src="assets/qr/rpl.svg" alt="">RPL</div>
+      </div>
+    </div>
+    <div class="kpi" style="grid-template-columns: repeat(4, 1fr)">
+      <div class="stat"><div class="n">≤ 49<small>pcm</small></div><div class="l"><b>Accuracy</b> — SPHINCS APR1400 3-D, 8 of 9 states; ESSM IFBA RMS 45 pcm</div></div>
+      <div class="stat"><div class="n">200<small>×</small></div><div class="l"><b>Speed</b> — CROMA vs a conventional lattice code; SPHINCS i-SMR 3-D core in 4 s</div></div>
+      <div class="stat"><div class="n">1<small>file</small></div><div class="l"><b>Ease of use</b> — YAML + schema, one-line HYBRID, manuals with tutorials</div></div>
+      <div class="stat"><div class="n">3<small>libraries</small></div><div class="l"><b>Features</b> — subgroup · RSE-MS · ESSM; depletion to load follow</div></div>
+    </div>
+    <p class="ref ghost"></p>
+  </div>
+</section>
+
+<!-- 9 · Summary · Plans -->
+<section class="slide" data-title="Plans">
+  <div class="hdr"><h2>Plans: what comes next</h2><span class="sec">9 · Summary</span></div>
+  <div class="body">
+    <div class="grid2x2" style="grid-template-columns: 1fr 1fr">
+      <div class="grp"><div class="gh"><b>CROMA</b><span>in progress</span></div><div class="dl">
+        <div class="k">ESSM at subgroup speed</div><div class="v">3-D with T/H: today 3.0× subgroup time on a GPU; target about 1.1–1.3×</div>
+        <div class="k">RSE-MS release</div><div class="v">within 2× subgroup time, GPU and MPI, Windows; accuracy no worse</div>
+        <div class="k">40–45 groups</div><div class="v">fewer groups from the 47-group library, accuracy kept</div></div></div>
+      <div class="grp"><div class="gh"><b>HYBRID · SPHINCS</b><span>in progress</span></div><div class="dl">
+        <div class="k">ISC</div><div class="v">from the research branch into the release</div>
+        <div class="k">DHC with boron</div><div class="v">boron history axis for PWR assemblies, tested</div>
+        <div class="k">Practice feedback</div><div class="v">what you find in the 6-month license goes into the next release</div></div></div>
+    </div>
+    <div class="kpi" style="grid-template-columns: repeat(3, 1fr)">
+      <div class="stat"><div class="n">3.0<small>× → 1.1–1.3×</small></div><div class="l"><b>ESSM, 3-D with T/H</b>: time vs subgroup on a GPU, today → target</div></div>
+      <div class="stat"><div class="n">≤ 2<small>×</small></div><div class="l"><b>RSE-MS release</b>: time vs subgroup, GPU and MPI</div></div>
+      <div class="stat"><div class="n">40–45<small>groups</small></div><div class="l"><b>Fewer groups</b> than the 47-group library, same accuracy</div></div>
+    </div>
+    <p class="ref ghost"></p>
+  </div>
+</section>
+
+<!-- 9 · Summary · This afternoon -->
+<section class="slide" data-title="This afternoon">
+  <div class="hdr"><h2>Practice: this afternoon</h2><span class="sec">9 · Summary</span></div>
+  <div class="body">
+    <div class="row" style="flex:1">
+      <div class="col" style="flex:1.1">
+        <table class="t cmp big"><tr><th>Time</th><th>Session</th><th>What you do</th></tr>
+          <tr><td>13:30 – 14:30</td><td>CROMA</td><td>the input you just saw; lattice depletion and branches; a 2-D core</td></tr>
+          <tr class="pick"><td>15:00 – 17:00</td><td>CROMA → HYBRID → SPHINCS</td><td>a boron-free SMR core, from lattice to 3-D</td></tr>
+          <tr><td>17:00 – 18:00</td><td>Use cases</td><td>Hanyang University: CROMA and SPHINCS in practice</td></tr></table>
+      </div>
+      <figure class="fr col" style="flex:0.9"><div class="frame"><img src="assets/sphincs/kaist_ismr_plant.png" alt=""></div>
+        <figcaption>i-SMR: boron-free, strong burnable absorbers, rods only</figcaption></figure>
+    </div>
+    <p class="mt" style="font-size:24px;color:var(--ink)">Judge <b class="navy">accuracy, speed, ease of use and features</b> with your own hands.</p>
+  </div>
+</section>
+
+<!-- Appendix · Appendix -->
+<section class="slide" data-title="Appendix">
+  <div class="hdr"><h2>Appendix: more results</h2><span class="sec">Appendix</span></div>
+  <div class="body">
+    <p class="lead" style="margin-top:120px;font-size:28px;color:var(--muted)">Backup slides: details behind the main results.</p>
+  </div>
+</section>
+
+<!-- Appendix · ESSM vs subgroup -->
+<section class="slide" data-title="ESSM vs subgroup">
+  <div class="hdr"><h2>Appendix · CROMA: ESSM vs subgroup, ten test sets</h2><span class="sec">Appendix</span></div>
+  <div class="body">
+    <div class="row" style="flex:1">
+      <figure class="fr col" style="flex:1">
+        <div class="frame"><img src="assets/charts/essm_vs_subgroup_rms.png" alt=""></div>
+        <figcaption>RMS of the k error per test set (number of cases), pcm. ESSM library at default settings. ESSM has the lower RMS in every set.</figcaption>
+      </figure>
+    </div>
+    <div class="kpi" style="grid-template-columns: repeat(3, 1fr)">
+      <div class="stat"><div class="n">142<small>vs 459</small></div><div class="l"><b>Rodded lattices</b> — RMS pcm, ESSM vs subgroup</div></div>
+      <div class="stat"><div class="n">45<small>vs 486</small></div><div class="l"><b>IFBA lattices</b> — RMS pcm</div></div>
+      <div class="stat"><div class="n">1.49<small>% vs 3.30 %</small></div><div class="l"><b>APR1400 2-D core</b> — assembly power RMS vs montex</div></div>
+    </div>
+    <p class="ref"><b>Reference</b>montex Monte Carlo, ENDF/B-VII.1, resonance-scattering kernel on, for every set: lattices σ 5–11 pcm; i-SMR depletion 600,000 histories × 200 active cycles, full · pc · none; APR1400 2-D core σ 3–5 pcm.</p>
+  </div>
+</section>
+
+<!-- Appendix · DHC -->
+<section class="slide" data-title="DHC">
+  <div class="hdr"><h2>Appendix · SPHINCS: DHC results, rods in from the start</h2><span class="sec">Appendix</span></div>
+  <div class="body">
+    <div class="row" style="flex:1">
+      <figure class="fr col" style="flex:0.8">
+        <div class="frame"><img src="assets/sphincs/dhc_rodded_kinf.png" alt=""></div>
+        <figcaption>i-SMR assembly depleted with rods in, 8 histories; reference: CROMA lattice depletion.</figcaption>
+      </figure>
+      <figure class="fr col" style="flex:0.8">
+        <div class="frame"><img src="assets/sphincs/dhc_c1_assembly_power.png" alt=""></div>
+        <figcaption>2-D i-SMR core, rods in (case C1), 26.5 GWd/t: assembly power error, %.</figcaption>
+      </figure>
+    </div>
+    <div class="kpi" style="grid-template-columns: repeat(3, 1fr)">
+      <div class="stat"><div class="n">1423<small>→ 69 pcm</small></div><div class="l"><b>k∞ RMS, rods in from BOC</b> — worst of the rodded histories (913–1423 → 25–69)</div></div>
+      <div class="stat"><div class="n">1.22<small>→ 0.30 %</small></div><div class="l"><b>Assembly power RMS</b>, 2-D core with rods in</div></div>
+      <div class="stat"><div class="n">+2–5<small>%</small></div><div class="l"><b>Core run time</b>. Tables from <code>hybrid --dhc</code>; SPHINCS turns DHC on by itself</div></div>
+    </div>
+    <p class="ref"><b>Reference</b>CROMA 2-D MOC lattice depletion along each history: 47 groups, ENDF/B-VII.1, subgroup resonance, rays 0.02 cm · 8 · 4, k to 10⁻⁶, 77 burnups to 60 GWd/tHM. Same library and chain as the tables: this checks the two-step chain, not absolute accuracy. SPHINCS: 8 groups.</p>
+  </div>
+</section>
+
+<!-- Appendix · ISC rods -->
+<section class="slide" data-title="ISC rods">
+  <div class="hdr"><h2>Appendix · SPHINCS: ISC results, moving rods</h2><span class="sec">Appendix</span></div>
+  <div class="body">
+    <div class="row" style="flex:1;gap:24px">
+      <figure class="fr col" style="flex:1"><div class="frame"><img src="assets/sphincs/isc_s37_1.png" alt=""></div><figcaption>CE 16×16: rods withdrawn at 30 GWd/t</figcaption></figure>
+      <figure class="fr col" style="flex:1"><div class="frame"><img src="assets/sphincs/isc_s37_2.png" alt=""></div><figcaption>CE 16×16: rods inserted at 30 GWd/t</figcaption></figure>
+      <figure class="fr col" style="flex:1.45"><div class="frame"><img src="assets/sphincs/isc_s31_1.png" alt=""></div><figcaption>WH 17×17 i-SMR: load follow, rods in and out repeatedly</figcaption></figure>
+    </div>
+    <div class="kpi" style="grid-template-columns: repeat(4, 1fr)">
+      <div class="stat"><div class="n">722<small>→ 127</small></div><div class="l"><b>Withdrawal</b>, pcm RMS</div></div>
+      <div class="stat"><div class="n">360<small>→ 102</small></div><div class="l"><b>Insertion</b></div></div>
+      <div class="stat"><div class="n">962<small>→ 180</small></div><div class="l"><b>Load follow</b>, WH 17×17</div></div>
+      <div class="stat"><div class="n">529<small>→ 166</small></div><div class="l"><b>Load follow</b>, CE 16×16</div></div>
+    </div>
+    <p class="ref"><b>Reference</b>2-D MOC lattice depletion along each history (47 groups). Corrected side: 2-group nodal with ISC, the method of SPHINCS's ISC.</p>
+  </div>
+</section>
+
+<!-- Appendix · Reflector 3-D -->
+<section class="slide" data-title="Reflector 3-D">
+  <div class="hdr"><h2>Appendix · HYBRID: reflector correction, i-SMR 3-D</h2><span class="sec">Appendix</span></div>
+  <div class="body">
+    <div class="row" style="flex:1">
+      <figure class="fr col" style="flex:1.05"><div class="frame"><img src="assets/sphincs/refl_wjlee_s33_0.png" alt=""></div>
+        <figcaption>BOC, rods out: no reflector SPH · SPH · SPH + D correction (SPHINCS − PRAGMA, %)</figcaption></figure>
+      <figure class="fr col" style="flex:1"><div class="frame"><img src="assets/sphincs/refl_wjlee_s34_0.png" alt=""></div>
+        <figcaption>Over the cycle: hot-pin (top) and assembly (bottom) power error, max and RMS</figcaption></figure>
+    </div>
+    <div class="kpi" style="grid-template-columns: repeat(3, 1fr)">
+      <div class="stat"><div class="n">1.62<small>→ 0.62 %</small></div><div class="l"><b>Assembly RMS</b>, rods out</div></div>
+      <div class="stat"><div class="n">3.03<small>→ 0.90 %</small></div><div class="l"><b>Assembly max</b>, rods out</div></div>
+      <div class="stat"><div class="n">1.86<small>→ 0.96 %</small></div><div class="l"><b>Assembly RMS</b>, rods in</div></div>
+    </div>
+    <p class="ref"><b>Reference</b>PRAGMA 3-D Monte Carlo, σ 1–3 pcm; SPHINCS used 4-group pin tables from PRAGMA lattice runs.</p>
+  </div>
+</section>
+
+<!-- Appendix · Built for users -->
+<section class="slide" data-title="Built for users">
+  <div class="hdr"><h2>Appendix · all codes: what the codes print</h2><span class="sec">Appendix</span></div>
+  <div class="body">
+    <p class="one" style="margin-top:0"><b>CROMA</b> · every input error at once, before any calculation</p>
+    <div class="term" style="font-size:14px">  Input Errors (mine.yaml):
+  line   keyword       value                      expected           message
+  ---------------------------------------------------------------------------------------
+  24     core          {"albedo":0.0,"cycle":1,"fuel_temp":9... expected: object   missing keyword: num_pin
+  0      core.num_pin  -                          must be specified  required key is missing</div>
+    <p class="one"><b>SPHINCS</b> · one summary row per step</p>
+    <div class="term" style="font-size:12px"> -STD:        STEADY-STATE CALCULATION SUMMARY
+
+    STEP  BURNUP   POWER     CBC       RHO     ASI  SADDLE      FR     FXY      FQ     TIN    TMOD   TFUEL  XE  SM  R1    R2    R3    R4    S
+       1     0.0   100.0     0.0  -33216.6  -0.033     0.0   1.300   1.301   1.878   310.0   310.0   583.2  NO  NO 100.0 100.0 100.0   0.0 100.0</div>
+    <div class="row mt" style="gap:28px;flex:1">
+      <div class="col"><p class="one" style="margin-top:0"><b>MONTEX</b> · the geometry as built</p>
+        <div class="term" style="font-size:13px"> -GEOM:       GEOMETRY AND CORE STATE
+              ASSEMBLIES                :            1
+              PIN LATTICE               : 16 x 16
+              REGIONS                   :         1792
+              SYMMETRY PART             :            4
+              ASSEMBLY WIDTH      (CM)  :    20.6038
+              RADIAL BOUNDARY           : REFLECTIVE / REFLECTIVE / REFLECTIVE / REFLECTIVE
+              HEAVY METAL MASS   (KG)   :       1.223303</div></div>
+      <div class="col"><p class="one" style="margin-top:0"><b>HYBRID</b> · <code>hybrid a01.croma</code> tests its own tableset</p>
+        <table class="t"><tr><th>Self-test</th><th class="num">Gate</th></tr>
+          <tr><td>Single assembly, every case</td><td class="num">30 pcm</td></tr>
+          <tr><td>Depletion trajectory</td><td class="num">300 pcm</td></tr>
+          <tr><td>Radial full core</td><td class="num">1000 pcm</td></tr>
+          <tr class="hl"><td>Last line</td><td class="num"><code>RESULT: PASS</code> or <code>FAIL</code></td></tr></table></div>
+    </div>
+  </div>
+</section>
+
+
+</div>
+<script src="shared/deck.js"></script>
+</body>
+</html>
