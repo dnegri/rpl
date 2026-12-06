@@ -428,8 +428,8 @@
 <section class="slide" data-title="Speed vs published">
   <div class="hdr"><h2>CROMA: speed against published MOC codes</h2><span class="sec">4 · CROMA results</span></div>
   <div class="body">
-    <figure class="fr" style="flex:1"><div class="frame"><img src="assets/methods/perf_vs_published.png" alt=""></div>
-      <figcaption>Published wall times as reported in the papers; CROMA measured on RTX 4090. The published side runs older GPUs and CPU clusters. APR1400 2-D, MOC part alone: 22.5×.</figcaption></figure>
+    <figure class="fr" style="flex:1"><div class="frame"><img src="assets/methods/perf_vs_published_gpus.png" alt=""></div>
+      <figcaption>Published: wall times from the papers, older GPUs and CPU clusters. CROMA 0.3.0: RTX 4090, one GPU per MPI rank, on a shared server, fastest of the repeats. The 2-D core has one plane, so one GPU.</figcaption></figure>
   </div>
 </section>
 
@@ -878,7 +878,7 @@ LINE  984, THE KEYWORD [../../../hybrid/apr1400.refl.ref.RE.hbd] :  CAN NOT OPEN
   <div class="body">
     
     <div class="grid3" style="column-gap:40px;margin-top:6px">
-      <div class="grp"><div class="gh"><b>CROMA</b><span>lattice to 3-D core</span></div><div class="dl"><div class="k">Accuracy</div><div class="v">ESSM IFBA RMS 45 pcm; BEAVRS boron −0.8 ppm</div><div class="k">Speed</div><div class="v">200× a conventional lattice code; 10.8× published GPU MOC</div><div class="k">Use</div><div class="v">one YAML file, schema, include</div></div></div>
+      <div class="grp"><div class="gh"><b>CROMA</b><span>lattice to 3-D core</span></div><div class="dl"><div class="k">Accuracy</div><div class="v">ESSM IFBA RMS 45 pcm; BEAVRS boron −0.8 ppm</div><div class="k">Speed</div><div class="v">200× a conventional lattice code; 16× published GPU MOC</div><div class="k">Use</div><div class="v">one YAML file, schema, include</div></div></div>
       <div class="grp"><div class="gh"><b>HYBRID</b><span>lattice output to tables</span></div><div class="dl"><div class="k">Input</div><div class="v">none: hybrid a01.croma</div><div class="k">Methods</div><div class="v">pin SPH, nodal ADF, reflector γ, DHC</div><div class="k">Check</div><div class="v">self-test on every table</div></div></div>
       <div class="grp"><div class="gh"><b>SPHINCS</b><span>every pin, every design case</span></div><div class="dl"><div class="k">Accuracy</div><div class="v">APR1400 3-D ≤ 49 pcm in 8 of 9 states</div><div class="k">Speed</div><div class="v">i-SMR 3-D core in 4 s, a cycle in 72 s</div><div class="k">Design</div><div class="v">searches, coefficients, load follow, cycles</div></div></div>
     </div>
