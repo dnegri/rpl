@@ -10,7 +10,7 @@
   table.why td.g { color: var(--ink); font-weight: 600; }
   table.lib td, table.lib th { font-size: 19px; vertical-align: top; }
   table.lib th.on { border-bottom-color: var(--navy); }
-  table.lib td:first-child { color: var(--muted); width: 150px; }
+  table.lib td:first-child { color: var(--muted); width: 215px; }
   .pend { border: 1px dashed var(--muted); color: var(--muted); padding: 16px 20px; font-size: 18px; line-height: 1.45; }
   .pend b { color: var(--navy); }
   .card { border-top: 3px solid var(--navy); padding-top: 12px; }
@@ -86,6 +86,7 @@
   .fcell { display: flex; flex-direction: column; }
   .fcell .fimg { border: 1px solid var(--hair); height: 215px; display: flex; align-items: center; justify-content: center; padding: 6px; }
   .fcell .fimg img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .fgrid.c4 .fcell .fimg { height: 180px; }
   .fcell .ft { font-size: 19px; font-weight: 700; color: var(--navy); margin-top: 10px; }
   .fcell .fd { font-size: 18px; color: var(--muted); margin-top: 4px; line-height: 1.3; }
   .ref { font-size: 16.5px; color: var(--muted); margin-top: 10px; line-height: 1.4; border-left: 3px solid var(--navy); padding: 4px 0 4px 12px; background: var(--faint); }
@@ -99,6 +100,54 @@
   table.t { font-size: 21px; }
   table.t th { font-size: 18px; }
   figure.fr figcaption, .cap { font-size: 18px; }
+  /* presentation sizes (2026-12-07, user: body text too small to present): body text about +25 % */
+  .lead { font-size: 28px; }
+  h3.sub { font-size: 27px; }
+  p { font-size: 26px; }
+  ul.b li { font-size: 26px; }
+  ul.b.tight li { font-size: 24px; }
+  .small { font-size: 21px; }
+  .src { font-size: 16px; }
+  figure.fr figcaption, .cap { font-size: 23px; }
+  .stat .l { font-size: 22px; }
+  .flow .node .t { font-size: 28px; }
+  .flow .node .d { font-size: 21px; }
+  .flow.sm .node .t { font-size: 23px; }
+  .flow.sm .node .d { font-size: 20px; }
+  .tag { font-size: 17px; }
+  table.t { font-size: 25px; }
+  table.t th { font-size: 21px; }
+  table.lib td, table.lib th { font-size: 24px; }
+  table.why td { font-size: 22px; }
+  table.why td:first-child { font-size: 24px; }
+  table.t.use td, table.t.use th { font-size: 22px; }
+  table.t.cmp td, table.t.cmp th { font-size: 23px; }
+  table.t.cmp.big td, table.t.cmp.big th { font-size: 25px; }
+  table.t.cmp.tight2 td, table.t.cmp.tight2 th { font-size: 21px; }
+  .pend { font-size: 22px; }
+  .card .t { font-size: 26px; }
+  .card .k { font-size: 18px; }
+  .card .d { font-size: 23px; }
+  .feat .t { font-size: 23px; }
+  .feat .d { font-size: 21px; }
+  .qr div { font-size: 20px; }
+  .eqbox .l { font-size: 23px; }
+  .libm ul.b.tight li { font-size: 23px; }
+  .vflow .node .d { font-size: 22px; }
+  .chip { font-size: 23px; }
+  .chips .chip { font-size: 26px; }
+  .one { font-size: 22px; }
+  .eqbox2 .l { font-size: 22px; }
+  .grp .gh b { font-size: 26px; }
+  .grp .gh span { font-size: 22px; }
+  .dl .k { font-size: 24px; }
+  .dl .v { font-size: 23px; }
+  .fcell .ft { font-size: 23px; }
+  .fcell .fd { font-size: 22px; }
+  .ref { font-size: 20px; }
+  .body > .ref { font-size: 20px; height: 84px; }
+  .frame.ph { font-size: 22px; }
+  .term { font-size: 18px; }
 </style>
 </head>
 <body data-foot="KINGS · RPL &nbsp;|&nbsp; CROMA/SPHINCS key features · Day 2, Dec 17, 2026">
@@ -343,12 +392,12 @@
         <table class="t lib">
           <tr><th></th><th style="white-space:nowrap">Subgroup</th><th style="white-space:nowrap">RSE-MS</th><th class="on" style="white-space:nowrap">ESSM</th></tr>
           <tr><td>Groups</td><td>47</td><td>47</td><td>47</td></tr>
-          <tr><td>Nuclides, transport</td><td>247</td><td>247</td><td>295 (229 resonance)</td></tr>
-          <tr><td>Nuclides, depletion</td><td>270</td><td>1439</td><td>295</td></tr>
-          <tr><td>Scope</td><td colspan="3">every CROMA function: 2-D, 3-D, depletion, branches, T/H, GPU</td></tr>
-          <tr><td>i-SMR depletion, RMS</td><td>243 pcm</td><td>16 pcm</td><td>94 pcm</td></tr>
+          <tr><td>Transport nuclides</td><td>247</td><td>247</td><td>295 (229 resonance)</td></tr>
+          <tr><td>Depletion nuclides</td><td>270</td><td>1439</td><td>295</td></tr>
+          <tr><td>Scope</td><td colspan="3">all: 2-D, 3-D, depletion, branches, T/H, GPU</td></tr>
+          <tr><td>i-SMR RMS</td><td>243 pcm</td><td>16 pcm</td><td>94 pcm</td></tr>
           <tr><td>Cost vs Subgroup</td><td>1</td><td>1.7–1.9× (CPU)</td><td>1.04–1.10× (GPU)</td></tr>
-          <tr><td>Access</td><td>by technical agreement</td><td>in-house</td><td><b class="navy">public, recommended</b> (checksum, commit, version stamped)</td></tr>
+          <tr><td>Access</td><td>technical agreement</td><td>in-house</td><td><b class="navy">public, recommended</b></td></tr>
         </table>
       </div>
       <figure class="fr col" style="flex:1">
@@ -443,7 +492,7 @@
       <div class="fcell"><div class="fimg"><img src="assets/functions/croma_fn_multidoc.png" alt=""></div><div class="ft">Multi-document deck</div><div class="fd">one file, one run: rod moves, boron and power changes in order</div></div>
       <div class="fcell"><div class="fimg"><img src="assets/functions/croma_fn_th.png" alt=""></div><div class="ft">T/H feedback</div><div class="fd">closed channels and pellet conduction set Tf, Tm, density; boron search</div></div>
       <div class="fcell"><div class="fimg"><img src="assets/functions/croma_fn_core2d.png" alt=""></div><div class="ft">2-D core</div><div class="fd">quarter or full core with reflector; APR1400 9 states</div></div>
-      <div class="fcell"><div class="fimg"><img src="assets/functions/croma_fn_core3d.png" alt=""></div><div class="ft">3-D core</div><div class="fd">2D/1D with rods, T/H, depletion, reload; one GPU per MPI rank</div></div>
+      <div class="fcell"><div class="fimg"><img src="assets/functions/croma_fn_core3d_pinpower.png" alt=""></div><div class="ft">3-D core</div><div class="fd">2D/1D, every pin: VERA P5 pin power; rods, T/H, depletion, reload</div></div>
     </div>
   </div>
 </section>
@@ -475,7 +524,7 @@
       <figure class="fr col" style="flex:1"><div class="frame"><img src="assets/functions/croma_input_hierarchy.png" alt=""></div>
         <figcaption>One YAML deck: isotopes → material → cell → pin → assembly → core, declared bottom-up</figcaption></figure>
       <div class="col" style="flex:1">
-        <div class="term" style="font-size:13px;white-space:pre-wrap;word-break:break-all"># yaml-language-server: $schema=https://dnegri.github.io/croma/schema/croma.schema.json</div>
+        <div class="term" style="font-size:18px;white-space:pre-wrap;word-break:break-all"># yaml-language-server: $schema=https://dnegri.github.io/croma/schema/croma.schema.json</div>
         <figure class="fr mt" style="flex:1"><div class="frame"><video src="assets/video/vscode_schema.mp4" data-poster="assets/video/vscode_schema_poster.jpg" muted playsinline data-autoplay></video></div>
           <figcaption>VS Code with the YAML extension, the manual's i-SMR deck: key and value completion, hover help, a misspelt key flagged</figcaption></figure>
         <div class="dl mt"><div class="k">Schema</div><div class="v">published for CROMA, SPHINCS and MONTEX; the code checks the same schema</div><div class="k">Editor</div><div class="v">completion, hover help, errors while typing</div><div class="k">Run</div><div class="v"><code>--yaml-test</code> checks a deck without running it</div></div>
@@ -493,15 +542,16 @@
         <figcaption>Compounds, fuels and the core geometry kept once; every case deck includes them. The manual's BEAVRS model is built this way.</figcaption></figure>
       <div class="col" style="flex:1">
         <p class="one" style="margin-top:0"><b>fuels.yaml</b> · fuel materials, saved once</p>
-        <div class="term" style="font-size:14px">material:
-  - { id: UO2_40, density: 10.29, temperature: 900.0,
-      type: fuel, depletable: true, isotope_unit: weight_percent,
-      isotopes: { U235: 4.0 } }
-  - { id: UO2G8, density: 9.95, temperature: 900.0,
-      type: fuel, depletable: true, isotope_unit: weight_percent,
-      isotopes: { U235: 3.2, Gd2O3: 8.0 } }</div>
+        <div class="term" style="font-size:18px">material:
+  - {id: UO2_40, density: 10.29, temperature: 900.0,
+     type: fuel, depletable: true,
+     isotope_unit: weight_percent, isotopes: {U235: 4.0}}
+  - {id: UO2G8, density: 9.95, temperature: 900.0,
+     type: fuel, depletable: true,
+     isotope_unit: weight_percent,
+     isotopes: {U235: 3.2, Gd2O3: 8.0}}</div>
         <p class="one"><b>hzp.yaml</b> · one case: include the model, write the state</p>
-        <div class="term" style="font-size:14px">include: [compositions.yaml, fuels.yaml, core_ismr.yaml]
+        <div class="term" style="font-size:18px">include: [compositions.yaml, fuels.yaml, core_ismr.yaml]
 
 core:
   mod_temp: 583.0
@@ -837,7 +887,7 @@ core:
 <section class="slide" data-title="SPHINCS design">
   <div class="hdr"><h2>SPHINCS: design calculations, one card each</h2><span class="sec">8 · SPHINCS</span></div>
   <div class="body">
-    <div class="fgrid" style="grid-template-columns: repeat(4, 1fr)">
+    <div class="fgrid c4" style="grid-template-columns: repeat(4, 1fr)">
       <div class="fcell"><div class="fimg"><img src="assets/functions/sphincs_fn_search.png" alt=""></div><div class="ft">Critical searches · %STD</div><div class="fd">boron, rod position, power, ASI to a target</div></div>
       <div class="fcell"><div class="fimg"><img src="assets/functions/sphincs_fn_coef.png" alt=""></div><div class="ft">Coefficients · %FTC %MTC %ITC</div><div class="fd">i-SMR: −2.3 pcm/K; −69.5 and −71.8 pcm/°C</div></div>
       <div class="fcell"><div class="fimg"><img src="assets/functions/sphincs_fn_rodworth.png" alt=""></div><div class="ft">Rod worth · %RW</div><div class="fd">i-SMR R4 bank: 1205 pcm</div></div>
@@ -861,7 +911,7 @@ core:
       </figure>
       <div class="col" style="flex:0.9;justify-content:center">
         <div class="dl"><div class="k">Quarter or full maps</div><div class="v">unfolded by SPHINCS</div><div class="k">Every input error listed</div><div class="v">with line and allowed value</div><div class="k">Plant models by URL</div><div class="v">one <code>include:</code> line</div></div>
-        <div class="term mt" style="font-size:13px">include: [https://dnegri.github.io/sphincs/models/opr1000-ygn3.yaml]
+        <div class="term mt" style="font-size:18px;white-space:pre-wrap;word-break:break-all">include: [https://dnegri.github.io/sphincs/models/opr1000-ygn3.yaml]
 
 core:
   cycle: 1</div>
