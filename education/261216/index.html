@@ -415,12 +415,12 @@
   <div class="hdr"><h2>CROMA: 200× faster than a conventional lattice code</h2><span class="sec">4 · CROMA results</span></div>
   <div class="body">
     <div class="row" style="flex:1;gap:28px">
-      <figure class="fr col" style="flex:1"><div class="frame"><img src="assets/charts/croma_vs_conventional_cpu.png" alt=""></div>
-        <figcaption>Same CPU as a conventional MOC code: YGN-3, 32 threads, same cores, fastest of 2–5 runs</figcaption></figure>
-      <figure class="fr col" style="flex:1.1"><div class="frame"><img src="assets/charts/croma_gpu_timing.png" alt=""></div>
-        <figcaption>GPU: APR1400 assembly deck (432 states, Δk ≤ 2.5 pcm vs CPU) and 3-D quarter core</figcaption></figure>
+      <figure class="fr col" style="flex:1"><div class="frame"><img src="assets/charts/croma_ismr_speed.png" alt=""></div>
+        <figcaption>i-SMR assembly, depletion and 4 branch sets: 295 states. Same library and model, k within 1 pcm. 16 threads: 1078 s and 283 s.</figcaption></figure>
+      <figure class="fr col" style="flex:1"><div class="frame"><img src="assets/charts/croma_gpu_sharing.png" alt=""></div>
+        <figcaption>One RTX 4090 shared by several assembly decks, 8 host threads each: 4 decks in 20.5 s instead of 47 s</figcaption></figure>
     </div>
-    <table class="t mt"><tr><td><b>On the GPU</b> MOC sweep, resonance, 3-D CMFD, axial</td><td><b>On the host</b> cross sections, T/H, boron search, depletion</td><td><b>One RTX 4090</b> 3–4 assembly decks at once</td></tr></table>
+    <table class="t mt"><tr><td><b>On the GPU</b> MOC sweep, resonance, 3-D CMFD, axial</td><td><b>On the host</b> cross sections, T/H, boron search, depletion</td><td><b>One RTX 4090</b> 4 assembly decks at once, 2.3× the throughput</td></tr></table>
   </div>
 </section>
 
@@ -824,10 +824,10 @@ core:
     <div class="row" style="flex:1">
       <div class="col" style="flex:1.05">
         <figure class="fr" style="flex:1"><div class="frame"><img src="assets/charts/sphincs_cycle_timing.png" alt=""></div>
-          <figcaption>Pin-by-pin 3-D depletion with T/H, 16 threads. One i-SMR state: 4 s; OPR1000 12 cycles: 1162 s.</figcaption></figure>
+          <figcaption>Pin-by-pin 3-D depletion with T/H, 16 threads. i-SMR measured on an idle server (32 threads: 38 s); OPR1000 and APR1400 from the manual.</figcaption></figure>
       </div>
       <div class="col" style="flex:0.95">
-        <figure class="fr" style="flex:1"><div class="frame ph">video: i-SMR cycle 1, 3-D depletion, live run</div><figcaption>To be recorded on the lab server</figcaption></figure>
+        <figure class="fr" style="flex:1"><div class="frame"><video src="assets/video/sphincs_cycle.mp4" data-poster="assets/video/sphincs_cycle_poster.jpg" muted playsinline data-autoplay></video></div><figcaption>Live run on the lab server, real time: i-SMR cycle 1, one line per depletion step</figcaption></figure>
       </div>
     </div>
   </div>
@@ -880,7 +880,7 @@ LINE  984, THE KEYWORD [../../../hybrid/apr1400.refl.ref.RE.hbd] :  CAN NOT OPEN
     <div class="grid3" style="column-gap:40px;margin-top:6px">
       <div class="grp"><div class="gh"><b>CROMA</b><span>lattice to 3-D core</span></div><div class="dl"><div class="k">Accuracy</div><div class="v">ESSM IFBA RMS 45 pcm; BEAVRS boron −0.8 ppm</div><div class="k">Speed</div><div class="v">200× a conventional lattice code; 16× published GPU MOC</div><div class="k">Use</div><div class="v">one YAML file, schema, include</div></div></div>
       <div class="grp"><div class="gh"><b>HYBRID</b><span>lattice output to tables</span></div><div class="dl"><div class="k">Input</div><div class="v">none: hybrid a01.croma</div><div class="k">Methods</div><div class="v">pin SPH, nodal ADF, reflector γ, DHC</div><div class="k">Check</div><div class="v">self-test on every table</div></div></div>
-      <div class="grp"><div class="gh"><b>SPHINCS</b><span>every pin, every design case</span></div><div class="dl"><div class="k">Accuracy</div><div class="v">APR1400 3-D ≤ 49 pcm in 8 of 9 states</div><div class="k">Speed</div><div class="v">i-SMR 3-D core in 4 s, a cycle in 72 s</div><div class="k">Design</div><div class="v">searches, coefficients, load follow, cycles</div></div></div>
+      <div class="grp"><div class="gh"><b>SPHINCS</b><span>every pin, every design case</span></div><div class="dl"><div class="k">Accuracy</div><div class="v">APR1400 3-D ≤ 49 pcm in 8 of 9 states</div><div class="k">Speed</div><div class="v">i-SMR 3-D core in 4 s, a cycle in 56 s</div><div class="k">Design</div><div class="v">searches, coefficients, load follow, cycles</div></div></div>
     </div>
     <div class="row" style="flex:1;align-items:center">
       <div class="col">
