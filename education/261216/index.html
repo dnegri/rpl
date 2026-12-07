@@ -833,9 +833,13 @@ core:
 <section class="slide" data-title="DHC histories">
   <div class="hdr"><h2>SPHINCS: DHC results across histories</h2><span class="sec">8 · SPHINCS</span></div>
   <div class="body">
-    <figure class="fr" style="flex:1"><div class="frame"><img src="assets/sphincs/dhc_histories.png" alt=""></div>
-      <figcaption>k∞ RMS vs CROMA; numbers: with DHC, pcm</figcaption></figure>
-    <p class="ref"><b>Reference</b>CROMA 2-D MOC lattice depletion along each history (47 groups, ENDF/B-VII.1, rays 0.02 cm · 8 · 4). i-SMR: 77 burnups to 60 GWd/tHM, 0 ppm. 16×16: 500 ppm tables, 47 → 8 groups. Same library and chain as the tables: a two-step consistency check.</p>
+    <div class="row" style="flex:1;gap:26px">
+      <figure class="fr col" style="flex:1.5"><div class="frame"><img src="assets/sphincs/dhc_x8_trends.png" alt=""></div>
+        <figcaption>APR1400 16×16 (X8): 29 histories, k error vs CROMA</figcaption></figure>
+      <figure class="fr col" style="flex:1"><div class="frame"><img src="assets/sphincs/dhc_ismr_rms.png" alt=""></div>
+        <figcaption>i-SMR assembly: 20 histories</figcaption></figure>
+    </div>
+    <p class="ref"><b>Reference</b>CROMA 2-D MOC lattice depletion along each history (47 groups, ENDF/B-VII.1, rays 0.02 cm · 8 · 4). i-SMR: 77 burnups to 60 GWd/tHM, 0 ppm. X8: 79 burnups to 60 GWd/tHM, tables at 500 ppm, 47 → 8 groups. Same library and chain as the tables: a two-step consistency check.</p>
   </div>
 </section>
 
