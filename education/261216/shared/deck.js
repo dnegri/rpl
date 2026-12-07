@@ -107,7 +107,20 @@ document.addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].include
     else if (e.key === 'f' || e.key === 'F') { if (!document.fullscreenElement) document.documentElement.requestFullscreen(); else document.exitFullscreen(); }
     else if (e.key === 's' || e.key === 'S') presenter();
   });
-  document.addEventListener('click', e => { if (e.target.closest('a,button,video[controls]')) return; show(cur + 1); });
+  // click or tap: left third of the screen = previous, elsewhere = next
+  document.addEventListener('click', e => {
+    if (e.target.closest('a,button,video[controls]')) return;
+    if (Date.now() - swiped < 400) return;
+    show(e.clientX < window.innerWidth / 3 ? cur - 1 : cur + 1);
+  });
+  // touch: swipe left = next, swipe right = previous
+  let tx = null, ty = null, swiped = 0;
+  document.addEventListener('touchstart', e => { if (e.touches.length === 1) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; } }, { passive: true });
+  document.addEventListener('touchend', e => {
+    if (tx === null) return;
+    const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; tx = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > 1.5 * Math.abs(dy)) { swiped = Date.now(); show(dx < 0 ? cur + 1 : cur - 1); }
+  }, { passive: true });
 
   window.addEventListener('resize', fit);
   fit();
