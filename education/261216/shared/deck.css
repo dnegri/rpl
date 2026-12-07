@@ -146,7 +146,7 @@ section.bleed .foot { color: rgba(255,255,255,.7); }
       font-size: 20px; text-align: center; padding: 20px; flex: 1; min-height: 0; }
 
 /* print-only poster for videos */
-img.print-poster { display: none; }
+img.print-poster, figure.fr img.print-poster, figure.fr .frame > img.print-poster { display: none; }   /* beats 'figure.fr img { display: block }' */
 
 /* ---------- print / PDF: one slide per page ---------- */
 @page { size: 1600px 900px; margin: 0; }
@@ -155,7 +155,7 @@ img.print-poster { display: none; }
   #stage { position: static; transform: none !important; width: auto; height: auto; }
   section.slide { display: flex !important; position: relative; page-break-after: always; break-after: page; }
   video { display: none !important; }
-  img.print-poster { display: block; }
+  img.print-poster, figure.fr img.print-poster, figure.fr .frame > img.print-poster { display: block; }
   section.bleed img.print-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   section.bleed .cue { opacity: 0 !important; }
   section.bleed .cue.print { opacity: 1 !important; }
