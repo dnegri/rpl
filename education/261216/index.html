@@ -700,14 +700,21 @@ core:
 </section>
 
 <section class="slide" data-title="Pin and nodal">
-  <div class="hdr"><h2>Pin-by-pin and nodal, rods in</h2><span class="sec">SPHINCS · ③ Pin and nodal</span></div>
+  <div class="hdr"><h2>Pin-by-pin and nodal, one code</h2><span class="sec">SPHINCS · ③ Pin and nodal</span></div>
   <div class="body">
-    <table class="t cmp tight3"><tr><th>Mode</th><th>Unknowns</th><th>Equivalence</th><th>Pin power</th><th>Tables</th></tr>
+    <table class="t cmp"><tr><th>Mode</th><th>Unknowns</th><th>Equivalence</th><th>Pin power</th><th>Tables</th></tr>
       <tr><td>Nodal · <code>MESH = NODE</code></td><td>assembly nodes, 2 groups, SENM</td><td>assembly ADF</td><td>reconstructed from form functions</td><td>HYBRID nodal</td></tr>
       <tr class="pick"><td>Pin-by-pin · <code>MESH = PIN</code> ✓</td><td>every pin, 4–8 groups, FDM</td><td>pin SPH</td><td>solved directly</td><td>HYBRID pin-wise</td></tr></table>
-    <div class="row mt" style="flex:1;gap:22px">
-      <figure class="fr col" style="flex:1.15"><div class="frame"><img src="assets/methods/nodal_vs_pin.png" alt=""></div>
-        <figcaption>2-D cores, same tables</figcaption></figure>
+    <figure class="fr mt" style="flex:1"><div class="frame"><img src="assets/methods/nodal_vs_pin.png" alt=""></div>
+      <figcaption>Same tables, both modes (Lee et al.)</figcaption></figure>
+    <p class="ref"><b>Reference</b>2-D cores: CROMA 2-D at BOC, hot full power, rods out, equilibrium xenon (APR1400, OPR1000 500 ppm; i-SMR 0 ppm). i-SMR 3-D: MONTEX Monte Carlo, σ 1–3 pcm, with HBD tables from MONTEX lattice runs.</p>
+  </div>
+</section>
+
+<section class="slide" data-title="Nodal vs pin rodded">
+  <div class="hdr"><h2>Nodal vs pin-by-pin, rods in</h2><span class="sec">SPHINCS · ③ Pin and nodal · result</span></div>
+  <div class="body">
+    <div class="row" style="flex:1">
       <figure class="fr col" style="flex:1.25"><div class="frame"><img src="assets/sphincs/nodal_pin_ismr3d_rodded_maps.png" alt=""></div>
         <figcaption>BOC, rods in: pin max 12.6 → 3.9 %</figcaption></figure>
       <figure class="fr col" style="flex:1"><div class="frame"><img src="assets/sphincs/nodal_pin_ismr3d_rodded_cycle.png" alt=""></div>
