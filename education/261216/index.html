@@ -412,7 +412,7 @@
           <tr><td>Transport nuclides</td><td>247</td><td>247</td><td>295 (229 resonance)</td></tr>
           <tr><td>Depletion nuclides</td><td>270</td><td>1439</td><td>295</td></tr>
           <tr><td>i-SMR RMS</td><td>243 pcm</td><td>16 pcm</td><td>94 pcm</td></tr>
-          <tr><td>Cost vs Subgroup</td><td>1</td><td>1.7–1.9× (CPU)</td><td>1.04–1.10× (GPU)</td></tr>
+          <tr><td>Cost vs Subgroup</td><td>1</td><td>1.7–1.9× (CPU)</td><td>1.0–1.6× (GPU)</td></tr>
           <tr><td>Access</td><td>technical agreement</td><td>in-house</td><td><b class="navy">public, recommended</b></td></tr>
         </table></div>
       <figure class="fr col" style="flex:0.8"><div class="frame"><img src="assets/charts/ismr_assembly_library_dk.png" alt=""></div>
@@ -442,7 +442,7 @@
         <figcaption>k error RMS per test set: ESSM lower in every set</figcaption>
       </figure>
     </div>
-    <p class="so"><span><b>Accuracy</b>ESSM lower RMS in all ten sets; i-SMR 94 pcm (Subgroup 243)</span> <span><b>Cost</b>ESSM 1.04–1.10× Subgroup on a GPU</span> <span><b>Access</b>ESSM library public</span></p>
+    <p class="so"><span><b>Accuracy</b>ESSM lower RMS in all ten sets; i-SMR 94 pcm (Subgroup 243)</span> <span><b>Cost</b>ESSM 1.0–1.6× Subgroup on a GPU, 1.6× with T/H</span> <span><b>Access</b>ESSM library public</span></p>
     <p class="ref"><b>Reference</b>montex Monte Carlo, ENDF/B-VII.1, resonance-scattering kernel on, for every set: lattices σ 5–11 pcm; i-SMR depletion 600,000 histories × 200 active cycles, full · pc · none; APR1400 2-D core σ 3–5 pcm.</p>
   </div>
 </section>
@@ -474,19 +474,23 @@
 <section class="slide" data-title="Libraries on VERA">
   <div class="hdr"><h2>VERA: k from 2-D lattices to a 3-D core</h2><span class="sec">CROMA · ⑥ Core benchmarks</span></div>
   <div class="body">
-    <figure class="fr" style="flex:1"><div class="frame"><img src="assets/methods/libs_vera.png" alt=""></div>
-      <figcaption>k against Monte Carlo (2-D) and KENO-VI (3-D)</figcaption></figure>
-    <p class="ref"><b>Reference</b>2-D: montex 0.1.6, ENDF/B-VII.1, resonance-scattering kernel on, σ 5–9 pcm. 3-D assemblies and core: continuous-energy KENO-VI values of the VERA benchmark, ENDF/B-VII.0, 5–50 billion histories, σ < 1.5 pcm.</p>
+    <div class="row" style="flex:1;gap:24px">
+      <figure class="fr col" style="flex:1.55"><div class="frame"><img src="assets/methods/libs_vera_2d.png" alt=""></div>
+        <figcaption>VERA 2-D pin cells and assemblies vs montex</figcaption></figure>
+      <figure class="fr col" style="flex:1"><div class="frame"><img src="assets/methods/vera_rms_sets.png" alt=""></div>
+        <figcaption>RMS by test set: ESSM 83 → 35 → 15 pcm</figcaption></figure>
+    </div>
+    <p class="ref"><b>Reference</b>2-D: montex, ENDF/B-VII.1, resonance-scattering kernel on, σ 5–9 pcm. 3-D P3/P4 and the P5 core: KENO-VI values of the VERA benchmark, σ < 1.5 pcm.</p>
   </div>
 </section>
 
 <section class="slide" data-title="VERA P5">
-  <div class="hdr"><h2>VERA P5: Watts Bar startup, Subgroup</h2><span class="sec">CROMA · ⑥ Core benchmarks</span></div>
+  <div class="hdr"><h2>VERA P5: Watts Bar startup, 15 pcm</h2><span class="sec">CROMA · ⑥ Core benchmarks</span></div>
   <div class="body">
-    <figure class="fr" style="flex:1"><div class="frame"><img src="assets/croma/vera_p5_subgroup.png" alt=""></div>
+    <figure class="fr" style="flex:1"><div class="frame"><img src="assets/croma/vera_p5.png" alt=""></div>
       <figcaption>Full 3-D core, every pin: criticals, single banks in, ITC pair</figcaption></figure>
-    <p class="so"><span><b>Accuracy</b>k −227 pcm, flat within ±52 over 17 states; bank worths −2.3 … +4.7 %; ITC −5.60 vs −5.74 pcm/K</span><span><b>Cost</b>380–640 s per state, 2 GPUs</span></p>
-    <p class="ref"><b>Reference</b>KENO-VI, VERA spec Rev. 4 Table P5-6 (σ 1.0–1.5 pcm). CROMA dev build 23c302e18, Subgroup 47 groups, rays 0.02 cm · 8 · 3; 17 of 32 states run. KENO used reflective quarters for SC, SD.</p>
+    <p class="so"><span><b>Accuracy</b>ESSM k RMS 15.2 pcm over 17 states; bank worths −1.4 … +0.7 %; ITC −6.7 vs −5.7 pcm/K</span><span><b>Subgroup</b>−227 pcm, flat (part is its axial fdm)</span></p>
+    <p class="ref"><b>Reference</b>KENO-VI, VERA spec Table P5-6 (σ 1.0–1.5 pcm). ESSM: CROMA 0.3.0, axial MOC. Subgroup: CROMA dev build 23c302e18, axial fdm. 17 of 32 states.</p>
   </div>
 </section>
 
@@ -495,6 +499,7 @@
   <div class="body">
     <figure class="fr" style="flex:1"><div class="frame"><img src="assets/methods/libs_beavrs.png" alt=""></div>
       <figcaption>BEAVRS HZP: boron RMS 16.4 → 9.2 ppm with ESSM</figcaption></figure>
+    <p class="so"><span><b>0.3.2 rerun</b>ESSM HZP ARO boron −1.4 ppm (Subgroup −12.3); rod walk −16.9 … +10.8 ppm; bank worth sum +1.9 % (Subgroup +3.2 %)</span></p>
     <p class="ref"><b>Reference</b>measured plant data, BEAVRS release 3.0.2 (MIT), cycle 1 hot zero power: critical boron in five rod states and seven bank worths.</p>
   </div>
 </section>
@@ -512,7 +517,7 @@
         <figcaption>BEAVRS boron letdown vs plant (Subgroup)</figcaption>
       </figure>
     </div>
-    <p class="so"><span><b>Accuracy</b>VERA bank worths ≤ 1.4 %; BEAVRS HZP boron RMS 9.2 ppm (ESSM)</span></p>
+    <p class="so"><span><b>ESSM</b>APR1400 3-D k −175 pcm, assembly RMS 0.85 %, axial 0.33 % (Subgroup −443 pcm, 2.83 %); APR1400 2-D, 9 states: assembly RMS 0.58 % (Subgroup 2.68 %)</span></p>
     <p class="ref"><b>Reference</b>APR1400: McCARD, ENDF/B-VII.1, 500,000 histories × 500 active cycles, σ 4 pcm (benchmark book). BEAVRS: measured boron letdown, cycle 1 hot full power, 29 points. C5G7-3D: multigroup MCNP, 500 million histories.</p>
   </div>
 </section>
@@ -1031,7 +1036,7 @@ the smallest deck you may share</span></div>
   <div class="body">
     
     <div class="grid3" style="column-gap:40px;margin-top:6px">
-      <div class="grp"><div class="gh"><b>CROMA</b><span>lattice to 3-D core</span></div><div class="dl"><div class="k">Accuracy</div><div class="v">ESSM IFBA RMS 45 pcm; BEAVRS boron −0.8 ppm</div><div class="k">Speed</div><div class="v">200× a conventional lattice code; 16× published GPU MOC</div><div class="k">Use</div><div class="v">one YAML file, schema, include</div></div></div>
+      <div class="grp"><div class="gh"><b>CROMA</b><span>lattice to 3-D core</span></div><div class="dl"><div class="k">Accuracy</div><div class="v">ESSM: VERA P5 k RMS 15 pcm; BEAVRS boron −1.4 ppm</div><div class="k">Speed</div><div class="v">200× a conventional lattice code; 16× published GPU MOC</div><div class="k">Use</div><div class="v">one YAML file, schema, include</div></div></div>
       <div class="grp"><div class="gh"><b>HYBRID</b><span>lattice output to tables</span></div><div class="dl"><div class="k">Input</div><div class="v">none: hybrid a01.croma</div><div class="k">Methods</div><div class="v">pin SPH, nodal ADF, reflector γ, DHC</div><div class="k">Check</div><div class="v">self-test on every table</div></div></div>
       <div class="grp"><div class="gh"><b>SPHINCS</b><span>every pin, every design case</span></div><div class="dl"><div class="k">Accuracy</div><div class="v">APR1400 3-D ≤ 49 pcm in 8 of 9 states</div><div class="k">Speed</div><div class="v">i-SMR 3-D core in 4 s, a cycle in 56 s</div><div class="k">Design</div><div class="v">searches, coefficients, load follow, cycles</div></div></div>
     </div>
@@ -1060,7 +1065,7 @@ the smallest deck you may share</span></div>
           <tr><td>17:00 – 18:00</td><td>Use cases</td><td>Hanyang University: CROMA and SPHINCS in practice</td></tr></table>
         <p class="mt" style="font-size:22px;color:var(--ink)">Judge <b class="navy">accuracy, speed, ease of use and features</b> with your own hands.</p></div>
       <div class="col dlsm" style="flex:1;gap:22px"><h3 class="sub" style="margin-bottom:0">Next</h3><div class="grp"><div class="gh"><b>CROMA</b><span>in progress</span></div><div class="dl">
-        <div class="k">ESSM at Subgroup speed</div><div class="v">3-D with T/H: today 3.0× Subgroup time on a GPU; target about 1.1–1.3×</div>
+        <div class="k">ESSM at Subgroup speed</div><div class="v">3-D with T/H: today 1.6× Subgroup time on a GPU; target about 1.1–1.3×</div>
         <div class="k">RSE-MS release</div><div class="v">within 2× Subgroup time, GPU and MPI, Windows; accuracy no worse</div>
         <div class="k">40–45 groups</div><div class="v">fewer groups from the 47-group library, accuracy kept</div></div></div>
         <div class="grp"><div class="gh"><b>HYBRID · SPHINCS</b><span>in progress</span></div><div class="dl">
