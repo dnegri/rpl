@@ -649,7 +649,7 @@ core:
 </section>
 
 <section class="slide" data-title="SPHINCS method">
-  <div class="hdr"><h2>Every pin, in 3-D</h2><span class="sec">SPHINCS · ① Pin-by-pin 3-D</span></div>
+  <div class="hdr"><h2><span style="font-size:36px">SPHINCS: Pin-wise &amp; Nodal 3D Core Calculation</span></h2><span class="sec">SPHINCS · ① Pin-by-pin 3-D</span></div>
   <div class="body">
     <div class="row" style="flex:1;gap:26px">
       <figure class="fr col" style="flex:0.8"><div class="frame"><img src="assets/sphincs/kaist_p4_wholecore_pin_power.png" alt=""></div>
@@ -799,7 +799,7 @@ core:
 </section>
 
 <section class="slide" data-title="SPHINCS speed">
-  <div class="hdr"><h2>One cycle in 1–2 min</h2><span class="sec">SPHINCS · ⑥ Speed</span></div>
+  <div class="hdr"><h2>Pin-by-pin: one cycle in 1–2 min</h2><span class="sec">SPHINCS · ⑥ Speed</span></div>
   <div class="body">
     <div class="row" style="flex:1">
       <div class="col" style="flex:1.05">
@@ -828,6 +828,45 @@ core:
     </div>
     <p class="so"><span><b>Speed</b>nodal 4.9 s vs pin-by-pin 93.8 s (19×); memory 0.24 vs 5.9 GB</span><span><b>Rods</b>critical R4 within 14 % of pin-by-pin</span></p>
     <p class="ref"><b>Measured</b>SPHINCS 0.9.8, 16 threads, Threadripper PRO 7985WX: 25 steps to 22 GWd/tHM, R4 search at every step, T/H on. Tables from the practice CROMA runs (pin 4 groups, nodal 2 groups + ADF); nodal axial reflectors from PRAGMA.</p>
+  </div>
+</section>
+
+<section class="slide" data-title="SPHINCS ease">
+  <div class="hdr"><h2>Ease of use: load follow and stuck rod</h2><span class="sec">SPHINCS · ⑦ Ease of use</span></div>
+  <div class="body">
+    <div class="row" style="flex:1;gap:34px">
+      <div class="col" style="flex:1.1;gap:8px">
+        <h3 class="sub" style="margin-bottom:0">Load follow · <code>flexible</code> (%FLX)</h3>
+        <div class="row" style="gap:16px;flex:1;min-height:0">
+          <div class="term" style="font-size:15px;flex:none;align-self:center">flexible:
+  search: ROD
+  xenon: TR
+  end_time: 24.0
+  time_step: [0.5]
+  change_time:  [0, 3, 9, 12, 24]
+  change_power: [1, .5, .5, 1, 1]</div>
+          <figure class="fr" style="flex:1"><div class="frame"><img src="assets/sphincs/ease_flx_day.png" alt=""></div></figure>
+        </div>
+        <p class="one" style="margin-top:0">Power as a table; rod search and transient xenon at every step.</p>
+      </div>
+      <div class="col" style="flex:0.9;gap:8px">
+        <h3 class="sub" style="margin-bottom:0">Stuck rod · quarter deck, then <code>PART = 1</code></h3>
+        <div class="row" style="gap:16px;flex:1;min-height:0">
+          <div class="term" style="font-size:15px;flex:none;align-self:center">%STD     ! quarter core
+  ROD_POS = 10*100.0
+/
+%CORE
+  PART = 1   ! full core
+%RW
+  ROD_POS = 10*0.0
+  TARGET  = A1 A2 B1 B2 S1
+/</div>
+          <figure class="fr" style="flex:1"><div class="frame"><img src="assets/sphincs/ease_stuck_map.png" alt=""></div></figure>
+        </div>
+        <p class="one" style="margin-top:0">One run: unfold, then pull each target rod alone (B2: 7063 pcm).</p>
+      </div>
+    </div>
+    <p class="ref"><b>Runs</b>left: i-SMR cycle 1, practice B5 on the production tables, SPHINCS 0.9.8. Right: YGN3 cycle 1 rod-worth deck; A1 … S1 name single rods in ID_MAP.</p>
   </div>
 </section>
 
