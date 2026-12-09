@@ -573,22 +573,27 @@ core:
 </section>
 
 <section class="slide" data-title="Reflector">
-  <div class="hdr"><h2>Reflector D correction</h2><span class="sec">HYBRID · ④ Reflector</span></div>
+  <div class="hdr"><h2>Reflector D correction: match the face current</h2><span class="sec">HYBRID · ④ Reflector</span></div>
   <div class="body">
-    <div class="row" style="height:250px">
-      <figure class="fr col" style="flex:1"><div class="frame"><img src="assets/sphincs/refl_wjlee_s07_0.png" alt=""></div>
-        <figcaption>CROMA minicore: fuel, baffle, water</figcaption></figure>
-      <figure class="fr col" style="flex:1.05"><div class="frame"><img src="assets/sphincs/refl_kns_gamma_by_group.png" alt=""></div>
-        <figcaption>γ: &gt; 1 fast, &lt; 1 thermal</figcaption></figure>
-      <div class="col" style="flex:0.9;justify-content:center">
-        <div class="eqbox2"><div class="eq">J<sup>hom</sup><sub>s</sub>(γ) = J<sup>het</sup><sub>s</sub></div>
-          <div class="eq" style="margin-top:6px">D<sub>refl</sub> ← γ̄ · D<sup>SPH</sup><sub>refl</sub></div>
-          <div class="l">After SPH converges; closed form, no extra iteration; fuel XS and core solver unchanged</div></div>
+    <div class="row" style="flex:1;gap:26px">
+      <figure class="fr col" style="flex:1.05"><div class="frame"><img src="assets/sphincs/refl_gamma_concept.png" alt=""></div>
+        <figcaption>Diffusion misses the transport face current</figcaption></figure>
+      <div class="col dlsm" style="flex:1;gap:10px;justify-content:center">
+        <div class="dl"><div class="k">1 · Transport</div><div class="v">CROMA minicore: pin flux and J<sup>het</sup> on every fuel–reflector face</div>
+          <div class="k">2 · SPH</div><div class="v">keeps pin averages and each pin's net leakage, not each face current</div>
+          <div class="k">3 · Match</div><div class="v">scale the reflector's β = D/h by γ until J<sup>hom</sup> = J<sup>het</sup></div>
+          <div class="k">4 · Apply</div><div class="v">D<sub>refl</sub> ← γ D<sub>refl</sub>, per group and node; fuel and SPHINCS unchanged</div></div>
+        <div class="eqbox2 eqsm"><div class="eq">J<sup>hom</sup> = 2 γβ<sub>R</sub> β<sub>F</sub> (φ̄<sub>F</sub> − φ̄<sub>R</sub>) / (γβ<sub>R</sub> + β<sub>F</sub>) = J<sup>het</sup></div>
+          <div class="l">one face: closed form · corner: quadratic · baffle nodes: node total, Newton · <code>--df auto</code></div></div>
       </div>
     </div>
-    <figure class="fr mt" style="flex:1"><div class="frame"><img src="assets/sphincs/refl_apr1400_9states.png" alt=""></div>
-      <figcaption>APR1400 2-D, 9 states vs CROMA (Lee et al., KNS 2026)</figcaption></figure>
-    <p class="ref"><b>Reference</b>CROMA 2-D with Subgroup (47 groups, ENDF/B-VII.1), all rods out, no xenon; CROMA also produced the cross sections.</p>
+    <div class="row mt" style="height:265px;gap:26px">
+      <figure class="fr col" style="flex:0.8"><div class="frame"><img src="assets/sphincs/refl_kns_gamma_by_group.png" alt=""></div>
+        <figcaption>γ: &gt; 1 fast, &lt; 1 thermal</figcaption></figure>
+      <figure class="fr col" style="flex:1.2"><div class="frame"><img src="assets/sphincs/refl_apr1400_9states.png" alt=""></div>
+        <figcaption>APR1400 2-D, 9 states: assembly power RMS</figcaption></figure>
+    </div>
+    <p class="ref"><b>Reference</b>CROMA 2-D, Subgroup, 47 groups, rods out, no xenon; CROMA also produced the cross sections (Lee et al., KNS 2026).</p>
   </div>
 </section>
 
