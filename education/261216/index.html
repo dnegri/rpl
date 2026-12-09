@@ -472,11 +472,21 @@
 </section>
 
 <section class="slide" data-title="Libraries on VERA">
-  <div class="hdr"><h2>VERA: bank worths within 1.4 %</h2><span class="sec">CROMA · ⑥ Core benchmarks</span></div>
+  <div class="hdr"><h2>VERA: k from 2-D lattices to a 3-D core</h2><span class="sec">CROMA · ⑥ Core benchmarks</span></div>
   <div class="body">
     <figure class="fr" style="flex:1"><div class="frame"><img src="assets/methods/libs_vera.png" alt=""></div>
-      <figcaption>VERA 3-D core, ESSM: bank worths within 1.4 %</figcaption></figure>
+      <figcaption>k against Monte Carlo (2-D) and KENO-VI (3-D)</figcaption></figure>
     <p class="ref"><b>Reference</b>2-D: montex 0.1.6, ENDF/B-VII.1, resonance-scattering kernel on, σ 5–9 pcm. 3-D assemblies and core: continuous-energy KENO-VI values of the VERA benchmark, ENDF/B-VII.0, 5–50 billion histories, σ < 1.5 pcm.</p>
+  </div>
+</section>
+
+<section class="slide" data-title="VERA P5">
+  <div class="hdr"><h2>VERA P5: Watts Bar startup, Subgroup</h2><span class="sec">CROMA · ⑥ Core benchmarks</span></div>
+  <div class="body">
+    <figure class="fr" style="flex:1"><div class="frame"><img src="assets/croma/vera_p5_subgroup.png" alt=""></div>
+      <figcaption>Full 3-D core, every pin: criticals, single banks in, ITC pair</figcaption></figure>
+    <p class="so"><span><b>Accuracy</b>k −227 pcm, flat within ±52 over 17 states; bank worths −2.3 … +4.7 %; ITC −5.60 vs −5.74 pcm/K</span><span><b>Cost</b>380–640 s per state, 2 GPUs</span></p>
+    <p class="ref"><b>Reference</b>KENO-VI, VERA spec Rev. 4 Table P5-6 (σ 1.0–1.5 pcm). CROMA dev build 23c302e18, Subgroup 47 groups, rays 0.02 cm · 8 · 3; 17 of 32 states run. KENO used reflective quarters for SC, SD.</p>
   </div>
 </section>
 
