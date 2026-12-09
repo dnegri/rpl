@@ -817,10 +817,17 @@ core:
 <section class="slide" data-title="Nodal speed">
   <div class="hdr"><h2>Nodal: one cycle in 5 s</h2><span class="sec">SPHINCS · ⑥ Speed</span></div>
   <div class="body">
-    <figure class="fr" style="flex:1"><div class="frame"><img src="assets/sphincs/nodal_vs_pin_speed.png" alt=""></div>
-      <figcaption>i-SMR cycle 1, same deck, only the mesh and the tables switched</figcaption></figure>
-    <p class="so"><span><b>Speed</b>nodal 4.9 s vs pin-by-pin 93.8 s (19×), memory 0.24 vs 5.9 GB</span><span><b>Use</b>survey and search with nodal, check with pin-by-pin</span></p>
-    <p class="ref"><b>Measured</b>SPHINCS 0.9.8, 16 threads, Threadripper PRO 7985WX: cycle 1, 25 steps to 22 GWd/tHM, R4 search at every step, T/H on. Tables from the practice CROMA runs (pin 4 groups, nodal 2 groups + ADF); nodal axial reflectors from PRAGMA.</p>
+    <div class="row" style="flex:1">
+      <div class="col" style="flex:1.05">
+        <figure class="fr" style="flex:1"><div class="frame"><img src="assets/sphincs/nodal_vs_pin_speed_bar.png" alt=""></div>
+          <figcaption>i-SMR cycle 1, same deck, mesh and tables switched</figcaption></figure>
+      </div>
+      <div class="col" style="flex:0.95">
+        <figure class="fr" style="flex:1"><div class="frame"><video src="assets/video/sphincs_nodal_cycle.mp4" data-poster="assets/video/sphincs_nodal_cycle_poster.jpg" muted playsinline data-autoplay></video></div><figcaption>Live run, real time: i-SMR cycle 1, nodal</figcaption></figure>
+      </div>
+    </div>
+    <p class="so"><span><b>Speed</b>nodal 4.9 s vs pin-by-pin 93.8 s (19×); memory 0.24 vs 5.9 GB</span><span><b>Rods</b>critical R4 within 14 % of pin-by-pin</span></p>
+    <p class="ref"><b>Measured</b>SPHINCS 0.9.8, 16 threads, Threadripper PRO 7985WX: 25 steps to 22 GWd/tHM, R4 search at every step, T/H on. Tables from the practice CROMA runs (pin 4 groups, nodal 2 groups + ADF); nodal axial reflectors from PRAGMA.</p>
   </div>
 </section>
 
@@ -872,51 +879,6 @@ LINE  984, THE KEYWORD [../../../hybrid/apr1400.refl.ref.RE.hbd] :  CAN NOT OPEN
         <p class="one"><b>HYBRID</b> · tests its own tableset; gates 30 / 300 / 1000 pcm</p>
         <div class="term" style="font-size:16px">RESULT: PASS</div>
       </div>
-    </div>
-  </div>
-</section>
-
-<section class="slide" data-title="Summary">
-  <div class="hdr"><h2>Summary</h2><span class="sec">Summary</span></div>
-  <div class="body">
-    
-    <div class="grid3" style="column-gap:40px;margin-top:6px">
-      <div class="grp"><div class="gh"><b>CROMA</b><span>lattice to 3-D core</span></div><div class="dl"><div class="k">Accuracy</div><div class="v">ESSM IFBA RMS 45 pcm; BEAVRS boron −0.8 ppm</div><div class="k">Speed</div><div class="v">200× a conventional lattice code; 16× published GPU MOC</div><div class="k">Use</div><div class="v">one YAML file, schema, include</div></div></div>
-      <div class="grp"><div class="gh"><b>HYBRID</b><span>lattice output to tables</span></div><div class="dl"><div class="k">Input</div><div class="v">none: hybrid a01.croma</div><div class="k">Methods</div><div class="v">pin SPH, nodal ADF, reflector γ, DHC</div><div class="k">Check</div><div class="v">self-test on every table</div></div></div>
-      <div class="grp"><div class="gh"><b>SPHINCS</b><span>every pin, every design case</span></div><div class="dl"><div class="k">Accuracy</div><div class="v">APR1400 3-D ≤ 49 pcm in 8 of 9 states</div><div class="k">Speed</div><div class="v">i-SMR 3-D core in 4 s, a cycle in 56 s</div><div class="k">Design</div><div class="v">searches, coefficients, load follow, cycles</div></div></div>
-    </div>
-    <div class="row" style="flex:1;align-items:center">
-      <div class="col">
-        <h3 class="sub">Use your 6-month license</h3>
-        <p class="muted" style="font-size:22px">Start from the manuals. Tell us what breaks and what you need:<br><a href="https://github.com/dnegri/rpl-support/issues">github.com/dnegri/rpl-support</a></p>
-      </div>
-      <div class="qr">
-        <div><img src="assets/qr/croma.svg" alt="">CROMA</div>
-        <div><img src="assets/qr/sphincs.svg" alt="">SPHINCS</div>
-        <div><img src="assets/qr/montex.svg" alt="">MONTEX</div>
-        <div><img src="assets/qr/rpl.svg" alt="">RPL</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="slide" data-title="This afternoon">
-  <div class="hdr"><h2>This afternoon, and next</h2><span class="sec">Summary</span></div>
-  <div class="body">
-    <div class="row" style="flex:1;gap:36px">
-      <div class="col" style="flex:1.1"><h3 class="sub">This afternoon</h3><table class="t cmp"><tr><th>Time</th><th>Session</th><th>What you do</th></tr>
-          <tr><td>13:30 – 14:30</td><td>CROMA</td><td>the input you just saw; lattice depletion and branches; a 2-D core</td></tr>
-          <tr class="pick"><td>15:00 – 17:00</td><td>CROMA → HYBRID → SPHINCS</td><td>a boron-free SMR core, from lattice to 3-D</td></tr>
-          <tr><td>17:00 – 18:00</td><td>Use cases</td><td>Hanyang University: CROMA and SPHINCS in practice</td></tr></table>
-        <p class="mt" style="font-size:22px;color:var(--ink)">Judge <b class="navy">accuracy, speed, ease of use and features</b> with your own hands.</p></div>
-      <div class="col dlsm" style="flex:1;gap:22px"><h3 class="sub" style="margin-bottom:0">Next</h3><div class="grp"><div class="gh"><b>CROMA</b><span>in progress</span></div><div class="dl">
-        <div class="k">ESSM at Subgroup speed</div><div class="v">3-D with T/H: today 3.0× Subgroup time on a GPU; target about 1.1–1.3×</div>
-        <div class="k">RSE-MS release</div><div class="v">within 2× Subgroup time, GPU and MPI, Windows; accuracy no worse</div>
-        <div class="k">40–45 groups</div><div class="v">fewer groups from the 47-group library, accuracy kept</div></div></div>
-        <div class="grp"><div class="gh"><b>HYBRID · SPHINCS</b><span>in progress</span></div><div class="dl">
-        <div class="k">ISC</div><div class="v">from the research branch into the release</div>
-        <div class="k">DHC with boron</div><div class="v">boron history axis for PWR assemblies, tested</div>
-        <div class="k">Practice feedback</div><div class="v">what you find in the 6-month license goes into the next release</div></div></div></div>
     </div>
   </div>
 </section>
@@ -992,6 +954,51 @@ the smallest deck you may share</span></div>
       </div>
     </div>
     <p class="ref"><b>Request</b> the same way: what the code should do, and why. A question (“how do I …?”) belongs in Discussions → Q&amp;A, where the answer stays for the next user.</p>
+  </div>
+</section>
+
+<section class="slide" data-title="Summary">
+  <div class="hdr"><h2>Summary</h2><span class="sec">Summary</span></div>
+  <div class="body">
+    
+    <div class="grid3" style="column-gap:40px;margin-top:6px">
+      <div class="grp"><div class="gh"><b>CROMA</b><span>lattice to 3-D core</span></div><div class="dl"><div class="k">Accuracy</div><div class="v">ESSM IFBA RMS 45 pcm; BEAVRS boron −0.8 ppm</div><div class="k">Speed</div><div class="v">200× a conventional lattice code; 16× published GPU MOC</div><div class="k">Use</div><div class="v">one YAML file, schema, include</div></div></div>
+      <div class="grp"><div class="gh"><b>HYBRID</b><span>lattice output to tables</span></div><div class="dl"><div class="k">Input</div><div class="v">none: hybrid a01.croma</div><div class="k">Methods</div><div class="v">pin SPH, nodal ADF, reflector γ, DHC</div><div class="k">Check</div><div class="v">self-test on every table</div></div></div>
+      <div class="grp"><div class="gh"><b>SPHINCS</b><span>every pin, every design case</span></div><div class="dl"><div class="k">Accuracy</div><div class="v">APR1400 3-D ≤ 49 pcm in 8 of 9 states</div><div class="k">Speed</div><div class="v">i-SMR 3-D core in 4 s, a cycle in 56 s</div><div class="k">Design</div><div class="v">searches, coefficients, load follow, cycles</div></div></div>
+    </div>
+    <div class="row" style="flex:1;align-items:center">
+      <div class="col">
+        <h3 class="sub">Use your 6-month license</h3>
+        <p class="muted" style="font-size:22px">Start from the manuals. Tell us what breaks and what you need:<br><a href="https://github.com/dnegri/rpl-support/issues">github.com/dnegri/rpl-support</a></p>
+      </div>
+      <div class="qr">
+        <div><img src="assets/qr/croma.svg" alt="">CROMA</div>
+        <div><img src="assets/qr/sphincs.svg" alt="">SPHINCS</div>
+        <div><img src="assets/qr/montex.svg" alt="">MONTEX</div>
+        <div><img src="assets/qr/rpl.svg" alt="">RPL</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="This afternoon">
+  <div class="hdr"><h2>This afternoon, and next</h2><span class="sec">Summary</span></div>
+  <div class="body">
+    <div class="row" style="flex:1;gap:36px">
+      <div class="col" style="flex:1.1"><h3 class="sub">This afternoon</h3><table class="t cmp"><tr><th>Time</th><th>Session</th><th>What you do</th></tr>
+          <tr><td>13:30 – 14:30</td><td>CROMA</td><td>the input you just saw; lattice depletion and branches; a 2-D core</td></tr>
+          <tr class="pick"><td>15:00 – 17:00</td><td>CROMA → HYBRID → SPHINCS</td><td>a boron-free SMR core, from lattice to 3-D</td></tr>
+          <tr><td>17:00 – 18:00</td><td>Use cases</td><td>Hanyang University: CROMA and SPHINCS in practice</td></tr></table>
+        <p class="mt" style="font-size:22px;color:var(--ink)">Judge <b class="navy">accuracy, speed, ease of use and features</b> with your own hands.</p></div>
+      <div class="col dlsm" style="flex:1;gap:22px"><h3 class="sub" style="margin-bottom:0">Next</h3><div class="grp"><div class="gh"><b>CROMA</b><span>in progress</span></div><div class="dl">
+        <div class="k">ESSM at Subgroup speed</div><div class="v">3-D with T/H: today 3.0× Subgroup time on a GPU; target about 1.1–1.3×</div>
+        <div class="k">RSE-MS release</div><div class="v">within 2× Subgroup time, GPU and MPI, Windows; accuracy no worse</div>
+        <div class="k">40–45 groups</div><div class="v">fewer groups from the 47-group library, accuracy kept</div></div></div>
+        <div class="grp"><div class="gh"><b>HYBRID · SPHINCS</b><span>in progress</span></div><div class="dl">
+        <div class="k">ISC</div><div class="v">from the research branch into the release</div>
+        <div class="k">DHC with boron</div><div class="v">boron history axis for PWR assemblies, tested</div>
+        <div class="k">Practice feedback</div><div class="v">what you find in the 6-month license goes into the next release</div></div></div></div>
+    </div>
   </div>
 </section>
 
