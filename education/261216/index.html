@@ -652,16 +652,10 @@ core:
   <div class="hdr"><h2>Every pin, in 3-D</h2><span class="sec">SPHINCS · ① Pin-by-pin 3-D</span></div>
   <div class="body">
     <div class="row" style="flex:1;gap:26px">
-      <figure class="fr col" style="flex:0.7"><div class="frame"><img src="assets/sphincs/kaist_p4_wholecore_pin_power.png" alt=""></div>
+      <figure class="fr col" style="flex:0.8"><div class="frame"><img src="assets/sphincs/kaist_p4_wholecore_pin_power.png" alt=""></div>
         <figcaption>Whole core, every fuel rod</figcaption></figure>
-      <figure class="fr col" style="flex:1.2"><div class="frame"><img src="assets/methods/flow_sphincs.png" alt=""></div>
+      <figure class="fr col" style="flex:1.5"><div class="frame"><img src="assets/methods/flow_sphincs.png" alt=""></div>
         <figcaption>2D/1D: 31.8 s vs 303 s for 3-D FDM</figcaption></figure>
-      <div class="col" style="flex:0.9;justify-content:center"><table class="t cmp tight3"><tr><th>Piece</th><th>Role</th></tr>
-          <tr><td>Radial 2-D pass</td><td>pin detail in each plane</td></tr>
-          <tr><td>Axial 1-D pass</td><td>couples the planes</td></tr>
-          <tr class="pick"><td>Assembly CMFD</td><td>global shape and k, 2 groups, Wielandt shift</td></tr>
-          <tr><td>T/H, searches</td><td>feedback; critical boron, rod, ASI</td></tr>
-          <tr><td>Depletion</td><td>39 nuclides in every pin</td></tr><tr><td>Pin operator</td><td>diffusion FDM; transport error absorbed by SPH</td></tr></table></div>
     </div>
   </div>
 </section>
