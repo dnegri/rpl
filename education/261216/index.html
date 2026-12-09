@@ -871,10 +871,9 @@ core:
 </section>
 
 <section class="slide" data-title="SPHINCS design">
-  <div class="hdr"><h2>Design cards, maps in any form</h2><span class="sec">SPHINCS · ⑦ Design and input</span></div>
+  <div class="hdr"><h2>Design calculations, one card each</h2><span class="sec">SPHINCS · ⑦ Design</span></div>
   <div class="body">
-    <div class="row" style="flex:1;gap:28px">
-      <div class="fgrid c4 xs" style="flex:1.75;grid-template-columns:repeat(4,1fr)">
+    <div class="fgrid c4" style="grid-template-columns:repeat(4,1fr)">
         <div class="fcell"><div class="fimg"><img src="assets/functions/sphincs_fn_search.png" alt=""></div><div class="ft">Critical searches · %STD</div><div class="fd">boron, rod position, power, ASI to a target</div></div>
         <div class="fcell"><div class="fimg"><img src="assets/functions/sphincs_fn_coef.png" alt=""></div><div class="ft">Coefficients · %FTC %MTC %ITC</div><div class="fd">i-SMR: −2.3 pcm/K; −69.5 and −71.8 pcm/°C</div></div>
         <div class="fcell"><div class="fimg"><img src="assets/functions/sphincs_fn_rodworth.png" alt=""></div><div class="ft">Rod worth · %RW</div><div class="fd">i-SMR R4 bank: 1205 pcm</div></div>
@@ -883,14 +882,6 @@ core:
         <div class="fcell"><div class="fimg"><img src="assets/functions/sphincs_fn_loadfollow.png" alt=""></div><div class="ft">Load follow · %FLX</div><div class="fd">100 → 50 → 100 % every day</div></div>
         <div class="fcell"><div class="fimg"><img src="assets/functions/sphincs_fn_transient.png" alt=""></div><div class="ft">Transient · %TRN</div><div class="fd">rod ejection, rod motion</div></div>
         <div class="fcell"><div class="fimg"><img src="assets/functions/sphincs_fn_coupling.png" alt=""></div><div class="ft">Coupling · preCICE</div><div class="fd">system, CFD and fuel performance codes</div></div>
-      </div>
-      <div class="col dlsm" style="flex:0.85;justify-content:center"><div class="dl"><div class="k">Quarter or full maps</div><div class="v">unfolded by SPHINCS</div><div class="k">Every input error listed</div><div class="v">with line and allowed value</div><div class="k">Plant models by URL</div><div class="v">one <code>include:</code> line</div></div>
-        <div class="term mt" style="font-size:15px;white-space:pre-wrap;word-break:break-all">include: [https://dnegri.github.io/sphincs/models/opr1000-ygn3.yaml]
-
-core:
-  cycle: 1</div>
-        <div class="term mt" style="white-space:pre-wrap;word-break:break-all">-PERR:
-LINE  984, THE KEYWORD [../../../hybrid/apr1400.refl.ref.RE.hbd] :  CAN NOT OPEN FILE</div></div>
     </div>
   </div>
 </section>
