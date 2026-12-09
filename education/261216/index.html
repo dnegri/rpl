@@ -125,6 +125,10 @@
   table.t.cmp td, table.t.cmp th { font-size: 23px; }
   table.t.cmp.big td, table.t.cmp.big th { font-size: 25px; }
   table.t.cmp.tight2 td, table.t.cmp.tight2 th { font-size: 21px; }
+  table.t.cmp.c5 td, table.t.cmp.c5 th { font-size: 17.5px; padding: 8px 7px; line-height: 1.2; white-space: nowrap; }
+  table.t.cmp.c5 tr.split td { border-top: 3px solid var(--navy); }
+  table.t.cmp.c5 tr.other td { background: #F3F4F6; color: var(--muted); }
+  table.t.cmp.c5 tr.grp td { font-size: 14px; padding: 3px 7px; letter-spacing: .04em; color: var(--navy); font-weight: 700; background: none; }
   .pend { font-size: 22px; }
   .card .t { font-size: 26px; }
   .card .k { font-size: 18px; }
@@ -245,21 +249,31 @@
 </section>
 
 <section class="slide" data-title="Methods">
-  <div class="hdr"><h2>CROMA: 2D/1D for 3-D cores</h2><span class="sec">2 · CROMA methods</span></div>
+  <div class="hdr"><h2>CROMA: C5G7-3D against other MOC codes</h2><span class="sec">2 · CROMA methods</span></div>
   <div class="body">
-    <div class="row" style="flex:1">
-      <div class="col" style="flex:1.95">
-        <figure class="fr" style="flex:1"><div class="frame"><img src="assets/methods/croma_2d1d_iso.png" alt=""></div></figure>
-        <table class="t cmp mt"><tr><th>3-D approach</th><th>Radial</th><th>Axial</th><th>Cost</th></tr>
-          <tr><td>Full 3-D MOC</td><td>3-D rays</td><td>3-D rays</td><td>very high</td></tr>
-          <tr class="pick"><td>2D/1D ✓</td><td>2-D MOC per plane</td><td>1-D per pin column</td><td>≈ planes × 2-D</td></tr></table>
+    <div class="row" style="flex:1;gap:26px">
+      <div class="col" style="flex:1.3">
+        <table class="t cmp c5">
+          <tr><th>Code</th><th>Method (axial)</th><th class="num">Δk, pcm: U / A / B</th><th class="num">Time / case</th><th>Hardware</th></tr>
+          <tr class="grp"><td colspan="5">AXIAL BY CHARACTERISTICS (MOC)</td></tr>
+          <tr class="pick"><td>CROMA</td><td>2D/1D (MOC)</td><td class="num">+36 / +38 / +21</td><td class="num">2.5 s</td><td>1 GPU</td></tr>
+          <tr><td>A</td><td>full 3-D MOC</td><td class="num">|Δk| ≤ 35</td><td class="num">≈ 3000 s</td><td></td></tr>
+          <tr class="grp split"><td colspan="5">AXIAL BY OTHER METHODS</td></tr>
+          <tr class="other"><td>CROMA</td><td>2D/1D (diffusion)</td><td class="num">−188 / −78 / −88</td><td class="num">1.1 s</td><td>1 GPU</td></tr>
+          <tr class="other"><td>B</td><td>2D/1D (S<sub>N</sub>)</td><td class="num">+6 / +29 / +27</td><td class="num">5–20 min</td><td>648 cores</td></tr>
+          <tr class="other"><td>C</td><td>2D/1D (SP<sub>3</sub>)</td><td class="num">−20 / −10 / −31</td><td class="num">—</td><td></td></tr>
+          <tr class="other"><td>D</td><td>2D/3D (S<sub>N</sub>)</td><td class="num">+20 / +43 / +42</td><td class="num">—</td><td></td></tr>
+          <tr class="other"><td>E</td><td>2D/1D (diffusion)</td><td class="num">−97 / −62 / −110</td><td class="num">10.5 s</td><td>220 cores</td></tr>
+          <tr class="other"><td>F</td><td>2D/1D</td><td class="num">±45 / ±45 / ±59</td><td class="num">≈ 25 min</td><td>162 CPUs</td></tr>
+          <tr class="other"><td>F′</td><td>quasi-3D (Legendre)</td><td class="num">±14 / ±15 / ±23</td><td class="num">≈ 70 min</td><td>162 CPUs</td></tr>
+          <tr class="other"><td>G</td><td>2D/3D (linear FEM)</td><td class="num">−86 / −77 / −92</td><td class="num">27–29 CPU·h</td><td></td></tr>
+          <tr class="other"><td>H</td><td>2D MOC + DG (GPU)</td><td class="num">+11 / +13 / −7</td><td class="num">412 s</td><td>1 GPU</td></tr>
+          <tr class="other"><td>I</td><td>2D MOC + FEM</td><td class="num">−12 / −20 / −27</td><td class="num">566 s</td><td>480 cores</td></tr></table>
       </div>
-      <div class="col" style="flex:1">
-        <figure class="fr" style="flex:1"><div class="frame"><img src="assets/methods/c5g7_axial_solvers.png" alt=""></div>
-          <figcaption>C5G7-3D vs MCNP: axial transport fixes the reflector</figcaption></figure>
-      </div>
+      <figure class="fr col" style="flex:1"><div class="frame"><img src="assets/methods/c5g7_moc_codes.png" alt=""></div>
+        <figcaption>Same accuracy band, one GPU, seconds instead of hundreds of cores for minutes</figcaption></figure>
     </div>
-    <p class="ref"><b>Reference</b>multigroup MCNP with the benchmark's own 7-group cross sections, 500 million histories per configuration, σ ≈ 3 pcm (NEA C5G7 3-D report). 15 pcm: a conventional transport code on the same plane stack.</p>
+    <p class="ref"><b>Reference</b>multigroup MCNP 1.14308 / 1.12806 / 1.07777 (σ 6 pcm). Others: published papers 2006–2026; F, F′ give no sign; B rebased from its own Monte Carlo; H, I unrodded only. CROMA 0.3.2: rays 0.03 cm, 8×4 angles, RTX 4090.</p>
   </div>
 </section>
 
