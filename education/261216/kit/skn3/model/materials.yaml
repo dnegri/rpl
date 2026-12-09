@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=https://dnegri.github.io/croma/schema/croma.schema.json
+# Every material of the kit, once. The id prefix sets the CROMA form (UO2* uo2, MOD*/COO* water).
+material:
+  - {id: AIR, density: 0.001, temperature: 612.05, type: void, depletable: false, isotope_unit: weight_percent, isotopes: {O16: 100.0}}
+  - {id: B4C, density: 1.84, temperature: 582.05, type: structure, depletable: false, isotope_unit: weight_percent, isotopes: {B0: 78.25, C0: 21.75}}
+  - {id: CLADC, density: 8.44, temperature: 582.05, type: structure, depletable: false, isotope_unit: weight_percent, isotopes: {Ni0: 58.0, Cr0: 21.5, Mo0: 9.0, Fe0: 5.0, Mn55: 0.5, Co59: 1.0, Nb93: 5.0}}
+  - {id: CLADF, density: 6.55, temperature: 612.05, type: structure, depletable: false, isotope_unit: weight_percent, isotopes: {Zr2: 100.0}}
+  - {id: COO, density: auto, temperature: 582.05, type: coolant, depletable: false, isotope_unit: weight_percent, isotopes: {}}
+  - {id: CRS, density: 8.44, temperature: 582.05, type: structure, depletable: false, isotope_unit: weight_percent, isotopes: {Ni1: 100.0}}
+  - {id: MOD, density: auto, temperature: 582.05, type: coolant, depletable: false, isotope_unit: weight_percent, isotopes: {}}
+  - {id: MOD1, density: auto, temperature: 582.05, type: coolant, depletable: false, isotope_unit: weight_percent, isotopes: {}}
+  - {id: MOD2, density: auto, temperature: 582.05, type: coolant, depletable: false, isotope_unit: weight_percent, isotopes: {}}
+  - {id: MOD3, density: auto, temperature: 582.05, type: coolant, depletable: false, isotope_unit: weight_percent, isotopes: {}}
+  - {id: SPA, density: 6.79, temperature: 582.05, type: misc, depletable: false, isotope_unit: weight_percent, isotopes: {Zr2: 84.244, Ni1: 15.756}}
+  - {id: TUBE, density: 6.55, temperature: 582.05, type: structure, depletable: false, isotope_unit: weight_percent, isotopes: {Zr2: 100.0}}
+  - {id: UO2G8_200, density: 9.932, temperature: 960.95, type: fuel, depletable: true, isotope_unit: weight_percent, isotopes: {U235: 2.0, Gd2O3: 8.0}}
+  - {id: UO2_171, density: 10.313, temperature: 960.95, type: fuel, depletable: true, isotope_unit: weight_percent, isotopes: {U235: 1.71}}
+  - {id: UO2_264, density: 10.313, temperature: 960.95, type: fuel, depletable: true, isotope_unit: weight_percent, isotopes: {U235: 2.64}}
+  - {id: UO2_314, density: 10.313, temperature: 960.95, type: fuel, depletable: true, isotope_unit: weight_percent, isotopes: {U235: 3.14}}
+  - {id: UO2_364, density: 10.313, temperature: 960.95, type: fuel, depletable: true, isotope_unit: weight_percent, isotopes: {U235: 3.64}}

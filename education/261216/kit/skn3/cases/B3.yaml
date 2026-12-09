@@ -1,0 +1,5 @@
+# yaml-language-server: $schema=https://dnegri.github.io/croma/schema/croma.schema.json
+# Cross-section tables of assembly B3 (source: 05_dec_DCD_APR1400_B3_edu.yaml).
+include: [../lib.yaml, ../model/model.yaml, ../state/hfp.yaml, ../option/solver.yaml, ../option/xs.yaml]
+core:
+  lp_map: [[B3]]

@@ -1,0 +1,5 @@
+# yaml-language-server: $schema=https://dnegri.github.io/croma/schema/croma.schema.json
+# Cross-section tables of assembly M19 (source: 095A440000_HFP.yaml).
+include: [../lib.yaml, ../model/model.yaml, ../state/hfp.yaml, ../option/solver.yaml, ../option/xs.yaml]
+core:
+  lp_map: [[M19]]

@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=https://dnegri.github.io/croma/schema/croma.schema.json
+# Pin cells, named by their content.
+cell:
+  - {id: FG8_200, shape: cylindrical, radii: [0.40958, 0.41873, 0.476, 0.6], divisions: [5, 1, 1, 1], materials: [UO2G8_200, AIR, CLADF, COO, COO]}
+  - {id: F_171, shape: cylindrical, radii: [0.40958, 0.41873, 0.476, 0.6], divisions: [3, 1, 1, 1], materials: [UO2_171, AIR, CLADF, COO, COO]}
+  - {id: F_264, shape: cylindrical, radii: [0.40958, 0.41873, 0.476, 0.6], divisions: [3, 1, 1, 1], materials: [UO2_264, AIR, CLADF, COO, COO]}
+  - {id: F_314, shape: cylindrical, radii: [0.40958, 0.41873, 0.476, 0.6], divisions: [3, 1, 1, 1], materials: [UO2_314, AIR, CLADF, COO, COO]}
+  - {id: F_364, shape: cylindrical, radii: [0.40958, 0.41873, 0.476, 0.6], divisions: [3, 1, 1, 1], materials: [UO2_364, AIR, CLADF, COO, COO]}
+  - {id: GR_NE, shape: cylindrical, radii: [0.93599, 0.95113, 1.03632, 1.13798, 1.23978], divisions: [5, 1, 1, 1, 1], quadrant: NE, materials: [MOD1, MOD2, MOD3, MOD, TUBE, COO]}
+  - {id: GR_NW, shape: cylindrical, radii: [0.93599, 0.95113, 1.03632, 1.13798, 1.23978], divisions: [5, 1, 1, 1, 1], quadrant: NW, materials: [MOD1, MOD2, MOD3, MOD, TUBE, COO]}
+  - {id: GR_SE, shape: cylindrical, radii: [0.93599, 0.95113, 1.03632, 1.13798, 1.23978], divisions: [5, 1, 1, 1, 1], quadrant: SE, materials: [MOD1, MOD2, MOD3, MOD, TUBE, COO]}
+  - {id: GR_SW, shape: cylindrical, radii: [0.93599, 0.95113, 1.03632, 1.13798, 1.23978], divisions: [5, 1, 1, 1, 1], quadrant: SW, materials: [MOD1, MOD2, MOD3, MOD, TUBE, COO]}
+  - {id: GT_NE, shape: cylindrical, radii: [1.14522, 1.24702], divisions: [3, 1], quadrant: NE, materials: [MOD, TUBE, COO]}
+  - {id: GT_NW, shape: cylindrical, radii: [1.14522, 1.24702], divisions: [3, 1], quadrant: NW, materials: [MOD, TUBE, COO]}
+  - {id: GT_SE, shape: cylindrical, radii: [1.14522, 1.24702], divisions: [3, 1], quadrant: SE, materials: [MOD, TUBE, COO]}
+  - {id: GT_SW, shape: cylindrical, radii: [1.14522, 1.24702], divisions: [3, 1], quadrant: SW, materials: [MOD, TUBE, COO]}

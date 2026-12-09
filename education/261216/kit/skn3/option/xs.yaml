@@ -1,0 +1,206 @@
+# yaml-language-server: $schema=https://dnegri.github.io/croma/schema/croma.schema.json
+# Depletion steps and branches for the cross-section tables (HYBRID input).
+depletion:
+  unit: GWD
+  type: corrector
+  burnup: [0.0, 0.1, 0.4, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5,
+    0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 1.0,
+    1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 2.0, 2.0, 2.0,
+    2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0]
+branch:
+- id: BORON VARIATION
+  burnup: [0.0, 0.1, 0.4, 0.5, 2.0, 2.0, 2.0, 3.0, 5.0, 5.0, 5.0, 5.0, 10.0, 10.0, 10.0]
+  variations:
+  - type: boron
+    conditions: [1000.0]
+- id: TFUEL VARIATION
+  burnup: [0.0, 0.1, 0.4, 0.5, 2.0, 2.0, 2.0, 3.0, 5.0, 5.0, 5.0, 5.0, 10.0, 10.0, 10.0]
+  variations:
+  - type: fuel_temp
+    conditions: [860.9499999999999]
+- id: TMOD VARIATION
+  burnup: [0.0, 0.1, 0.4, 0.5, 2.0, 2.0, 2.0, 3.0, 5.0, 5.0, 5.0, 5.0, 10.0, 10.0, 10.0]
+  variations:
+  - type: mod_temp
+    conditions: [602.05]
+- id: TMOD VARIATION
+  burnup: [0.0, 0.1, 0.4, 0.5, 2.0, 2.0, 2.0, 3.0, 5.0, 5.0, 5.0, 5.0, 10.0, 10.0, 10.0]
+  variations:
+  - type: mod_temp
+    conditions: [562.05]
+- id: TMOD VARIATION
+  burnup: [0.0, 0.1, 0.4, 0.5, 2.0, 2.0, 2.0, 3.0, 5.0, 5.0, 5.0, 5.0, 10.0, 10.0, 10.0]
+  variations:
+  - type: mod_temp
+    conditions: [532.05]
+- id: TMOD VARIATION
+  burnup: [0.0, 0.1, 0.4, 0.5, 2.0, 2.0, 2.0, 3.0, 5.0, 5.0, 5.0, 5.0, 10.0, 10.0, 10.0]
+  variations:
+  - type: mod_temp
+    conditions: [482.04999999999995]
+- id: TMOD VARIATION
+  burnup: [0.0, 0.1, 0.4, 0.5, 2.0, 2.0, 2.0, 3.0, 5.0, 5.0, 5.0, 5.0, 10.0, 10.0, 10.0]
+  variations:
+  - type: mod_temp
+    conditions: [402.04999999999995]
+- id: TMOD VARIATION
+  burnup: [0.0, 0.1, 0.4, 0.5, 2.0, 2.0, 2.0, 3.0, 5.0, 5.0, 5.0, 5.0, 10.0, 10.0, 10.0]
+  variations:
+  - type: mod_temp
+    conditions: [292.04999999999995]
+- id: CONTROLLED VARIATION
+  burnup: [0.0, 0.1, 0.4, 0.5, 2.0, 2.0, 2.0, 3.0, 5.0, 5.0, 5.0, 5.0, 10.0, 10.0, 10.0]
+  variations:
+  - type: material
+    conditions:
+    - [MOD1, B4C]
+    - [MOD2, AIR]
+    - [MOD3, CLADC]
+- id: CR VARIATION - BOR
+  burnup: [0.0, 0.1, 0.4, 0.5, 2.0, 2.0, 2.0, 3.0, 5.0, 5.0, 5.0, 5.0, 10.0, 10.0, 10.0]
+  variations:
+  - type: material
+    conditions:
+    - [MOD1, B4C]
+    - [MOD2, AIR]
+    - [MOD3, CLADC]
+  - type: boron
+    conditions: [1000.0]
+- id: CR VARIATION - TMO
+  burnup: [0.0, 0.1, 0.4, 0.5, 2.0, 2.0, 2.0, 3.0, 5.0, 5.0, 5.0, 5.0, 10.0, 10.0, 10.0]
+  variations:
+  - type: material
+    conditions:
+    - [MOD1, B4C]
+    - [MOD2, AIR]
+    - [MOD3, CLADC]
+  - type: mod_temp
+    conditions: [602.05]
+- id: CR VARIATION - TMO
+  burnup: [0.0, 0.1, 0.4, 0.5, 2.0, 2.0, 2.0, 3.0, 5.0, 5.0, 5.0, 5.0, 10.0, 10.0, 10.0]
+  variations:
+  - type: material
+    conditions:
+    - [MOD1, B4C]
+    - [MOD2, AIR]
+    - [MOD3, CLADC]
+  - type: mod_temp
+    conditions: [562.05]
+- id: CR VARIATION - TMO
+  burnup: [0.0, 0.1, 0.4, 0.5, 2.0, 2.0, 2.0, 3.0, 5.0, 5.0, 5.0, 5.0, 10.0, 10.0, 10.0]
+  variations:
+  - type: material
+    conditions:
+    - [MOD1, B4C]
+    - [MOD2, AIR]
+    - [MOD3, CLADC]
+  - type: mod_temp
+    conditions: [532.05]
+- id: CR VARIATION - TMO
+  burnup: [0.0, 0.1, 0.4, 0.5, 2.0, 2.0, 2.0, 3.0, 5.0, 5.0, 5.0, 5.0, 10.0, 10.0, 10.0]
+  variations:
+  - type: material
+    conditions:
+    - [MOD1, B4C]
+    - [MOD2, AIR]
+    - [MOD3, CLADC]
+  - type: mod_temp
+    conditions: [482.04999999999995]
+- id: CR VARIATION - TMO
+  burnup: [0.0, 0.1, 0.4, 0.5, 2.0, 2.0, 2.0, 3.0, 5.0, 5.0, 5.0, 5.0, 10.0, 10.0, 10.0]
+  variations:
+  - type: material
+    conditions:
+    - [MOD1, B4C]
+    - [MOD2, AIR]
+    - [MOD3, CLADC]
+  - type: mod_temp
+    conditions: [402.04999999999995]
+- id: CR VARIATION - TMO
+  burnup: [0.0, 0.1, 0.4, 0.5, 2.0, 2.0, 2.0, 3.0, 5.0, 5.0, 5.0, 5.0, 10.0, 10.0, 10.0]
+  variations:
+  - type: material
+    conditions:
+    - [MOD1, B4C]
+    - [MOD2, AIR]
+    - [MOD3, CLADC]
+  - type: mod_temp
+    conditions: [292.04999999999995]
+- id: CR2 VARIATION
+  burnup: [0.0, 0.1, 0.4, 0.5, 2.0, 2.0, 2.0, 3.0, 5.0, 5.0, 5.0, 5.0, 10.0, 10.0, 10.0]
+  variations:
+  - type: material
+    conditions:
+    - [MOD1, CRS]
+    - [MOD2, AIR]
+    - [MOD3, CLADC]
+- id: CR2 VARIATION - BOR
+  burnup: [0.0, 0.1, 0.4, 0.5, 2.0, 2.0, 2.0, 3.0, 5.0, 5.0, 5.0, 5.0, 10.0, 10.0, 10.0]
+  variations:
+  - type: material
+    conditions:
+    - [MOD1, CRS]
+    - [MOD2, AIR]
+    - [MOD3, CLADC]
+  - type: boron
+    conditions: [1000.0]
+- id: CR2 VARIATION - TMO
+  burnup: [0.0, 0.1, 0.4, 0.5, 2.0, 2.0, 2.0, 3.0, 5.0, 5.0, 5.0, 5.0, 10.0, 10.0, 10.0]
+  variations:
+  - type: material
+    conditions:
+    - [MOD1, CRS]
+    - [MOD2, AIR]
+    - [MOD3, CLADC]
+  - type: mod_temp
+    conditions: [602.05]
+- id: CR2 VARIATION - TMO
+  burnup: [0.0, 0.1, 0.4, 0.5, 2.0, 2.0, 2.0, 3.0, 5.0, 5.0, 5.0, 5.0, 10.0, 10.0, 10.0]
+  variations:
+  - type: material
+    conditions:
+    - [MOD1, CRS]
+    - [MOD2, AIR]
+    - [MOD3, CLADC]
+  - type: mod_temp
+    conditions: [562.05]
+- id: CR2 VARIATION - TMO
+  burnup: [0.0, 0.1, 0.4, 0.5, 2.0, 2.0, 2.0, 3.0, 5.0, 5.0, 5.0, 5.0, 10.0, 10.0, 10.0]
+  variations:
+  - type: material
+    conditions:
+    - [MOD1, CRS]
+    - [MOD2, AIR]
+    - [MOD3, CLADC]
+  - type: mod_temp
+    conditions: [532.05]
+- id: CR2 VARIATION - TMO
+  burnup: [0.0, 0.1, 0.4, 0.5, 2.0, 2.0, 2.0, 3.0, 5.0, 5.0, 5.0, 5.0, 10.0, 10.0, 10.0]
+  variations:
+  - type: material
+    conditions:
+    - [MOD1, CRS]
+    - [MOD2, AIR]
+    - [MOD3, CLADC]
+  - type: mod_temp
+    conditions: [482.04999999999995]
+- id: CR2 VARIATION - TMO
+  burnup: [0.0, 0.1, 0.4, 0.5, 2.0, 2.0, 2.0, 3.0, 5.0, 5.0, 5.0, 5.0, 10.0, 10.0, 10.0]
+  variations:
+  - type: material
+    conditions:
+    - [MOD1, CRS]
+    - [MOD2, AIR]
+    - [MOD3, CLADC]
+  - type: mod_temp
+    conditions: [402.04999999999995]
+- id: CR2 VARIATION - TMO
+  burnup: [0.0, 0.1, 0.4, 0.5, 2.0, 2.0, 2.0, 3.0, 5.0, 5.0, 5.0, 5.0, 10.0, 10.0, 10.0]
+  variations:
+  - type: material
+    conditions:
+    - [MOD1, CRS]
+    - [MOD2, AIR]
+    - [MOD3, CLADC]
+  - type: mod_temp
+    conditions: [292.04999999999995]

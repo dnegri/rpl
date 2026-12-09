@@ -1,0 +1,3 @@
+# yaml-language-server: $schema=https://dnegri.github.io/croma/schema/croma.schema.json
+# The whole model: include this one file.
+include: [materials.yaml, cells.yaml, pins.yaml, assemblies.yaml, geometry.yaml]

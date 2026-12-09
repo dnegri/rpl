@@ -1,0 +1,5 @@
+# yaml-language-server: $schema=https://dnegri.github.io/croma/schema/croma.schema.json
+# The cross-section library: the one line to change on another machine.
+library:
+  path: /opt/bin/croma-sg-47g-decart.h5
+  resonance: {category: 4}

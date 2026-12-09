@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=https://dnegri.github.io/croma/schema/croma.schema.json
+# Transport solver and output settings of the table runs.
+option:
+  device: gpu
+  ray: {spacing: 0.02, azimuthal: 16, polar: 4}
+  critical: false
+  cmfd: true
+  boron: 0.0
+  xenon: EQ
+output:
+  pin: true
+  group_bounds: [9, 23, 35, 47]
+  isotopes: pwr

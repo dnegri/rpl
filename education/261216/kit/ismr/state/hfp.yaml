@@ -1,0 +1,3 @@
+# yaml-language-server: $schema=https://dnegri.github.io/croma/schema/croma.schema.json
+# Hot full power: the reference state of the tables.
+core: {mod_temp: 595.0, fuel_temp: 800.0, power: 0.0314, pressure: 15.51315}

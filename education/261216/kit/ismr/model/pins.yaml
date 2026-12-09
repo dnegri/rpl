@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=https://dnegri.github.io/croma/schema/croma.schema.json
+# A 2-D pin wraps one cell of the same id.
+pin:
+  - {id: GA08, cells: [GA08]}
+  - {id: GA09, cells: [GA09]}
+  - {id: GA10, cells: [GA10]}
+  - {id: GA12, cells: [GA12]}
+  - {id: GA14, cells: [GA14]}
+  - {id: GA15, cells: [GA15]}
+  - {id: GA16, cells: [GA16]}
+  - {id: GA18, cells: [GA18]}
+  - {id: GT, cells: [GT]}
+  - {id: IT, cells: [IT]}
+  - {id: U400, cells: [U400]}
+  - {id: U495, cells: [U495]}
+  - {id: UG1, cells: [UG1]}
+  - {id: UG2, cells: [UG2]}
+  - {id: UG4, cells: [UG4]}
+  - {id: UG7, cells: [UG7]}
+  - {id: UG8, cells: [UG8]}

@@ -1,0 +1,4 @@
+# yaml-language-server: $schema=https://dnegri.github.io/croma/schema/croma.schema.json
+# Lattice geometry shared by every single-assembly case.
+core: {num_pin: 17, pitch_cell: 1.25984, pitch_asy: 21.50364, part: octant, symmetry_line: center, symmetry_type: reflective,
+  gap_material: WATER, albedo: 0.0}

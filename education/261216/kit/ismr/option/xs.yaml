@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=https://dnegri.github.io/croma/schema/croma.schema.json
+# Depletion steps and branches for the cross-section tables (HYBRID input).
+depletion:
+  unit: GWD
+  type: corrector
+  burnup: [0, 0.01, 0.04, 0.45, 0.5, 54*1]
+branch:
+- id: TFUEL_VARIATION
+  burnup: [0, 0.01, 0.04, 0.45, 0.5, 54*1]
+  variations:
+  - type: fuel_temp
+    conditions: [570.0]
+- id: TMOD_VARIATION
+  burnup: [0, 0.01, 0.04, 0.45, 0.5, 54*1]
+  variations:
+  - type: mod_temp
+    conditions: [570.0]
+- id: CR_VARIATION
+  burnup: [0, 0.01, 0.04, 0.45, 0.5, 54*1]
+  variations:
+  - type: material
+    conditions:
+    - [MOD1, AIC]
+    - [MOD2, AIR]
+    - [MOD3, SS304]
+- id: CR_VARIATION_TMOD
+  burnup: [0, 0.01, 0.04, 0.45, 0.5, 54*1]
+  variations:
+  - type: material
+    conditions:
+    - [MOD1, AIC]
+    - [MOD2, AIR]
+    - [MOD3, SS304]
+  - type: mod_temp
+    conditions: [570.0]

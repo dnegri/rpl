@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=https://dnegri.github.io/croma/schema/croma.schema.json
+# Pin cells, named by their content.
+cell:
+  - {id: GA08, shape: cylindrical, radii: [0.40958, 0.41783, 0.47498], divisions: [7, 1, 1, 1], materials: [GdAl_08, AIR, ZIRLO_G, WATER]}
+  - {id: GA09, shape: cylindrical, radii: [0.40958, 0.41783, 0.47498], divisions: [7, 1, 1, 1], materials: [GdAl_09, AIR, ZIRLO_G, WATER]}
+  - {id: GA10, shape: cylindrical, radii: [0.40958, 0.41783, 0.47498], divisions: [7, 1, 1, 1], materials: [GdAl_10, AIR, ZIRLO_G, WATER]}
+  - {id: GA12, shape: cylindrical, radii: [0.40958, 0.41783, 0.47498], divisions: [7, 1, 1, 1], materials: [GdAl_12, AIR, ZIRLO_G, WATER]}
+  - {id: GA14, shape: cylindrical, radii: [0.40958, 0.41783, 0.47498], divisions: [7, 1, 1, 1], materials: [GdAl_14, AIR, ZIRLO_G, WATER]}
+  - {id: GA15, shape: cylindrical, radii: [0.40958, 0.41783, 0.47498], divisions: [7, 1, 1, 1], materials: [GdAl_15, AIR, ZIRLO_G, WATER]}
+  - {id: GA16, shape: cylindrical, radii: [0.40958, 0.41783, 0.47498], divisions: [7, 1, 1, 1], materials: [GdAl_16, AIR, ZIRLO_G, WATER]}
+  - {id: GA18, shape: cylindrical, radii: [0.40958, 0.41783, 0.47498], divisions: [7, 1, 1, 1], materials: [GdAl_18, AIR, ZIRLO_G, WATER]}
+  - {id: GT, shape: cylindrical, radii: [0.43307, 0.43688, 0.48387, 0.55301, 0.60433], divisions: [9, 1, 1, 1, 1, 1], materials: [MOD1, MOD2, MOD3, WATER, ZIRLO_B, WATER]}
+  - {id: IT, shape: cylindrical, radii: [0.56134, 0.61214], divisions: [1, 1, 1], materials: [WATER, ZIRLO_B, WATER]}
+  - {id: U400, shape: cylindrical, radii: [0.40958, 0.41783, 0.47498], divisions: [3, 1, 1, 1], materials: [UO2_400, AIR, ZIRLO_C, WATER]}
+  - {id: U495, shape: cylindrical, radii: [0.40958, 0.41783, 0.47498], divisions: [3, 1, 1, 1], materials: [UO2_495, AIR, ZIRLO_C, WATER]}
+  - {id: UG1, shape: cylindrical, radii: [0.40958, 0.41783, 0.47498], divisions: [7, 1, 1, 1], materials: [UO2Gd_1, AIR, ZIRLO_C, WATER]}
+  - {id: UG2, shape: cylindrical, radii: [0.40958, 0.41783, 0.47498], divisions: [7, 1, 1, 1], materials: [UO2Gd_2, AIR, ZIRLO_C, WATER]}
+  - {id: UG4, shape: cylindrical, radii: [0.40958, 0.41783, 0.47498], divisions: [7, 1, 1, 1], materials: [UO2Gd_4, AIR, ZIRLO_C, WATER]}
+  - {id: UG7, shape: cylindrical, radii: [0.40958, 0.41783, 0.47498], divisions: [7, 1, 1, 1], materials: [UO2Gd_7, AIR, ZIRLO_C, WATER]}
+  - {id: UG8, shape: cylindrical, radii: [0.40958, 0.41783, 0.47498], divisions: [7, 1, 1, 1], materials: [UO2Gd_8, AIR, ZIRLO_C, WATER]}
