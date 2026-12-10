@@ -471,6 +471,34 @@
   </div>
 </section>
 
+<section class="slide" data-title="Kappa">
+  <div class="hdr"><h2>Energy per fission: kappa is a choice</h2><span class="sec">CROMA · ⑤ Depletion</span></div>
+  <div class="body">
+    <div class="row" style="flex:1;gap:24px">
+      <div class="col" style="flex:1">
+        <table class="t cmp"><tr><th>option.kappa</th><th>Energy per fission</th><th>Used by</th></tr>
+          <tr><td>library</td><td>library ER, DeCART per-group formula</td><td>CROMA default, DeCART</td></tr>
+          <tr><td>mccard</td><td>one value per nuclide, McCARD table</td><td>McCARD, PRAGMA</td></tr>
+          <tr class="pick"><td>scaled</td><td>U-235 202.27 MeV, others scaled</td><td>Serpent, montex</td></tr></table>
+        <p class="so mt"><span><b>Why</b>kappa turns power into fissions: it sets the burnup axis, so a depletion comparison must use the reference's rule</span><span><b>Effect</b>library vs scaled: +60 … +180 pcm by 50–80 GWd/t; i-SMR 400A on montex's days: mccard +6 / 24 pcm, library −20 / 29</span></p>
+      </div>
+      <figure class="fr col" style="flex:1.15"><div class="frame"><img src="assets/croma/kappa_knf.png" alt=""></div>
+        <figcaption>KNF i-SMR lattices, ESSM vs montex: kappa rule only</figcaption></figure>
+    </div>
+    <p class="ref"><b>Reference</b>montex 0.1.8 (kappa scaled), full/pc, xenon eq, to 80 GWd/t (A03 47.5, X01 18). CROMA ESSM 1.0.0.v5. option.kappa: CROMA integration head dfe97083d, after 0.3.2. i-SMR 400A: montex prod_ismr, k only.</p>
+  </div>
+</section>
+
+<section class="slide" data-title="High-Gd">
+  <div class="hdr"><h2>High-Gd lattices: ESSM vs montex to 80 GWd/t</h2><span class="sec">CROMA · ⑤ Depletion</span></div>
+  <div class="body">
+    <figure class="fr" style="flex:1"><div class="frame"><img src="assets/croma/highgd_essm_montex.png" alt=""></div>
+      <figcaption>Every burnup step, kappa scaled, with the Gd-threshold fix; RMS before and after the fix</figcaption></figure>
+    <p class="so"><span><b>Accuracy</b>RMS 62–89 pcm, mean +27 … +48; Gd lattices now track the no-Gd B220</span><span><b>Gd fix</b>fission-product Gd (~1e-16) made every UO2 pin a gadolinia record: +150 … +210 pcm, now gone</span><span><b>Open</b>BOC −92 … −171 pcm: U-238/Gd resonance interference, H-1 thermal condensation</span></p>
+    <p class="ref"><b>Reference</b>montex 0.1.8, full/pc, Gd quadratic, xenon eq, 61 steps, σ 9–19 pcm. CROMA ESSM 1.0.0.v5, flat P0, kappa scaled; Gd-threshold fix on a branch, not released. KNF lattices: k only.</p>
+  </div>
+</section>
+
 <section class="slide" data-title="Libraries on VERA">
   <div class="hdr"><h2>VERA: k from 2-D lattices to a 3-D core</h2><span class="sec">CROMA · ⑥ Core benchmarks</span></div>
   <div class="body">
