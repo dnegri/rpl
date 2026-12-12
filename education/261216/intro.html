@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KNF2026 Opening</title>
+<link rel="stylesheet" href="shared/deck.css">
+<style>
+  table.why td { vertical-align: top; font-size: 18px; line-height: 1.38; }
+  table.why td:first-child { font-weight: 700; color: var(--navy); width: 170px; font-size: 20px; }
+  table.why td.g { color: var(--ink); font-weight: 600; }
+  table.lib td, table.lib th { font-size: 19px; vertical-align: top; }
+  table.lib th.on { border-bottom-color: var(--navy); }
+  table.lib td:first-child { color: var(--muted); width: 215px; }
+  .pend { border: 1px dashed var(--muted); color: var(--muted); padding: 16px 20px; font-size: 18px; line-height: 1.45; }
+  .pend b { color: var(--navy); }
+  .card { border-top: 3px solid var(--navy); padding-top: 12px; }
+  .card .t { font-size: 22px; font-weight: 700; color: var(--ink); }
+  .card .k { font-size: 16px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--navy); font-weight: 700; margin-bottom: 4px; }
+  .card .d { font-size: 19px; color: var(--muted); margin-top: 6px; line-height: 1.4; }
+  .card .d b { color: var(--navy); }
+  .feat { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px 22px; }
+  .feat > div { border-top: 1px solid var(--hair); padding-top: 10px; }
+  .feat .t { font-size: 19px; font-weight: 700; color: var(--navy); }
+  .feat .d { font-size: 17px; color: var(--muted); margin-top: 4px; line-height: 1.35; }
+  .flow.sm .node { padding: 12px 12px; }
+  .flow.sm .node .t { font-size: 19px; }
+  .flow.sm .node .d { font-size: 16px; }
+  .flow.sm .arr { width: 30px; font-size: 22px; }
+  .qr { display: flex; gap: 22px; }
+  .qr div { text-align: center; font-size: 17px; color: var(--muted); }
+  .qr img { width: 118px; height: 118px; display: block; margin-bottom: 6px; }
+  code { font-family: Menlo, Consolas, monospace; font-size: 0.9em; color: var(--navy); }
+  .score .stat .n { font-size: 54px; }
+  .moc figcaption b { color: var(--ink); }
+  .eq { font-family: "Cambria Math", "Times New Roman", serif; font-size: 32px; color: var(--ink); line-height: 1.2; }
+  .eq sub, .eq sup { font-size: 0.6em; }
+  .eqbox { border-top: 1px solid var(--hair); padding-top: 14px; }
+  .eqbox .l { font-size: 19px; color: var(--muted); margin-top: 8px; line-height: 1.35; }
+  .libm h3.sub { margin-bottom: 8px; }
+  .libm figure.fr { flex: none !important; height: 470px; }
+  .libm ul.b.tight li { font-size: 19px; margin-bottom: 4px; line-height: 1.35; }
+  .libm .src { margin-top: 6px; }
+  .vflow { flex-direction: column; gap: 8px; }
+  .vflow .node { padding: 10px 16px; }
+  .vflow .node .d { font-size: 18px; margin-top: 0; color: var(--body); }
+  .term { font-family: "Cascadia Mono", Menlo, Consolas, monospace; font-size: 15px; line-height: 1.4; background: var(--faint); color: var(--ink); padding: 10px 14px; white-space: pre; overflow: hidden; border-left: 3px solid var(--navy); }
+  table.t.use td { font-size: 18px; vertical-align: top; line-height: 1.35; padding: 7px 10px; }
+  table.t.use td:first-child { color: var(--navy); font-weight: 700; width: 130px; }
+  table.t.use th { font-size: 18px; }
+  .chips { display: grid; grid-template-columns: 190px 1fr; row-gap: 44px; column-gap: 20px; align-items: start; }
+  .chips .lab { font-size: 22px; font-weight: 700; color: var(--navy); padding-top: 6px; border-top: 3px solid var(--navy); }
+  .chips .set { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip { border: 1px solid var(--hair); background: var(--faint); color: var(--ink); font-size: 19px; padding: 7px 14px; }
+  .chips .chip { font-size: 24px; padding: 10px 18px; }
+  .chip.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .one { font-size: 18px; color: var(--muted); margin-top: 8px; line-height: 1.35; }
+  .one b { color: var(--navy); }
+  .eqbox2 { background: var(--faint); border-left: 4px solid var(--navy); padding: 14px 18px; }
+  .eqbox2 .eq { font-size: 26px; }
+  .eqbox2 .l { font-size: 18px; color: var(--muted); margin-top: 6px; line-height: 1.35; }
+  table.t.cmp td, table.t.cmp th { font-size: 19px; padding: 7px 10px; vertical-align: top; line-height: 1.3; }
+  table.t.cmp tr.pick td { background: var(--faint); color: var(--ink); font-weight: 600; }
+  table.t.cmp tr.pick td:first-child { border-left: 4px solid var(--navy); color: var(--navy); }
+  table.t.cmp td:first-child { white-space: nowrap; color: var(--navy); font-weight: 600; }
+  table.t.cmp.big td, table.t.cmp.big th { font-size: 20px; padding: 11px 12px; }
+  table.t.cmp.tight2 td, table.t.cmp.tight2 th { font-size: 17.5px; padding: 4px 9px; }
+  .grp { border-top: 3px solid var(--navy); padding-top: 8px; }
+  .grp .gh { display: flex; align-items: baseline; gap: 12px; margin-bottom: 8px; }
+  .grp .gh b { font-size: 23px; color: var(--navy); }
+  .grp .gh span { font-size: 18px; color: var(--muted); }
+  .dl { display: grid; grid-template-columns: max-content 1fr; column-gap: 22px; row-gap: 11px; align-items: baseline; }
+  .dl .k { font-size: 20px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+  .dl .v { font-size: 18.5px; color: var(--muted); line-height: 1.3; }
+  .grid2x2 { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; row-gap: 34px; align-content: start; margin-top: 8px; }
+  /* accent colour (user's own deck style: navy + orange) */
+  :root { --accent: #E4712A; }
+  .hdr::before { background: var(--accent); }
+  .stat .n small { color: var(--accent); }
+  table.t.cmp tr.pick td:first-child { border-left-color: var(--accent); }
+  table.t.cmp tr.pick td { background: #FDF1E9; }
+  .flow .node.on { border-color: var(--accent); }
+  .flow .node.on .t { color: var(--accent); }
+  .eqbox2 { border-left-color: var(--accent); }
+  .grp { border-top-color: var(--accent); }
+  .fgrid { display: grid; gap: 22px 26px; flex: 1; align-content: center; }
+  .fcell { display: flex; flex-direction: column; }
+  .fcell .fimg { border: 1px solid var(--hair); height: 215px; display: flex; align-items: center; justify-content: center; padding: 6px; }
+  .fcell .fimg img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .fgrid.c4 .fcell .fimg { height: 180px; }
+  .fcell .ft { font-size: 19px; font-weight: 700; color: var(--navy); margin-top: 10px; }
+  .fcell .fd { font-size: 18px; color: var(--muted); margin-top: 4px; line-height: 1.3; }
+  .ref { font-size: 16.5px; color: var(--muted); margin-top: 10px; line-height: 1.4; border-left: 3px solid var(--navy); padding: 4px 0 4px 12px; background: var(--faint); }
+  .ref b { color: var(--navy); font-weight: 700; margin-right: 6px; }
+  .body > :has(+ .ref) { margin-bottom: 18px; }
+  .body > .ref { margin-top: auto; flex: none; height: 70px; overflow: hidden; font-size: 16.5px; display: flex; align-items: center; }
+  .frame.ph { display: flex; align-items: center; justify-content: center; background: var(--faint); color: var(--muted); font-size: 18px; text-align: center; padding: 24px; }
+  .flow.math .node { padding: 14px 18px; }
+  .flow.math .node .eq { font-size: 25px; margin-top: 8px; white-space: nowrap; }
+  .flow.math .node .d { margin-top: 6px; }
+  table.t { font-size: 21px; }
+  table.t th { font-size: 18px; }
+  figure.fr figcaption, .cap { font-size: 18px; }
+  /* presentation sizes (2026-12-07, user: body text too small to present): body text about +25 % */
+  .lead { font-size: 28px; }
+  h3.sub { font-size: 27px; }
+  p { font-size: 26px; }
+  ul.b li { font-size: 26px; }
+  ul.b.tight li { font-size: 24px; }
+  .small { font-size: 21px; }
+  .src { font-size: 16px; }
+  figure.fr figcaption, .cap { font-size: 23px; }
+  .stat .l { font-size: 22px; }
+  .flow .node .t { font-size: 28px; }
+  .flow .node .d { font-size: 21px; }
+  .flow.sm .node .t { font-size: 23px; }
+  .flow.sm .node .d { font-size: 20px; }
+  .tag { font-size: 17px; }
+  table.t { font-size: 25px; }
+  table.t th { font-size: 21px; }
+  table.lib td, table.lib th { font-size: 24px; }
+  table.why td { font-size: 22px; }
+  table.why td:first-child { font-size: 24px; }
+  table.t.use td, table.t.use th { font-size: 22px; }
+  table.t.cmp td, table.t.cmp th { font-size: 23px; }
+  table.t.cmp.big td, table.t.cmp.big th { font-size: 25px; }
+  table.t.cmp.tight2 td, table.t.cmp.tight2 th { font-size: 21px; }
+  table.t.cmp.c5 td, table.t.cmp.c5 th { font-size: 17.5px; padding: 8px 7px; line-height: 1.2; white-space: nowrap; }
+  table.t.cmp.c5 tr.split td { border-top: 3px solid var(--navy); }
+  table.t.cmp.c5 tr.other td { background: #F3F4F6; color: var(--muted); }
+  table.t.cmp.c5 tr.grp td { font-size: 14px; padding: 3px 7px; letter-spacing: .04em; color: var(--navy); font-weight: 700; background: none; }
+  .pend { font-size: 22px; }
+  .card .t { font-size: 26px; }
+  .card .k { font-size: 18px; }
+  .card .d { font-size: 23px; }
+  .feat .t { font-size: 23px; }
+  .feat .d { font-size: 21px; }
+  .qr div { font-size: 20px; }
+  .eqbox .l { font-size: 23px; }
+  .libm ul.b.tight li { font-size: 23px; }
+  .vflow .node .d { font-size: 22px; }
+  .chip { font-size: 23px; }
+  .chips .chip { font-size: 26px; }
+  .one { font-size: 22px; }
+  .eqbox2 .l { font-size: 22px; }
+  .grp .gh b { font-size: 26px; }
+  .grp .gh span { font-size: 22px; }
+  .dl .k { font-size: 24px; }
+  .dl .v { font-size: 23px; }
+  .fcell .ft { font-size: 23px; }
+  .fcell .fd { font-size: 22px; }
+  .ref { font-size: 20px; }
+  .body > .ref { font-size: 20px; height: 84px; }
+  .frame.ph { font-size: 22px; }
+  .term { font-size: 18px; }
+  /* 40-slide restructure (2026-12-09) */
+  section.cv { padding: 0; }
+  .cv-text { position: absolute; left: 110px; top: 140px; width: 860px; }
+  .cv-text .kicker { color: var(--accent); margin-bottom: 22px; }
+  .cv-text h1 { font-size: 62px; font-weight: 800; color: var(--navy); letter-spacing: -1px; line-height: 1.05; }
+  .cv-text h1 span { color: var(--accent); margin: 0 10px; font-weight: 400; }
+  .cv-text .rule { width: 140px; height: 6px; background: var(--accent); margin: 30px 0 28px; }
+  .cv-sub { font-size: 30px; line-height: 1.35; color: var(--ink); margin-bottom: 34px; }
+  .cv-text .who { font-size: 26px; font-weight: 700; color: var(--navy); }
+  .cv-text .date { font-size: 21px; color: var(--muted); margin-top: 6px; }
+  .cv-art { position: absolute; right: 30px; top: 50px; width: 600px; height: 640px; }
+  .cv-core { position: absolute; right: -20px; top: 30px; width: 530px; }
+  .cv-ray { position: absolute; left: 0; bottom: 20px; width: 180px; border: 1px solid var(--hair); background: #fff; opacity: .95; }
+  .cv-band { position: absolute; left: 0; right: 0; bottom: 0; height: 150px; background: var(--navy); display: grid; grid-template-columns: repeat(4, 1fr); padding: 0 110px; align-items: center; gap: 30px; }
+  .cv-band div { display: flex; flex-direction: column; border-left: 3px solid var(--accent); padding-left: 18px; }
+  .cv-band b { font-size: 42px; color: #fff; font-weight: 800; line-height: 1.1; }
+  .cv-band span { font-size: 19px; color: #C9D3E0; margin-top: 4px; }
+  .hdr .sec { font-size: 17px; letter-spacing: 2px; }
+  .so { flex: none; display: flex; flex-wrap: wrap; gap: 6px 30px; border-top: 2px solid var(--accent); padding-top: 8px; font-size: 21px; line-height: 1.3; color: var(--ink); }
+  .so b { color: var(--accent); font-size: 15px; letter-spacing: 1.5px; text-transform: uppercase; margin-right: 10px; }
+  .body > .so + .ref { margin-top: 10px; }
+  ol.map { margin: 10px 0 0 26px; font-size: 18px; color: var(--muted); line-height: 1.35; column-count: 2; column-gap: 18px; }
+  .fgrid.sm { gap: 12px 16px; align-content: center; } .fgrid.sm .fcell .fimg { height: 195px; }
+  .fgrid.sm .fcell .ft { font-size: 19px; margin-top: 6px; } .fgrid.sm .fcell .fd { font-size: 17px; }
+  .fgrid.ov { flex: 1; gap: 18px 30px; } .fgrid.ov .fcell .fimg { height: 215px; }
+  .fgrid.xs { gap: 12px 14px; align-content: center; } .fgrid.xs .fcell .fimg { height: 140px; }
+  .fgrid.xs .fcell .ft { font-size: 18px; margin-top: 6px; } .fgrid.xs .fcell .fd { font-size: 16px; }
+  .dlsm .dl { row-gap: 7px; } .dlsm .dl .k { font-size: 19px; } .dlsm .dl .v { font-size: 18px; }
+  .dl.dlsm { row-gap: 5px; margin-bottom: 4px; } .dl.dlsm .k { font-size: 17px; } .dl.dlsm .v { font-size: 16px; }
+  table.t.tsm td, table.t.tsm th { font-size: 17px; padding: 4px 8px; }
+  table.t.cmp.tight3 td, table.t.cmp.tight3 th { font-size: 17px; padding: 3px 8px; }
+  table.t.lib.lsm td, table.t.lib.lsm th { font-size: 18px; padding: 4px 8px; }
+  .eqsm .eq { font-size: 21px; } .eqsm .l { font-size: 17px; }
+  .libs .libm figure.fr { height: 175px; flex: none !important; } .libs h3.sub { font-size: 22px; margin-bottom: 4px; }
+  .libs .one { font-size: 17px; margin-top: 4px; }
+  table.t.cmp.c5 td, table.t.cmp.c5 th { padding: 5px 7px; }
+  .moc figcaption { font-size: 18px; margin-top: 4px; } .moc figure.fr { min-height: 0; display: flex; flex-direction: column; } .moc .frame { flex: 1; min-height: 0; }
+  .mocsteps .node { border: 1px solid var(--hair); padding: 10px 16px; } .mocsteps .node.on { border-color: var(--accent); }
+  .mocsteps .node .t { font-size: 22px; font-weight: 700; color: var(--navy); } .mocsteps .node.on .t { color: var(--accent); }
+  .mocsteps .node .eq { font-size: 24px; margin-top: 4px; white-space: nowrap; } .mocsteps .node .d { font-size: 17px; color: var(--muted); margin-top: 2px; line-height: 1.3; }
+  /* intro deck (2026-12-12) */
+  .ty-k { font-size: 17px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 14px; }
+  .ty { display: flex; flex-direction: column; gap: 46px; margin-top: 10px; }
+  .ty-row { display: flex; gap: 22px; }
+  .ty-c { flex: 1; border: 1px solid var(--hair); border-top: 4px solid var(--navy); padding: 22px 24px; background: var(--faint); }
+  .ty-c b { display: block; font-size: 34px; color: var(--navy); font-weight: 800; }
+  .ty-c span { display: block; font-size: 21px; color: var(--muted); margin-top: 6px; }
+  .ty-c.on { background: var(--navy); border-top-color: var(--accent); }
+  .ty-c.on b { color: #fff; font-size: 48px; } .ty-c.on span { color: #C9D3E0; font-size: 23px; }
+  .ty-msg { margin-top: auto; font-size: 30px; color: var(--ink); border-left: 5px solid var(--accent); padding-left: 20px; }
+  .why2 { display: grid; grid-template-columns: 0.8fr 2fr; gap: 50px; flex: 1; align-items: center; }
+  .why-no { border: 2px dashed var(--hair); padding: 34px 30px; }
+  .why-no p { font-size: 34px; color: var(--muted); text-decoration: line-through; text-decoration-color: var(--accent); line-height: 1.3; }
+  .why-no .ty-k { color: var(--muted); }
+  .wy { display: flex; gap: 24px; align-items: flex-start; margin-bottom: 30px; }
+  .wn { flex: none; width: 58px; height: 58px; border-radius: 50%; background: var(--navy); color: #fff; font-size: 28px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  .wy b { font-size: 32px; color: var(--navy); } .wy p { font-size: 25px; color: var(--body); margin-top: 2px; }
+  .yrs { display: flex; align-items: stretch; margin-top: 10px; }
+  .yr { flex: 1; border: 1px solid var(--hair); padding: 24px 26px; }
+  .yr .y { font-size: 52px; font-weight: 800; color: var(--muted); line-height: 1; }
+  .yr .t { font-size: 27px; font-weight: 700; color: var(--ink); margin-top: 14px; }
+  .yr .d { font-size: 21px; color: var(--muted); margin-top: 6px; line-height: 1.35; }
+  .yr.on { border: 2px solid var(--accent); } .yr.on .y { color: var(--accent); }
+  .yarr { width: 60px; flex: none; display: flex; align-items: center; justify-content: center; color: var(--navy); font-size: 34px; }
+  .cyc { display: flex; align-items: center; justify-content: center; gap: 30px; flex: 1; }
+  .cyc > div:not(.ca) { width: 290px; height: 140px; border-radius: 70px; background: var(--faint); border: 2px solid var(--navy); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .cyc b { font-size: 34px; color: var(--navy); } .cyc span { font-size: 20px; color: var(--muted); }
+  .cyc .ca { font-size: 34px; color: var(--accent); }
+  .ap { display: grid; grid-template-columns: 1fr 1fr 1.05fr; gap: 36px; flex: 1; align-items: stretch; }
+  .apc { background: var(--navy); color: #fff; padding: 34px 32px; display: flex; flex-direction: column; }
+  .apn { font-size: 22px; font-weight: 800; color: var(--accent); letter-spacing: 2px; }
+  .apt { font-size: 50px; font-weight: 800; margin-top: 8px; }
+  .apc .apd { font-size: 24px; color: #C9D3E0; margin-top: 8px; }
+  .apx { margin-top: auto; border-top: 1px solid rgba(255,255,255,.3); padding-top: 18px; font-size: 21px; color: #C9D3E0; line-height: 1.6; }
+  .apx b { color: #fff; font-size: 26px; margin-right: 8px; }
+  .apr { display: flex; flex-direction: column; justify-content: center; padding-left: 10px; }
+  .apr ul.b li { font-size: 30px; margin-bottom: 22px; }
+  .eqhero { background: var(--faint); border-left: 6px solid var(--accent); padding: 22px 30px; }
+  .eqhero .ty-k { margin-bottom: 8px; }
+  .eq.big { font-size: 36px; white-space: nowrap; }
+  .base3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-top: auto; }
+  .base3 div { border-top: 4px solid var(--navy); padding-top: 12px; }
+  .base3 b { display: block; font-size: 30px; color: var(--navy); } .base3 span { font-size: 22px; color: var(--muted); }
+  .fc { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; flex: 1; min-height: 0; }
+  .fcol { display: flex; flex-direction: column; min-height: 0; }
+  .fcol .apt { color: var(--navy); font-size: 42px; margin-top: 2px; }
+  .fcd { font-size: 23px; color: var(--body); margin: 6px 0 14px; line-height: 1.35; }
+  .vs { display: grid; grid-template-columns: 0.8fr 1.4fr; gap: 12px; margin-bottom: 14px; }
+  .vs > div { padding: 10px 14px; font-size: 19px; line-height: 1.3; }
+  .vs span { display: block; font-size: 14px; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 700; margin-bottom: 2px; }
+  .vsn { background: #F3F4F6; color: var(--muted); } .vsn span { color: var(--muted); }
+  .vsy { background: #FDF1E9; color: var(--ink); border-left: 4px solid var(--accent); } .vsy span { color: var(--accent); }
+  .ag { display: flex; align-items: stretch; }
+  .agb { flex: 1; border: 1px solid var(--hair); padding: 24px 26px; }
+  .agb p { font-size: 25px; color: var(--ink); line-height: 1.35; }
+  .agb.on { background: var(--navy); border-color: var(--navy); } .agb.on p { color: #fff; } .agb.on .ty-k { color: var(--accent); }
+  .p4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+  .p4 > div { background: var(--navy); padding: 26px 28px; border-right: 1px solid rgba(255,255,255,.25); }
+  .p4 span { display: block; color: var(--accent); font-size: 20px; font-weight: 800; letter-spacing: 2px; }
+  .p4 b { display: block; color: #fff; font-size: 38px; font-weight: 800; margin-top: 4px; }
+  .p4c { text-align: center; font-size: 20px; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); margin: 22px 0 30px; }
+  .pv { font-size: 25px; color: var(--body); line-height: 1.35; }
+  .days { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; flex: 1; }
+  .day { border: 1px solid var(--hair); padding: 26px 28px; display: flex; flex-direction: column; }
+  .day.on { border: 2px solid var(--accent); }
+  .dh { display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid var(--hair); padding-bottom: 12px; }
+  .dh b { font-size: 40px; color: var(--navy); font-weight: 800; } .dh span { font-size: 22px; color: var(--muted); }
+  .dt { font-size: 30px; font-weight: 700; color: var(--ink); margin-top: 18px; }
+  .dd { font-size: 22px; color: var(--muted); margin-top: 8px; line-height: 1.35; }
+  .dg { margin-top: auto; border: 1px dashed var(--muted); color: var(--muted); font-size: 18px; padding: 10px 14px; text-align: center; }
+  .p4.sm { grid-template-columns: 2fr 1fr 1fr; margin-top: 26px; } .p4.sm b { font-size: 28px; } .p4.sm span { font-size: 17px; }
+  .ap { align-items: center; } .apc { height: 520px; }
+  .strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; flex: 1; min-height: 0; margin: 22px 0 26px; }
+  .strip figure.fr { min-height: 0; } .strip .frame { height: 100%; }
+  .body.ctr { justify-content: space-evenly; }
+  .body.ctr .p4c { margin: 0; }
+  .ag .agb p { font-size: 28px; } .ag .agb { padding: 34px 30px; }
+  .body.ctr ul.b li { font-size: 30px; } .body.ctr h3.sub { font-size: 32px; }
+  .body.ctr .pv { font-size: 28px; } .body.ctr .grp .gh b { font-size: 32px; }
+  .p4 > div { padding: 34px 30px; } .p4 b { font-size: 44px; }
+  .p4.sm > div { padding: 20px 28px; } .p4.sm b { font-size: 28px; }
+  .p4 > div { padding: 30px 26px; min-width: 0; } .p4 b { font-size: 40px; }
+  .apc { height: 440px; }
+</style>
+</head>
+<body data-foot="KINGS · RPL &nbsp;|&nbsp; Core design code course · Opening, Dec 16, 2026">
+<div id="stage">
+
+<section class="slide cv nofoot" data-title="Opening">
+  <div class="cv-art">
+    <img class="cv-core" src="assets/sphincs/kaist_p4_wholecore_pin_power.png" alt="">
+  </div>
+  <div class="cv-text">
+    <div class="kicker">KNF 2026 core design code course · Opening</div>
+    <h1>Building reactor physics software, together</h1>
+    <div class="rule"></div>
+    <p class="cv-sub">Why this course, what a core design code needs, and the next three days</p>
+    <div class="who">KINGS · RPL</div>
+    <div class="date">December 16–18, 2026</div>
+  </div>
+  <div class="cv-band">
+    <div><b>Day 1</b><span>theory and background</span></div>
+    <div><b>Day 2</b><span>methods and features</span></div>
+    <div><b>Day 3</b><span>AI for engineers</span></div>
+    <div><b>6 months</b><span>license for every participant</span></div>
+  </div>
+  <aside class="notes">
+    <p>반갑습니다. 노심설계 코드 교육에 와 주신 여러분께 진심으로 감사드립니다.</p>
+    <p>본 교육에 앞서 약 10여 분 동안, 이 교육을 왜 만들었는지, 노심설계 코드에 무엇이 중요하다고 생각하는지, 그리고 앞으로 사흘 동안 무엇을 할지 말씀드리겠습니다.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Thank you">
+  <div class="hdr"><h2>Thank you</h2><span class="sec">Opening</span></div>
+  <div class="body">
+    <div class="ty">
+      <div class="ty-g">
+        <div class="ty-k">Sponsors</div>
+        <div class="ty-row">
+          <div class="ty-c on"><b>KNF</b><span>KEPCO Nuclear Fuel</span></div>
+          <div class="ty-c on"><b>KHNP CRI</b><span>Central Research Institute</span></div>
+        </div>
+      </div>
+      <div class="ty-g">
+        <div class="ty-k">Participants</div>
+        <div class="ty-row">
+          <div class="ty-c"><b>KAERI</b><span>Korea Atomic Energy Research Institute</span></div>
+          <div class="ty-c"><b>Institutes</b><span>research and regulatory organizations</span></div>
+          <div class="ty-c"><b>Universities</b><span>faculty and students</span></div>
+          <div class="ty-c"><b>Industry</b><span>designers and vendors</span></div>
+        </div>
+      </div>
+    </div>
+    <p class="ty-msg">Industry, academia and research institutes in one room.</p>
+  </div>
+  <aside class="notes">
+    <p>먼저 감사의 말씀을 드립니다. 이번 교육은 한전원자력연료(KNF)가 큰 후원을 해 주셨고, 한수원 중앙연구원에서도 후원해 주셨습니다.</p>
+    <p>그리고 한국원자력연구원을 비롯해 여러 원자력 기관에서 이렇게 참여해 주셨습니다. 바쁘신 가운데 와 주신 [확인: 주한규] 교수님께도 감사드립니다.</p>
+    <p>산업계, 학계, 연구계가 이렇게 한자리에 모였다는 것 자체가 이 교육의 첫 번째 의미라고 생각합니다.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Why this course">
+  <div class="hdr"><h2>Not a showcase of one code</h2><span class="sec">Why this course</span></div>
+  <div class="body">
+    <div class="why2">
+      <div class="why-no">
+        <div class="ty-k">Not the goal</div>
+        <p>Advertise how good one code is</p>
+      </div>
+      <div class="why-yes">
+        <div class="ty-k">The goal</div>
+        <div class="wy"><span class="wn">1</span><div><b>Software power</b><p>Code systems are a core capability of Korean reactor physics.</p></div></div>
+        <div class="wy"><span class="wn">2</span><div><b>Grow it together</b><p>Industry, academia and research institutes advance the technology together.</p></div></div>
+        <div class="wy"><span class="wn">3</span><div><b>Use it widely</b><p>Open the code system to design, verification, research and education.</p></div></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>이 교육은 어떤 코드 하나의 우수성을 알리려는 자리가 아닙니다.</p>
+    <p>우리나라 노물리가 발전하려면 코드 체계라는 소프트웨어 역량이 아주 중요합니다. 이 역량을 한 기관이 혼자 키우는 것이 아니라 산학연이 협력해서 함께 발전시켜 나가고,</p>
+    <p>이 코드 체계가 설계, 검증, 연구, 교육 등 다양한 목적으로 널리 쓰일 수 있는 기회를 만들고자 하는 것이 첫 번째 목표입니다.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="A yearly festival">
+  <div class="hdr"><h2>A yearly festival for reactor physics</h2><span class="sec">Why this course</span></div>
+  <div class="body">
+    <div class="yrs">
+      <div class="yr on"><div class="y">2026</div><div class="t">Start with a code system</div><div class="d">CROMA · HYBRID · SPHINCS: theory, methods, hands-on</div></div>
+      <div class="yarr">→</div>
+      <div class="yr"><div class="y">2027</div><div class="t">Directions and technologies</div><div class="d">beyond one code system: where reactor physics should go</div></div>
+      <div class="yarr">→</div>
+      <div class="yr"><div class="y">2028 …</div><div class="t">Share, show, challenge</div><div class="d">every group brings its best work</div></div>
+    </div>
+    <div class="cyc">
+      <div><b>Share</b><span>technology in the open</span></div>
+      <div class="ca">→</div>
+      <div><b>Stimulate</b><span>each other's work</span></div>
+      <div class="ca">→</div>
+      <div><b>Collaborate</b><span>across organizations</span></div>
+    </div>
+    <p class="so"><span><b>Distinct from</b>the KHNP core technology exchange: here all of industry, academia and research discuss pure technology</span></p>
+  </div>
+  <aside class="notes">
+    <p>두 번째 목표는 우리나라 원자로 물리 분야에 매년 열리는 축제 같은 자리를 하나 만들어 보는 것입니다.</p>
+    <p>올해는 비록 코드 체계로 시작했지만, 내년과 내후년에는 코드 체계뿐만 아니라 노물리의 방향성과 기술 전반을 서로 공유하고, 뽐내고, 자랑하는 자리로 키우고 싶습니다.</p>
+    <p>그렇게 서로에게 좋은 자극이 되고, 그 자극이 협력으로 이어지는 관계를 만들고 싶습니다.</p>
+    <p>한수원에서 하고 있는 노심기술교류와는 조금 다르게, 산학연 전체가 참여해서 순수하게 기술을 논의하는 장을 만들고 싶다는 생각입니다. 이번 프로그램도 그런 생각으로 기획했습니다.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Accuracy and performance">
+  <div class="hdr"><h2>Accuracy and performance first</h2><span class="sec">What a code needs</span></div>
+  <div class="body">
+    <div class="ap">
+      <div class="apc"><div class="apn">01</div><div class="apt">Accuracy</div><div class="apd">results the designer can trust</div>
+        <div class="apx"><b>38 pcm</b> C5G7-3D vs reference<br><b>≤ 49 pcm</b> APR1400 3-D, 8 of 9 states</div></div>
+      <div class="apc"><div class="apn">02</div><div class="apt">Performance</div><div class="apd">fast enough to run many cases</div>
+        <div class="apx"><b>2.5 s</b> C5G7-3D on one GPU<br><b>1–2 min</b> a whole cycle, every pin, 3-D</div></div>
+      <div class="apr">
+        <div class="ty-k">Both together let users</div>
+        <ul class="b"><li><b>analyze</b> many different cores</li><li><b>generate</b> the data a design needs from each solution</li></ul>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>그러면 이 교육의 중심에 있는 설계 코드 이야기를 하겠습니다. 노물리, 특히 노심 코드에서는 보통 두 가지가 중요하다고 생각합니다. 첫 번째는 정확도, 두 번째는 성능입니다.</p>
+    <p>적절한 수준의 정확도와 성능이 보장되어야 사용자들이 이 코드로 다양한 노심을 해석하고, 그 해석 결과로부터 설계에 필요한 여러 자료를 만들어 낼 수 있습니다.</p>
+    <p>그래서 정확도가 무엇보다 중요하고, 그에 따라 성능도 중요합니다. 화면의 숫자는 내일 보여 드릴 결과 중 일부입니다.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Where they come from">
+  <div class="hdr"><h2>Where accuracy and performance come from</h2><span class="sec">What a code needs</span></div>
+  <div class="body">
+    <div class="eqhero">
+      <div class="ty-k">Governing equation: neutron Boltzmann transport</div>
+      <div class="eq big">Ω·∇ψ + Σ<sub>t</sub>ψ = ∫∫ Σ<sub>s</sub>(E′→E, Ω′→Ω) ψ′ dE′dΩ′ + <sup>χ</sup>⁄<sub>4πk</sub> ∫ νΣ<sub>f</sub> φ dE′</div>
+    </div>
+    <div class="flow sm mt">
+      <div class="node"><div class="t">Nuclear data</div><div class="d">libraries good enough for the problem</div></div>
+      <div class="arr">→</div>
+      <div class="node on"><div class="t">Approximations</div><div class="d">chosen to match the real physics</div></div>
+      <div class="arr">→</div>
+      <div class="node"><div class="t">Numerical methods</div><div class="d">solve it accurately and fast</div></div>
+    </div>
+    <div class="strip">
+      <figure class="fr"><div class="frame"><img src="assets/charts/lvs230_three_libraries.png" alt=""></div></figure>
+      <figure class="fr"><div class="frame"><img src="assets/methods/moc_characteristics.png" alt=""></div></figure>
+      <figure class="fr"><div class="frame"><img src="assets/methods/cmfd_concept.png" alt=""></div></figure>
+    </div>
+    <div class="base3">
+      <div><b>Physics</b><span>what happens inside the core</span></div>
+      <div><b>Numerics</b><span>which method, and why</span></div>
+      <div><b>Experience</b><span>what matters, where to approximate</span></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>그러면 정확도와 성능을 적절한 수준으로 보장하려면 무엇이 필요할까요. 가장 중요한 것은 원자로 안에서 일어나는 물리 현상을 정확하게 이해하는 것입니다.</p>
+    <p>물리 현상을 이해한다는 것은 곧 지배 방정식, 즉 중성자 볼츠만 수송 방정식이 노심 안에서 어떻게 동작하는지 이해한다는 뜻입니다.</p>
+    <p>이 방정식을 잘 풀려면 먼저 적절한 핵자료가 있어야 하고, 그 자료를 가지고 실제 현상에 맞게 풀어내려면 적절한 근사를 거친 수치해석 방법을 적용해야 합니다.</p>
+    <p>어떤 수치해석 방법을 쓸지 정하려면 수치해석 지식과 물리 현상에 대한 이해가 함께 필요합니다. 여기에 경험도 아주 중요합니다. 경험이 없으면 무엇이 중요한지, 근사를 할 때 어디에 중점을 둬야 하는지 감을 잡기 어렵기 때문입니다.</p>
+    <p>결국 정확도와 성능은 이런 것들을 다방면으로 고민해서 만들어 내는 것입니다. 첫째 날과 둘째 날에 이 부분을 자세히 다룹니다.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Functionality and convenience">
+  <div class="hdr"><h2>Two more: functionality and convenience</h2><span class="sec">What a code needs</span></div>
+  <div class="body">
+    <div class="fc">
+      <div class="fcol">
+        <div class="apn">03</div><div class="apt">Functionality</div>
+        <p class="fcd">What a user cannot easily compute alone: built on physics, provided by the code.</p>
+        <div class="vs"><div class="vsn"><span>Editing</span>peaking factor from a power map</div><div class="vsy"><span>Functionality</span>AO search · axial shape matching · xenon oscillation · peaking in flexible operation</div></div>
+        <figure class="fr" style="flex:1"><div class="frame"><img src="assets/functions/sphincs_fn_loadfollow.png" alt=""></div></figure>
+      </div>
+      <div class="fcol">
+        <div class="apn">04</div><div class="apt">Convenience</div>
+        <p class="fcd">Nuclear codes have been conservative and text-based. Tools should let users edit and analyze data as fast as they think.</p>
+        <div class="vs"><div class="vsn"><span>Before</span>hours of text editing</div><div class="vsy"><span>Goal</span>edit, run, analyze: easily and quickly</div></div>
+        <figure class="fr" style="flex:1"><div class="frame"><img src="assets/video/vscode_schema_poster.jpg" alt=""></div></figure>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>그런데 저는 성능과 정확도 외에 두 가지가 더 중요하다고 생각합니다.</p>
+    <p>하나는 기능성입니다. 코드의 기본 해를 가지고 있으면 단순한 편집만으로도 여러 자료를 만들 수 있습니다. 예를 들어 출력 분포를 알면 피킹 팩터 같은 것을 구할 수 있지요. 이런 것은 기능성이라기보다 사용자 편의에 가깝습니다.</p>
+    <p>제가 말하는 기능성은 사용자가 쉽게 계산해 내기 어렵고, 물리 현상에 대한 이해를 바탕으로 코드가 추가로 제공하는 기능입니다. AO 서치, 축방향 출력 형상 맞추기, 제논 진동, 유연 운전에서의 피킹 거동 같은 것들입니다. 이런 것들은 사용자가 직접 편집해서 하기에는 부담이 크고, 코드의 기본 성능이 담보되어야 쉽고 제대로 쓸 수 있습니다.</p>
+    <p>마지막 하나는 사용자 편의성입니다. 지금까지 원자력계의 코드 체계는 아주 보수적이고 텍스트 기반이었습니다. 이것을 발전시켜서, 사용자가 입력 편집에 많은 시간을 쓰지 않고 자기가 생각하는 대로 쉽고 빠르게 데이터를 편집하고 분석할 수 있는 도구를 제공하는 것이 목표입니다.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="LLM agents">
+  <div class="hdr"><h2>Next: LLM agents in the core code system</h2><span class="sec">What a code needs</span></div>
+  <div class="body ctr">
+    <div class="ag">
+      <div class="agb"><div class="ty-k">Engineer</div><p>“Find the critical boron for cycle 3 and check the peaking.”</p></div>
+      <div class="yarr">→</div>
+      <div class="agb on"><div class="ty-k">LLM agent</div><p>plans the steps · writes the input · runs · reads the output</p></div>
+      <div class="yarr">→</div>
+      <div class="agb"><div class="ty-k">Code system</div><p>CROMA · HYBRID · SPHINCS</p></div>
+    </div>
+    <div class="row mt2" style="gap:60px">
+      <div class="col">
+        <h3 class="sub">Why</h3>
+        <ul class="b"><li><b>Functionality</b> and <b>convenience</b> at the same time</li><li>the engineer states the goal; the agent does the editing</li></ul>
+      </div>
+      <div class="col">
+        <h3 class="sub">Status</h3>
+        <ul class="b"><li>a KNF PhD student is building it</li><li>first report: <b>spring 2027</b> conference</li></ul>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>정리하면, 이론과 배경이 중요하고, 구체적인 수치해석 방법론이 중요하고, 더불어 기능성과 편의성이 아주 중요합니다.</p>
+    <p>기능성과 편의성을 위해 저희는 요즘 널리 쓰이는 대형 언어 모델(LLM)의 에이전트 방식을 노심 코드 체계에 접목하려고 노력하고 있습니다.</p>
+    <p>KNF 박사과정 학생이 이 일을 열심히 준비하고 있고, 빠르면 내년 봄 학회에서 간단히 소개할 수 있을 것 같습니다.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Four pillars">
+  <div class="hdr"><h2>Four pillars, one code system, three communities</h2><span class="sec">Summary</span></div>
+  <div class="body ctr">
+    <div class="p4">
+      <div><span>01</span><b>Accuracy</b></div>
+      <div><span>02</span><b>Performance</b></div>
+      <div><span>03</span><b>Functionality</b></div>
+      <div><span>04</span><b>Convenience</b></div>
+    </div>
+    <div class="p4c">developed with KNF</div>
+    <div class="grid3" style="column-gap:40px">
+      <div class="grp"><div class="gh"><b>Industry</b></div><p class="pv">functions for real design work, and a verification tool</p></div>
+      <div class="grp"><div class="gh"><b>Academia</b></div><p class="pv">a tool that is easy and fast to learn, to widen reactor physics education</p></div>
+      <div class="grp"><div class="gh"><b>Research institutes</b></div><p class="pv">a verification tool across many applications</p></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>요약하면 네 가지가 중요합니다. 정확도, 성능, 기능성, 편의성. 저희는 이 네 가지를 모두 잡는 코드 체계를 만들고 있고, 이 일을 KNF와 함께 하고 있습니다.</p>
+    <p>산업계에는 실제 설계에 쓸 수 있는 기능과 검증 도구를 제공하고, 학계에는 교육의 저변을 넓힐 수 있도록 쉽고 빠르게 쓸 수 있는 도구를 제공하려 합니다.</p>
+    <p>연구계에서도 이 도구를 여러 분야에서 검증 도구로 활용해 주신다면 더할 나위 없이 좋겠습니다.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Program">
+  <div class="hdr"><h2>The next three days</h2><span class="sec">Program</span></div>
+  <div class="body">
+    <div class="days">
+      <div class="day"><div class="dh"><b>Day 1</b><span>Dec 16</span></div><div class="dt">Theory</div><div class="dd">background of transport, lattice and core methods</div><div class="dg">agenda to be added</div></div>
+      <div class="day on"><div class="dh"><b>Day 2</b><span>Dec 17</span></div><div class="dt">Methods and functionality</div><div class="dd">CROMA · HYBRID · SPHINCS key features; hands-on in the afternoon</div><div class="dg">agenda to be added</div></div>
+      <div class="day"><div class="dh"><b>Day 3</b><span>Dec 18</span></div><div class="dt">AI for engineers</div><div class="dd">how to put general AI tools to work</div><div class="dg">agenda to be added</div></div>
+    </div>
+    <div class="p4 sm">
+      <div><span>Day 1–2</span><b>Accuracy · Performance</b></div>
+      <div><span>Day 2</span><b>Functionality</b></div>
+      <div><span>Day 3</span><b>Convenience</b></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>이제 교육 프로그램을 소개하겠습니다.</p>
+    <p>첫째 날은 이론적인 내용을 다룹니다. 둘째 날은 이론과 함께 코드의 방법론과 기능성을 이야기하고, 오후에는 직접 코드를 돌려 봅니다.</p>
+    <p>셋째 날은 원래 편의성을 다루고 싶었지만 시간이 조금 줄어서, 일반적인 AI를 어떻게 활용하는지에 대한 이야기를 나눌 예정입니다.</p>
+    <p>[세부 일정은 확정되면 추가] 사흘 동안 편하게 질문해 주시고, 서로 많이 자극받고 가시기 바랍니다. 감사합니다.</p>
+  </aside>
+</section>
+
+</div>
+<script src="shared/deck.js"></script>
+</body>
+</html>
