@@ -902,12 +902,13 @@ core:
     </div>
     <div class="row mt" style="gap:24px">
       <div class="eqbox2 col" style="flex:1.3"><div class="eq">σ<sub>i,g,p</sub> = σ<sup>ref</sup>(b) + branches(ΔS) + Δσ<sup>DHC</sup>(b, H)</div>
-        <div class="eq" style="margin-top:6px">Δσ<sub>i</sub> = α<sub>i</sub>H<sub>TM</sub> + β<sub>i</sub>H<sub>TM</sub>² + γ<sub>i</sub>H<sub>TF</sub> + π<sub>i</sub>H<sub>P</sub> + rod(Φ) + Gd</div></div>
+        <div class="eq" style="margin-top:6px">Δσ<sub>i</sub> = α<sub>i</sub>H<sub>TM</sub> + β<sub>i</sub>H<sub>TM</sub>² + γ<sub>i</sub>H<sub>TF</sub> + π<sub>i</sub>H<sub>P</sub> + ω<sub>i</sub>H<sub>PPM</sub> + rod(Φ, H) + Gd(H)</div>
+        <div class="eq" style="margin-top:6px;font-size:21px">H<sub>X</sub> = (1/B) Σ ΔB (X − X<sub>ref</sub>), X = TM, √TF, ln P, ppm</div></div>
       
     </div>
   </div>
   <aside class="notes">
-    <p>여기서부터는 기능성입니다. 기존 테이블은 기준 운전 이력을 가정합니다. 실제 노심에서는 감속재 온도, 연료 온도, 출력, 제어봉 이력이 기준과 다릅니다. DHC는 이 이력 차이를 단면적에 반영합니다.</p>
+    <p>여기서부터는 기능성입니다. 기존 테이블은 기준 운전 이력을 가정합니다. 실제 노심에서는 감속재 온도, 연료 온도, 출력, 붕소 농도, 제어봉 이력이 기준과 다릅니다. SPHINCS는 노드마다 이 값들을 연소도로 평균한 이력 변수를 추적하고, DHC는 이 이력 차이를 단면적에 반영합니다.</p>
   </aside>
 </section>
 
