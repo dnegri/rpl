@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>설계 대화 · 계산 흐름 · 발표용 시안</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--background,#fff);color:var(--foreground,#171717);font:14px/1.5 var(--font-sans,'Segoe UI','Malgun Gothic',system-ui,sans-serif)}
+.preview{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:4px 0 10px}
+.preview strong{font-size:14px}
+.preview span{color:var(--muted-foreground,#666);font-size:13px}
+.seg{display:inline-flex;border:1px solid var(--border,#d4d4d4);border-radius:7px;overflow:hidden}
+.seg button{font:inherit;font-size:13px;padding:4px 12px;border:0;border-right:1px solid var(--border,#d4d4d4);background:var(--background,#fff);color:var(--foreground,#171717);cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button:hover{background:var(--accent,#f0f0f0);color:var(--accent-foreground,#171717)}
+.seg button[aria-pressed=true]{background:var(--primary,#171717);color:var(--primary-foreground,#fff)}
+.shot .preview{display:none}
+
+/* ---- mockup: one 16:9 screen drawn at 1280x720 and scaled to the page width (slide capture) ---- */
+.mk{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:var(--radius,10px);
+ --bg:#fff;--side:#f5f5f5;--surface:#fff;--alt:#f1f1f1;--line:#e2e2e2;--strong:#c6c6c6;
+ --ink:#161616;--ink2:#3a3a3a;--muted:#5c5c5c;--edge:#8a8a8a;--acc:#161616;--acc-ink:#fff;--on:#fff;
+ --good:#1e7a3e;--good-soft:#e6f4ea;--good-line:#93c7a4;--run:#1d5fd1;--run-soft:#eaf1fd;--run-line:#a8c4f3;--run-ring:rgba(29,95,209,.16);
+ --ring:rgba(22,22,22,.2);--shadow:0 1px 2px rgba(0,0,0,.07);color-scheme:light}
+.mk[data-theme=dark]{--bg:#111213;--side:#161718;--surface:#1d1e20;--alt:#232427;--line:#2d2f33;--strong:#44474d;
+ --ink:#ececec;--ink2:#cfcfcf;--muted:#a8a8a8;--edge:#8b8e94;--acc:#ededed;--acc-ink:#111213;--on:#0f1011;
+ --good:#6fd08c;--good-soft:#14251a;--good-line:#2f5a3d;--run:#8ab6ff;--run-soft:#16233b;--run-line:#34558f;--run-ring:rgba(138,182,255,.2);
+ --ring:rgba(237,237,237,.28);--shadow:0 1px 2px rgba(0,0,0,.4);color-scheme:dark}
+.mk::after{content:"";position:absolute;inset:0;border:1px solid var(--strong);border-radius:inherit;pointer-events:none}
+.shot .mk{border-radius:0}
+.screen{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;display:flex;background:var(--bg);color:var(--ink);
+ font:19px/1.5 'Noto Sans KR','Segoe UI','Malgun Gothic',system-ui,sans-serif;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:break-word}
+.screen button{font:inherit;color:inherit;letter-spacing:inherit}
+.screen [hidden]{display:none!important}
+.mk:not([data-state=ready]) [data-show=ready],.mk:not([data-state=running]) [data-show=running],.mk:not([data-state=done]) [data-show=done]{display:none!important}
+
+.head{flex:none;display:flex;align-items:center;gap:12px;height:58px;padding:0 24px;border-bottom:1px solid var(--line)}
+.head strong{font-size:21px;font-weight:700;white-space:nowrap}
+.head span.sub{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:19px;color:var(--ink2)}
+
+/* conversation */
+.chat{flex:0 0 512px;min-width:0;display:flex;flex-direction:column;border-right:1px solid var(--line)}
+.log{flex:1;min-height:0;display:flex;flex-direction:column;gap:16px;padding:20px 24px 0;overflow:hidden}
+.msg{margin:0}
+.msg.user{align-self:flex-end;max-width:424px;padding:12px 18px;background:var(--alt);border:1px solid var(--line);border-radius:18px}
+.msg p{margin:0 0 10px}
+.msg table{width:100%;border-collapse:collapse;font-size:18px;font-variant-numeric:tabular-nums}
+.msg th,.msg td{padding:6px 12px;border:1px solid var(--line);text-align:right;white-space:nowrap}
+.msg th{background:var(--alt);font-weight:700}
+.msg th:first-child,.msg td:first-child{text-align:left}
+
+.card{border:1.5px solid var(--acc);border-radius:12px;background:var(--surface);padding:13px 18px 16px}
+.card-h{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px}
+.card-h span{font-size:17px;color:var(--ink2)}
+.rows{margin:0;border-top:1px solid var(--line)}
+.rows>div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;align-items:center;min-height:38px;padding:4px 0;border-bottom:1px solid var(--line);font-size:18px;line-height:1.45}
+.rows dt{font-weight:700}
+.rows dd{margin:0}
+.nums{display:flex;gap:7px}
+.actions{display:flex;gap:10px;margin-top:14px}
+.btn{height:42px;padding:0 24px;border:1.5px solid var(--strong);border-radius:9px;background:var(--surface);font-size:18px;font-weight:600;white-space:nowrap;cursor:pointer}
+.btn.primary{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.btn.sm{height:34px;padding:0 14px;font-size:17px}
+
+.prog{border:1px solid var(--strong);border-radius:12px;background:var(--surface);padding:13px 18px 15px}
+.prog-h{display:flex;align-items:baseline;justify-content:space-between}
+.prog-h strong{color:var(--run)}
+.prog-h span{font-size:17px;color:var(--ink2)}
+.bar{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:10px 0 12px}
+.bar i{height:8px;border-radius:4px;background:var(--line)}
+.bar i[data-k=done]{background:var(--good)}
+.bar i[data-k=run]{background:var(--run)}
+.now{display:flex;align-items:center;gap:10px;font-size:18px}
+
+.compose{flex:none;display:flex;align-items:center;gap:8px;height:54px;margin:0 24px 16px;padding:0 9px 0 20px;border:1px solid var(--strong);border-radius:27px;background:var(--surface)}
+.compose span{flex:1;font-size:18px;color:var(--muted);white-space:nowrap}
+.send{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--acc);color:var(--acc-ink)}
+.send svg{width:20px;height:20px}
+
+/* work panel: rows = what each code does, columns = baseline and variant */
+.work{flex:1;min-width:0;display:flex;flex-direction:column;background:var(--side)}
+.chip{margin-left:auto;padding:3px 14px;border:1.5px solid var(--strong);border-radius:999px;background:var(--surface);font-size:17px;font-weight:600;color:var(--ink2);white-space:nowrap}
+.chip[data-tone=run]{border-color:var(--run-line);background:var(--run-soft);color:var(--run)}
+.chip[data-tone=good]{border-color:var(--good-line);background:var(--good-soft);color:var(--good)}
+.w-body{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;padding:0 28px}
+.flow{--node:92px;--gap:40px;--cmp:100px;display:grid;grid-template-columns:124px minmax(0,1fr) minmax(0,1fr);column-gap:20px;
+ grid-template-rows:34px 18px var(--node) var(--gap) var(--node) var(--gap) var(--node) var(--gap) var(--cmp)}
+.work.has-sel .flow{--node:78px;--gap:32px;--cmp:86px}
+.lane{grid-row:1;align-self:end;padding-bottom:6px;border-bottom:2px solid var(--strong);text-align:center;font-size:17px;color:var(--ink2);white-space:nowrap}
+.lane b{margin-right:8px;font-size:20px;color:var(--ink)}
+.rl{grid-column:1;align-self:center;display:flex;flex-direction:column;line-height:1.3}
+.rl b{font-size:21px;font-weight:800}
+.rl span{font-size:17px;color:var(--ink2)}
+.num{flex:none;display:grid;place-items:center;width:30px;height:30px;padding:0;border:1.5px solid var(--strong);border-radius:50%;background:var(--surface);font-size:16px;font-weight:700;line-height:1;letter-spacing:0;font-variant-numeric:tabular-nums}
+button.num{cursor:pointer}
+button.num:hover,button.num.linked{border-color:var(--acc);background:var(--acc);color:var(--acc-ink)}
+.num[data-k=run]{border-color:var(--run);background:var(--run);color:var(--on)}
+.node{position:relative;display:flex;align-items:center;gap:13px;min-width:0;padding:0 16px;border:1.5px solid var(--strong);border-radius:13px;background:var(--surface);box-shadow:var(--shadow);text-align:left;cursor:pointer;overflow:hidden}
+.node .tx{display:flex;flex-direction:column;min-width:0;line-height:1.3}
+.node .t{font-size:21px;font-weight:700;white-space:nowrap}
+.node .s{font-size:18px;font-weight:600;color:var(--ink2);white-space:nowrap}
+.node .s:empty{display:none}
+.node:hover{border-color:var(--ink2)}
+.node.linked{border-color:var(--acc);box-shadow:0 0 0 4px var(--ring)}
+.node[aria-pressed=true]{outline:2.5px solid var(--acc);outline-offset:2px}
+.node[data-status=done]{border-color:var(--good-line)}
+.node[data-status=done] .num{border-color:var(--good);background:var(--good);color:var(--on)}
+.node[data-status=done] .s{color:var(--good)}
+.node[data-status=run]{border-color:var(--run);background:var(--run-soft);box-shadow:0 0 0 4px var(--run-ring)}
+.node[data-status=run] .num{border-color:var(--run);background:var(--run);color:var(--on)}
+.node[data-status=run] .s{color:var(--run)}
+.node[data-status=run]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,transparent,var(--run),transparent) no-repeat;background-size:45% 100%;animation:sweep 1.5s linear infinite}
+@keyframes sweep{from{background-position:-80% 0}to{background-position:180% 0}}
+@media (prefers-reduced-motion:reduce){.node[data-status=run]::after{animation:none;background:var(--run)}}
+.cmp{grid-column:2 / span 2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:0 6px}
+.stat{display:flex;flex-direction:column;align-items:center;gap:1px;padding:2px 8px;line-height:1.3;text-align:center;white-space:nowrap}
+.stat+.stat{border-left:1px solid var(--line)}
+.stat .k{font-size:19px;font-weight:700}
+.stat .v{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.stat .v:empty{display:none}
+.cmp[data-status=done]{background:var(--good-soft)}
+.cmp[data-status=done] .stat+.stat{border-left-color:var(--good-line)}
+.cmp[data-status=done] .k{font-size:17px;font-weight:600;color:var(--ink2)}
+.cmp[data-status=done] .v b{color:var(--good)}
+.edge{justify-self:center;position:relative;width:16px}
+.edge::before{content:"";position:absolute;left:7px;top:4px;bottom:13px;width:2px;background:var(--edge)}
+.edge::after{content:"";position:absolute;left:1px;bottom:3px;border:7px solid transparent;border-top:11px solid var(--edge);border-bottom:0}
+.edge[data-tone=wait]::before{background:repeating-linear-gradient(to bottom,var(--edge) 0 5px,transparent 5px 9px)}
+.edge[data-tone=done]::before{background:var(--good)}
+.edge[data-tone=done]::after{border-top-color:var(--good)}
+.edge[data-tone=run]::before{background:var(--run)}
+.edge[data-tone=run]::after{border-top-color:var(--run)}
+
+/* step information: opens under the flow when a step is picked */
+.sheet{flex:none;padding:11px 18px 14px 28px;border-top:1px solid var(--line);background:var(--surface)}
+.sh-h{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.sh-h strong{flex:1;font-size:18px;white-space:nowrap}
+.sheet dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 16px;margin:0;font-size:17px;line-height:1.45}
+.sheet dt{font-weight:700;white-space:nowrap}
+.sheet dd{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.x{display:grid;place-items:center;width:34px;height:34px;padding:0;border:0;border-radius:8px;background:transparent;cursor:pointer}
+.x:hover{background:var(--alt)}
+.x svg{width:18px;height:18px}
+</style>
+</head>
+<body>
+<div class="preview">
+ <strong>발표용 시안 · 설계 대화 + 계산 흐름</strong>
+ <div class="seg" role="group" aria-label="미리보기 상태">
+  <button type="button" data-set-state="ready" aria-pressed="true">승인 전</button>
+  <button type="button" data-set-state="running" aria-pressed="false">계산 중</button>
+  <button type="button" data-set-state="done" aria-pressed="false">완료</button>
+ </div>
+ <div class="seg" role="group" aria-label="테마">
+  <button type="button" data-set-theme="light" aria-pressed="true">라이트</button>
+  <button type="button" data-set-theme="dark" aria-pressed="false">다크</button>
+ </div>
+ <span>TS3 시험 T02 기록을 줄여 씀 · 소요 시간은 예시</span>
+</div>
+
+<div class="mk" id="mk" data-theme="light" data-state="ready">
+ <div class="screen" id="screen">
+  <section class="chat" aria-label="설계 대화">
+   <div class="head"><strong>설계 대화</strong><span class="sub">LTA 4다발 크롬 코팅 영향</span></div>
+   <div class="log" id="log">
+    <p class="msg user">H8과 그 대칭 위치 4다발만 피복을 10 µm 크롬 코팅으로 바꾸면 주기 초 최대 FQ·FR이 얼마나 달라져? 그 4다발 출력이 노심 최대의 95% 이하인지도 알려줘.</p>
+    <p class="msg">등록 노심의 주기 초에서 원안과 크롬 코팅 변경안을 같은 조건으로 비교합니다.</p>
+    <section class="card" data-show="ready" aria-label="실행 승인">
+     <div class="card-h"><strong>실행 승인</strong><span>계산 6회</span></div>
+     <dl class="rows">
+      <div><dt>변경 내용</dt><dd>A1 4다발 · 피복 Cr 10 µm 코팅</dd></div>
+      <div><dt>출발</dt><dd>등록 노심 · 주기 초</dd></div>
+      <div><dt>물리량</dt><dd>최대 FQ · 최대 FR · 4다발 출력비</dd></div>
+      <div><dt>계산 단계</dt><dd class="nums" id="nums"></dd></div>
+     </dl>
+     <div class="actions"><button class="btn primary" type="button" id="allow">허용</button><button class="btn" type="button">거절</button></div>
+    </section>
+    <div class="prog" data-show="running">
+     <div class="prog-h"><strong>계산 중</strong><span id="progText"></span></div>
+     <div class="bar" id="bar"></div>
+     <div class="now" id="now"></div>
+    </div>
+    <div class="msg" data-show="done">
+     <p>주기 초 최대 FQ와 FR은 <b>각각 0.001 증가</b>했습니다. 4다발 출력은 노심 최대의 <b>64.59%</b>로 <b>95% 이하</b> 기준을 충족합니다.</p>
+     <table><thead><tr><th>지표</th><th>기준</th><th>변경안</th><th>변화</th></tr></thead>
+      <tbody><tr><td>최대 FQ</td><td>1.965</td><td>1.966</td><td>+0.001</td></tr><tr><td>최대 FR</td><td>1.423</td><td>1.424</td><td>+0.001</td></tr></tbody></table>
+    </div>
+   </div>
+   <div class="compose"><span>설계 목표나 계산 요청을 입력하세요</span>
+    <i class="send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></i></div>
+  </section>
+
+  <section class="work" id="work" aria-label="계산 흐름">
+   <div class="head"><strong>계산 흐름</strong><span class="chip" id="chip"></span></div>
+   <div class="w-body">
+    <div class="flow" id="flow" role="group" aria-label="계산 순서">
+     <div class="lane" style="grid-column:2"><b>기준</b>등록 노심</div>
+     <div class="lane" style="grid-column:3"><b>변경안</b>Cr 코팅 4다발</div>
+     <div class="rl" style="grid-row:3"><b>CROMA</b><span>집합체 계산</span></div>
+     <div class="rl" style="grid-row:5"><b>HYBRID</b><span>HBD 생성</span></div>
+     <div class="rl" style="grid-row:7"><b>SPHINCS</b><span>노심 계산</span></div>
+     <div class="rl" style="grid-row:9"><b>결과 비교</b></div>
+    </div>
+   </div>
+   <div class="sheet" id="sheet" hidden>
+    <div class="sh-h"><span class="num" id="shNum"></span><strong id="shTitle"></strong>
+     <button class="btn sm" type="button" id="shInput"></button>
+     <button class="x" type="button" id="shClose" aria-label="정보 닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <dl id="shRows"></dl>
+   </div>
+  </section>
+ </div>
+</div>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const mk=$('mk'),view=$('screen'),flow=$('flow'),work=$('work');
+const WORD={wait:'대기',run:'계산 중',done:'완료'};
+const STATE='출력 100% · 붕소 0 ppm · 제어봉 전인출 · 제논 평형';
+// numbers follow the run order of the approval card; rows 3/5/7 hold the codes, row 9 the comparison
+const STEPS=[
+ {id:'s1',n:1,tag:'CROMA',title:'A1 집합체',full:'A1 기준 집합체 계산',col:2,row:3,input:true,
+  rows:[['입력','등록 설계 A1 · croma-sg-47g-decart.h5'],['산출','A1 기준 집합체 결과 (.croma)']]},
+ {id:'s2',n:2,tag:'HYBRID',title:'A1 HBD',full:'A1 기준 HBD 생성',col:2,row:5,
+  rows:[['입력','① 산출 (.croma)'],['산출','A1 기준 HBD · 등록 HBD와 대조']]},
+ {id:'s3',n:3,tag:'CROMA',title:'A1 집합체 (Cr 코팅)',full:'A1 변경 집합체 계산',col:3,row:3,input:true,
+  rows:[['바꾼 점','연료봉 피복 Cr 10 µm 코팅 · 피복 외경 0.475 cm 유지'],['산출','A1 변경 집합체 결과 (.croma)']]},
+ {id:'s4',n:4,tag:'HYBRID',title:'A1 HBD (Cr 코팅)',full:'A1 변경 HBD 생성',col:3,row:5,
+  rows:[['입력','③ 산출 (.croma)'],['산출','A1 변경 HBD']]},
+ {id:'s5',n:5,tag:'SPHINCS',title:'등록 노심',full:'기준 노심 계산',col:2,row:7,input:true,
+  rows:[['노심','uc109-ref-75 · 주기 초'],['운전 상태',STATE],['물리량','최대 FQ · 최대 FR']],result:'FQ 1.965 · FR 1.423'},
+ {id:'s6',n:6,tag:'SPHINCS',title:'4다발 교체 노심',full:'변경 노심 계산',col:3,row:7,input:true,
+  rows:[['노심','B2 · B8 · H2 · H8에 ④ 산출 HBD'],['운전 상태','⑤와 같음'],['물리량','최대 FQ · 최대 FR · 4다발 출력비']],result:'FQ 1.966 · FR 1.424 · 4다발 출력비 64.59%'},
+ {id:'cmp',tag:'결과 비교',title:'',full:'기준 ↔ 변경안',row:9,
+  rows:[['비교','⑤ 기준 · ⑥ 변경안 · 같은 조건'],['판정 기준','4다발 출력 ≤ 노심 최대 출력의 95%']],result:'FQ +0.001 · FR +0.001 · 4다발 출력 64.59% · 충족'},
+];
+const EDGES=[['s1','s2'],['s2','s5'],['s3','s4'],['s4','s6'],['s5','cmp'],['s6','cmp']];
+const STATS=[['최대 FQ 변화','+0.001'],['최대 FR 변화','+0.001'],['4다발 출력 ≤ 95%','64.59% · <b>충족</b>']];
+// progress per preview state (times are examples)
+const STATUS={
+ ready:{},
+ running:{s1:['done','6분 12초'],s2:['done','1분 40초'],s3:['run','2분 10초']},
+ done:{s1:['done','6분 12초'],s2:['done','1분 40초'],s3:['done','6분 31초'],s4:['done','1분 52초'],s5:['done','11분 05초'],s6:['done','11분 48초'],cmp:['done','']},
+};
+const CALC=STEPS.filter(s=>s.n),step=id=>STEPS.find(s=>s.id===id);
+const before=()=>mk.dataset.state==='ready';
+const status=id=>STATUS[mk.dataset.state][id]||['wait',''];
+const nodes={},edges=[];
+let sel=null;
+
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function link(id,on){nodes[id].classList.toggle('linked',on)}
+for(const s of STEPS){
+ const b=el('button','node'+(s.n?'':' cmp'));
+ b.type='button';b.dataset.step=s.id;b.setAttribute('aria-pressed','false');b.style.gridRow=s.row;
+ if(s.n){
+  b.style.gridColumn=s.col;
+  const tx=el('span','tx');tx.append(el('span','t',s.title),el('span','s'));
+  b.append(el('span','num',String(s.n)),tx);
+ }else for(const [k] of STATS){const st=el('span','stat');st.append(el('span','k',k),el('span','v'));b.append(st)}
+ b.onclick=()=>select(s.id,true);
+ flow.append(b);nodes[s.id]=b;
+}
+for(const [a,b] of EDGES){
+ const e=el('i','edge');e.style.gridColumn=step(a).col;e.style.gridRow=step(a).row+1;e.dataset.to=b;
+ flow.append(e);edges.push(e);
+}
+for(const s of CALC){
+ const b=el('button','num',String(s.n));b.type='button';b.setAttribute('aria-label',`${s.n} ${s.tag} ${s.full}`);
+ for(const [ev,on] of [['mouseenter',true],['mouseleave',false],['focus',true],['blur',false]])b.addEventListener(ev,()=>link(s.id,on));
+ b.onclick=()=>select(s.id);
+ $('nums').append(b);
+}
+
+function render(){
+ const st=mk.dataset.state;
+ for(const s of CALC){
+  const [k,time]=status(s.id),n=nodes[s.id];
+  n.dataset.status=before()?'':k;
+  n.querySelector('.s').textContent=before()?'':WORD[k]+(time?' · '+time:'');
+ }
+ const cmpDone=status('cmp')[0]==='done';
+ nodes.cmp.dataset.status=cmpDone?'done':'';
+ nodes.cmp.querySelectorAll('.v').forEach((v,i)=>{v.innerHTML=cmpDone?STATS[i][1]:''});
+ for(const e of edges)e.dataset.tone=before()?'plan':status(e.dataset.to)[0];
+ const done=CALC.filter(s=>status(s.id)[0]==='done').length,run=CALC.find(s=>status(s.id)[0]==='run'),chip=$('chip');
+ const head={ready:['승인 대기',''],running:[`계산 중 · ${done}/6`,'run'],done:['완료 · 6/6','good']}[st];
+ chip.textContent=head[0];chip.dataset.tone=head[1];
+ $('progText').textContent=`${done} / 6 완료 · 10분 경과`;
+ $('bar').replaceChildren(...CALC.map(s=>{const i=el('i');i.dataset.k=status(s.id)[0];return i}));
+ if(run){const n=el('span','num',String(run.n));n.dataset.k='run';$('now').replaceChildren(n,`${run.tag} · ${run.title}`)}
+ select(sel);
+}
+
+// ---- step information
+function select(id,toggle){
+ sel=toggle&&sel===id?null:id;
+ for(const s of STEPS)nodes[s.id].setAttribute('aria-pressed',String(s.id===sel));
+ work.classList.toggle('has-sel',!!sel);
+ $('sheet').hidden=!sel;
+ if(!sel)return;
+ const s=step(sel),[k,time]=status(sel),num=$('shNum'),btn=$('shInput');
+ num.textContent=s.n||'';num.hidden=!s.n;
+ $('shTitle').textContent=`${s.tag} · ${s.full}`;
+ let rows=s.rows;
+ if(!before()){
+  const shown=k==='done'&&s.result?['결과',s.result+(time?' · '+time:'')]:s.n?['진행',WORD[k]+(time?' · '+time:'')]:null;
+  if(shown)rows=[...rows.slice(0,2),shown];
+ }
+ $('shRows').replaceChildren(...rows.flatMap(([a,b])=>[el('dt',null,a),el('dd',null,b)]));
+ btn.hidden=!s.input;btn.textContent=before()?'입력 수정':'입력 보기';
+}
+$('shClose').onclick=()=>select(sel,true);
+
+// ---- preview state, theme, size
+function sync(){
+ document.querySelectorAll('[data-set-state]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.setState===mk.dataset.state)));
+ document.querySelectorAll('[data-set-theme]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.setTheme===mk.dataset.theme)));
+}
+function go(v,keep){mk.dataset.state=STATUS[v]?v:'ready';if(!keep)sel=null;sync();render()}
+function setTheme(v){mk.dataset.theme=v==='dark'?'dark':'light';sync()}
+document.querySelectorAll('[data-set-state]').forEach(b=>b.onclick=()=>go(b.dataset.setState));
+document.querySelectorAll('[data-set-theme]').forEach(b=>b.onclick=()=>setTheme(b.dataset.setTheme));
+$('allow').onclick=()=>go('running');
+const fit=()=>{view.style.transform=`scale(${mk.clientWidth/1280})`};
+new ResizeObserver(fit).observe(mk);
+// link options: #state=running&theme=dark&step=s5&shot=1 (shot = the screen only, for a slide capture)
+const opt=new URLSearchParams(location.hash.slice(1));
+if(opt.has('shot'))document.documentElement.classList.add('shot');
+else mk.style.maxWidth=Math.max(640,Math.round((screen.availHeight-190)*16/9))+'px';
+if(opt.get('theme'))setTheme(opt.get('theme'));
+if(step(opt.get('step')))sel=opt.get('step');
+go(opt.get('state')||'ready',true);
+fit();
+})();
+</script>
+</body>
+</html>

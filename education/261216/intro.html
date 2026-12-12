@@ -294,22 +294,7 @@
   .agl .ar.br .tt { color: var(--muted); font-size: 17px; }
   .why-no p { white-space: nowrap; font-size: 32px; }
   .why-yes .wy { margin-bottom: 56px; }
-  .app { flex: 1; display: flex; flex-direction: column; border: 1px solid var(--hair); box-shadow: 0 10px 30px rgba(16,48,91,.10); min-height: 0; }
-  .app-bar { display: flex; align-items: center; gap: 8px; background: var(--navy); padding: 10px 16px; }
-  .app-bar i { width: 12px; height: 12px; border-radius: 50%; background: rgba(255,255,255,.35); }
-  .app-bar span { margin-left: 12px; color: #fff; font-size: 18px; font-weight: 600; letter-spacing: .5px; }
-  .app-main { flex: 1; display: grid; grid-template-columns: 1fr 1.05fr; min-height: 0; }
-  .chat { display: flex; flex-direction: column; gap: 16px; padding: 22px 24px; border-right: 1px solid var(--hair); background: var(--faint); }
-  .msg { font-size: 21px; line-height: 1.35; padding: 14px 18px; max-width: 92%; }
-  .msg.me { align-self: flex-end; background: var(--navy); color: #fff; }
-  .msg.ai { align-self: flex-start; background: #fff; border: 1px solid var(--hair); border-left: 4px solid var(--accent); color: var(--ink); }
-  .steps { display: flex; flex-direction: column; gap: 8px; font-size: 18px; color: var(--muted); padding-left: 6px; }
-  .steps b { color: var(--accent); margin-right: 8px; }
-  .ask { margin-top: auto; border: 1px solid var(--hair); background: #fff; color: var(--muted); font-size: 18px; padding: 12px 16px; }
-  .work { display: flex; flex-direction: column; gap: 14px; padding: 22px 24px; min-height: 0; }
-  .work .term { font-size: 17px; }
-  .wimg { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
-  .wimg img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.mock{display:block;height:100%;aspect-ratio:16/9;margin:0 auto;border:0;pointer-events:none}
 </style>
 </head>
 <body data-foot="KINGS · RPL &nbsp;|&nbsp; Reactor core analysis and AI course · Opening, Dec 16, 2026">
@@ -463,36 +448,11 @@
 <section class="slide" data-title="LLM agents">
   <div class="hdr"><h2>Next: LLM agents in the core code system</h2><span class="sec">Concept</span></div>
   <div class="body">
-    <div class="app">
-      <div class="app-bar"><i></i><i></i><i></i><span>Core design assistant · concept</span></div>
-      <div class="app-main">
-        <div class="chat">
-          <div class="msg me">Run a daily 100 → 50 → 100 % load follow for i-SMR cycle 1 and show me the rod positions.</div>
-          <div class="steps">
-            <div><b>✓</b> read the core model <code>core_ismr.yaml</code></div>
-            <div><b>✓</b> write the SPHINCS deck <code>%FLX</code>, rod search, transient xenon</div>
-            <div><b>✓</b> run SPHINCS</div>
-            <div><b>✓</b> read the step summary, plot power and rods</div>
-          </div>
-          <div class="msg ai">Done. Power and R4 position over one day are on the right. Should I repeat it at middle and end of cycle?</div>
-          <div class="ask">Ask the code system …</div>
-        </div>
-        <div class="work">
-          <div class="term">flexible:
-  search: ROD
-  xenon: TR
-  end_time: 24.0
-  time_step: [0.5]
-  change_time: [0, 3, 9, 12, 24]
-  change_power: [1, .5, .5, 1, 1]</div>
-          <div class="wimg"><img src="assets/sphincs/ease_flx_day.png" alt=""></div>
-        </div>
-      </div>
-    </div>
+    <iframe class="mock" src="assets/ai/chat_flow.html#shot=1&amp;state=done" title="Core design assistant concept"></iframe>
   </div>
   <aside class="notes">
     <p>이를 위해 대형 언어 모델 기반의 에이전트 방식을 노심설계 코드 체계에 접목하고 있습니다.</p>
-    <p>화면은 개념 설계입니다. 사용자가 원하는 계산을 말로 요청하면, 에이전트가 입력을 작성하고, 코드를 실행하고, 결과를 읽어 정리합니다.</p>
+    <p>화면은 개념 설계입니다. 예를 들어 네 다발만 피복을 크롬 코팅으로 바꾸면 최대 FQ와 FR이 얼마나 달라지는지 말로 묻습니다. 에이전트가 계산 순서를 세우고, 승인을 받은 뒤, CROMA, HYBRID, SPHINCS를 차례로 실행합니다. 기준 노심과 변경안을 같은 조건으로 비교해 결과를 정리해 줍니다.</p>
     <p>현재 KNF 박사과정 학생이 준비하고 있으며, 내년 봄 학회에서 소개할 예정입니다.</p>
   </aside>
 </section>
