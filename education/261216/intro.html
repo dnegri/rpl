@@ -276,7 +276,9 @@
   .p4.sm > div { padding: 20px 28px; } .p4.sm b { font-size: 28px; }
   .p4 > div { padding: 30px 26px; min-width: 0; } .p4 b { font-size: 40px; }
   .apc { height: 440px; }
-  .eq.big { font-size: 30px; line-height: 1.5; }
+  .eq.big { font-size: 28px; line-height: 1.5; }
+  .eqhero { padding: 14px 30px; }
+  .strip .frame { padding: 2px; }
   .eq b { font-weight: 700; font-style: normal; }
   .ilim { display: inline-flex; align-items: center; font-size: 1.3em; }
   .ilim > span { display: inline-flex; flex-direction: column; font-size: 0.42em; line-height: 1.1; margin-left: 1px; margin-right: 4px; }
@@ -449,7 +451,7 @@
   <div class="body">
     <div class="eqhero">
       <div class="ty-k">Governing equation: neutron Boltzmann transport</div>
-      <div class="eq big"><b>Ω</b>·∇ψ(<b>r</b>,E,<b>Ω</b>) + Σ<sub>t</sub>(<b>r</b>,E) ψ(<b>r</b>,E,<b>Ω</b>)<br>&nbsp;&nbsp;= <span class="ilim">∫<span><sup>∞</sup><sub>0</sub></span></span><span class="ilim">∫<span><sup>&nbsp;</sup><sub>4π</sub></span></span> Σ<sub>s</sub>(<b>r</b>, E′→E, <b>Ω</b>′·<b>Ω</b>) ψ(<b>r</b>,E′,<b>Ω</b>′) dΩ′ dE′<br>&nbsp;&nbsp;+ <span class="frac"><span>χ(E)</span><span>4π<i>k</i></span></span> <span class="ilim">∫<span><sup>∞</sup><sub>0</sub></span></span><span class="ilim">∫<span><sup>&nbsp;</sup><sub>4π</sub></span></span> νΣ<sub>f</sub>(<b>r</b>,E′) ψ(<b>r</b>,E′,<b>Ω</b>′) dΩ′ dE′</div>
+      <div class="eq big"><b>Ω</b>·∇ψ(<b>r</b>,E,<b>Ω</b>) + Σ<sub>t</sub>(<b>r</b>,E) ψ(<b>r</b>,E,<b>Ω</b>) = <span class="ilim">∫<span><sup>∞</sup><sub>0</sub></span></span><span class="ilim">∫<span><sup>&nbsp;</sup><sub>4π</sub></span></span> Σ<sub>s</sub>(<b>r</b>, E′→E, <b>Ω</b>′·<b>Ω</b>) ψ(<b>r</b>,E′,<b>Ω</b>′) dΩ′ dE′<br>&nbsp;&nbsp;+ <span class="frac"><span>χ(E)</span><span>4π<i>k</i></span></span> <span class="ilim">∫<span><sup>∞</sup><sub>0</sub></span></span><span class="ilim">∫<span><sup>&nbsp;</sup><sub>4π</sub></span></span> νΣ<sub>f</sub>(<b>r</b>,E′) ψ(<b>r</b>,E′,<b>Ω</b>′) dΩ′ dE′</div>
     </div>
     <div class="flow sm mt">
       <div class="node"><div class="t">Nuclear data</div><div class="d">libraries good enough for the problem</div></div>
