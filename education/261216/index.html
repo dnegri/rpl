@@ -562,6 +562,32 @@ core:
   </div>
 </section>
 
+<section class="slide" data-title="HYBRID overview">
+  <div class="hdr"><h2>HYBRID: from transport results to core tables</h2><span class="sec">HYBRID · Overview</span></div>
+  <div class="body">
+    <div class="flow">
+      <div class="node"><div class="t">CROMA</div><div class="d">solves transport: lattice states, burnup × branch</div></div>
+      <div class="arr">→</div>
+      <div class="node on"><div class="t">HYBRID</div><div class="d">no transport solve: turns results into tables</div></div>
+      <div class="arr">→</div>
+      <div class="node"><div class="t">SPHINCS</div><div class="d">reads the tables: pin-by-pin 3-D core</div></div>
+    </div>
+    <div class="row mt" style="flex:1;gap:40px">
+      <figure class="fr col" style="flex:1"><div class="frame"><img src="assets/hybrid/hybrid_states_to_table.png" alt=""></div>
+        <figcaption>Many lattice states in, one tableset out</figcaption></figure>
+      <div class="col" style="flex:1;justify-content:center">
+        <div class="dl">
+          <div class="k">In</div><div class="v">lattice results of CROMA, MONTEX, DeCART, PRAGMA: every burnup and branch state</div>
+          <div class="k">Does</div><div class="v">34 nuclides + residual per pin, SPH factors, branch functions, reflector constants</div>
+          <div class="k">Out</div><div class="v"><code>.hbd</code> tableset: pin-wise for SPHINCS, or nodal 2-group</div>
+          <div class="k">Checks</div><div class="v">re-solves every state from the table: PASS / FAIL</div>
+        </div>
+      </div>
+    </div>
+    <p class="so"><span><b>In short</b>CROMA computes the physics; HYBRID makes it readable by the core simulator</span></p>
+  </div>
+</section>
+
 <section class="slide" data-title="HYBRID pipeline">
   <div class="hdr"><h2>Modules, no input file</h2><span class="sec">HYBRID · ① Modules</span></div>
   <div class="body">
