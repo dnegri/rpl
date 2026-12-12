@@ -216,6 +216,9 @@
     <div><b>1–2 min</b><span>a whole cycle, every pin, 3-D</span></div>
     <div><b>PASS</b><span>every table self-tested</span></div>
   </div>
+  <aside class="notes">
+    <p>CROMA, HYBRID, SPHINCS의 주요 기능을 소개드리겠습니다. 세 코드는 하나의 코드 체계입니다. GPU 기반 MOC 수송 계산, 핀 단위 군정수 테이블, 그리고 3차원 노심의 모든 핀을 직접 계산합니다. 먼저 숫자 네 개로 요약하겠습니다. C5G7 3차원 문제를 GPU 한 장으로 2.5초에 풀고, 오차는 38 pcm입니다. GPU 한 장이 CPU 코어 하나보다 500배 빠릅니다. 노심 한 주기를 모든 핀 단위로 1~2분에 계산합니다. 그리고 모든 테이블은 스스로 검증을 거칩니다.</p>
+  </aside>
 </section>
 
 <section class="slide" data-title="Key features">
@@ -237,6 +240,9 @@
         <ol class="map"><li>Pin-by-pin 3-D</li><li>Accuracy</li><li>Pin and nodal</li><li>DHC</li><li>ISC</li><li>Speed</li><li>Design and input</li></ol></div>
     </div>
   </div>
+  <aside class="notes">
+    <p>CROMA가 수송 계산으로 격자와 노심을 풀고, HYBRID가 그 결과를 테이블로 만들고, SPHINCS가 그 테이블로 3차원 노심을 계산합니다. 오늘은 이 순서대로, 각 코드의 정확도, 성능, 기능, 입력 편의성을 보여 드리겠습니다.</p>
+  </aside>
 </section>
 
 <section class="slide" data-title="CROMA functions">
@@ -251,6 +257,9 @@
         <div class="fcell"><div class="fimg"><img src="assets/functions/croma_fn_core3d_pinpower.png" alt=""></div><div class="ft">3-D core</div><div class="fd">2D/1D, every pin: VERA P5 pin power</div></div>
     </div>
   </div>
+  <aside class="notes">
+    <p>CROMA는 2차원 격자부터 3차원 노심까지 하나의 코드로 계산합니다. Gd, IFBA 집합체 연소, 분기 계산, 제어봉과 붕소, 출력 변화를 한 번에 넣는 다중 문서 입력, 열수력 궤환과 붕소 탐색, 2차원 노심, 그리고 2D/1D 방식의 3차원 노심 계산까지 지원합니다.</p>
+  </aside>
 </section>
 
 <section class="slide" data-title="MOC">
@@ -282,6 +291,9 @@
     <p class="one"><b>MOC ✓</b> exact geometry, cost in ray segments (collision probability: regions² coupling; S<sub>N</sub>: a mesh, ray effects). Same library as a conventional MOC code: k within 13 pcm over 864 states; its sweep is 4.7× slower.</p>
     <p class="ref"><b>Reference</b>≤ 13 pcm: a conventional MOC code, both Subgroup, YGN-3 16×16, 12 loadings × 72 burnups. Modular rays: Cho et al., JNST 45 (2008); CMFD-MOC: Stimpson et al., PHYSOR 2014.</p>
   </div>
+  <aside class="notes">
+    <p>CROMA의 기본은 특성곡선법, MOC입니다. 중성자의 진행 방향을 따라 수송 방정식을 상미분 방정식으로 바꾸고, 각 구간에서 정확하게 적분합니다. 기하를 근사 없이 그대로 다룰 수 있습니다. 기존 MOC 코드와 같은 라이브러리로 비교하면, 864개 상태에서 k 차이가 13 pcm 이내입니다.</p>
+  </aside>
 </section>
 
 <section class="slide" data-title="2D/1D">
@@ -301,6 +313,9 @@
     </div>
     <p class="ref"><b>Reference</b>multigroup MCNP 1.14308 / 1.12806 / 1.07777, σ 6 pcm (NEA C5G7-3D). CROMA 0.3.2, same deck, only the axial solver changed.</p>
   </div>
+  <aside class="notes">
+    <p>3차원 MOC를 그대로 풀면 계산량이 매우 큽니다. CROMA는 평면마다 2차원 MOC, 축방향은 핀마다 1차원 수송으로 푸는 2D/1D 방식을 씁니다. 축방향을 확산이 아닌 수송으로 풀기 때문에, 반사체 근처에서도 정확도가 유지됩니다.</p>
+  </aside>
 </section>
 
 <section class="slide" data-title="Methods">
@@ -331,6 +346,9 @@
     <p class="so"><span><b>Accuracy</b>+36 / +38 / +21 pcm, within the MOC band</span> <span><b>Speed</b>2.5 s on one GPU; full 3-D MOC ≈ 3000 s</span></p>
     <p class="ref"><b>Reference</b>multigroup MCNP 1.14308 / 1.12806 / 1.07777 (σ 6 pcm). Others: published papers 2006–2026; F, F′ give no sign; B rebased from its own Monte Carlo; H, I unrodded only. CROMA 0.3.2: rays 0.03 cm, 8×4 angles, RTX 4090.</p>
   </div>
+  <aside class="notes">
+    <p>C5G7 3차원 벤치마크입니다. CROMA는 세 가지 배열에서 36, 38, 21 pcm입니다. 세계 여러 코드의 MOC 결과와 같은 정확도 범위입니다. 계산 시간은 GPU 한 장으로 2.5초입니다. 다른 코드들은 수백 개의 CPU 코어로 수 분에서 수십 분, 완전 3차원 MOC는 약 3000초가 걸립니다. 같은 정확도를 수 초에 얻는다는 것이 CROMA의 가장 큰 강점입니다.</p>
+  </aside>
 </section>
 
 <section class="slide" data-title="CMFD and GPU">
@@ -353,6 +371,9 @@
     </div>
     <p class="ref"><b>On the GPU</b>MOC sweep, resonance, 3-D CMFD, axial. On the host: cross sections, T/H, boron search, depletion. D̂ makes CMFD currents equal MOC's: converged, CMFD reproduces MOC exactly.</p>
   </div>
+  <aside class="notes">
+    <p>속도의 비결은 핀셀 CMFD와 GPU입니다. CMFD는 MOC의 전류를 그대로 재현하도록 보정되어, 수렴 후에는 MOC 해와 정확히 같습니다. 외부 반복은 약 250회에서 25회로 줄어듭니다. MOC 스윕, 공명 계산, 3차원 CMFD를 모두 GPU에서 수행합니다. i-SMR 295개 상태 계산이 CPU 코어 하나로는 1시간 51분, GPU로는 490배 빠릅니다.</p>
+  </aside>
 </section>
 
 <section class="slide" data-title="Speed vs published">
@@ -362,6 +383,9 @@
       <figcaption>Published times vs CROMA 0.3.2 on 1 and 2 RTX 4090s (best of 2 runs); APR1400 Subgroup, VERA ESSM; axial FDM</figcaption></figure>
     <p class="so"><span><b>Speed</b>200× a conventional lattice code; 16× published GPU MOC</span> <span><b>Throughput</b>4 decks on one RTX 4090: 2.3×</span></p>
   </div>
+  <aside class="notes">
+    <p>발표된 MOC 코드들과 계산 시간을 비교했습니다. 기존 격자 코드보다 200배, 발표된 GPU MOC 코드보다도 16배 빠릅니다. GPU 한 장에서 입력 네 개를 동시에 돌리면 처리량이 2.3배 더 늘어납니다.</p>
+  </aside>
 </section>
 
 <section class="slide" data-title="Scattering and coatings">
@@ -384,6 +408,9 @@
     </div>
     <p class="ref"><b>Reference</b>left: CROMA with P2, linear source and fine rays, one approximation removed at a time. Right: montex Monte Carlo, ENDF/B-VII.1, resonance-scattering kernel on, σ 5–11 pcm; rods: 26 B4C and Ag-In-Cd lattices, CROMA 0.3.2.</p>
   </div>
+  <aside class="notes">
+    <p>정확도를 위한 모델들입니다. 수송 보정 산란을 기본으로, P1, P2, 선형 선원을 선택할 수 있습니다. IFBA, WABA 같은 얇은 피복층은 별도 광선으로 정확히 다루고, B4C, AIC, 하프늄 제어봉은 등가 모델로 처리합니다. 몬테카를로와 비교해 그 정확도를 확인했습니다.</p>
+  </aside>
 </section>
 
 <section class="slide" data-title="Resonance and libraries">
@@ -420,6 +447,9 @@
     </div>
     <p class="ref"><b>Reference</b>all 47 groups, all for 2-D, 3-D, depletion, branches, T/H, GPU. montex 0.1.6 depletion of the same i-SMR 1/8 assembly on CROMA's chain, σ 7–12 pcm. ESSM: CROMA 0.3.2, flat P0.</p>
   </div>
+  <aside class="notes">
+    <p>공명 자체차폐 방법은 세 가지를 제공합니다. Subgroup, RSE-MS, 그리고 ESSM입니다. i-SMR 기준 오차가 Subgroup은 243 pcm, RSE-MS는 16 pcm, ESSM은 24 pcm입니다. ESSM은 GPU에서 Subgroup 대비 1.0에서 1.6배의 시간으로, 공개 라이브러리이며 저희가 권장하는 방법입니다.</p>
+  </aside>
 </section>
 
 <section class="slide" data-title="Three libraries: accuracy">
@@ -431,6 +461,9 @@
     </figure>
     <p class="ref"><b>Reference</b>montex 0.1.6 continuous-energy Monte Carlo, ENDF/B-VII.1, U-238 resonance-scattering kernel on, σ 1.4–9.2 pcm; burnt lattices as fixed compositions.</p>
   </div>
+  <aside class="notes">
+    <p>PWR 집합체 230개를 몬테카를로와 비교한 결과입니다. 제어봉 삽입 40개를 포함해, 대부분 100 pcm 범위 안에 있습니다.</p>
+  </aside>
 </section>
 
 <section class="slide" data-title="ESSM vs Subgroup">
@@ -445,6 +478,9 @@
     <p class="so"><span><b>Accuracy</b>ESSM lower RMS in all ten sets; i-SMR 24 pcm (Subgroup 243)</span> <span><b>Cost</b>ESSM 1.0–1.6× Subgroup on a GPU, 1.6× with T/H</span> <span><b>Access</b>ESSM library public</span></p>
     <p class="ref"><b>Reference</b>montex Monte Carlo, ENDF/B-VII.1, resonance-scattering kernel on, for every set: lattices σ 5–11 pcm; i-SMR depletion 600,000 histories × 200 active cycles, full · pc · none; APR1400 2-D core σ 3–5 pcm.</p>
   </div>
+  <aside class="notes">
+    <p>열 개의 시험 묶음 모두에서 ESSM의 오차가 더 작습니다. i-SMR의 경우 243 pcm에서 24 pcm으로 열 배 줄었습니다.</p>
+  </aside>
 </section>
 
 <section class="slide" data-title="Depletion">
@@ -469,6 +505,9 @@
     <p class="so"><span><b>Accuracy</b>≤ 0.8 pcm vs the 1444-nuclide chain; Gd at 1000 MWd/tU steps +27 pcm</span></p>
     <p class="ref"><b>Reference</b>≤ 0.8 pcm: CROMA with the full 1444-nuclide ENDF/B-VII.1 chain, 9 assembly depletions, 215 states. k at 4000: montex, same YGN3 Gd lattice in 100 MWd/tU steps (full · pc · none), σ 9–15 pcm; montex shares these integrators and keys.</p>
   </div>
+  <aside class="notes">
+    <p>연소 계산은 CRAM을 사용해 연소 사슬을 근사 없이 풉니다. 295개 핵종 사슬로 1444개 전체 사슬 대비 0.8 pcm 이내입니다. Gd 집합체에서는 연소 간격을 크게 잡아도 Gd 반응률을 따라가는 이차 근사로 오차를 27 pcm으로 줄였습니다.</p>
+  </aside>
 </section>
 
 <section class="slide" data-title="Kappa">
@@ -487,6 +526,9 @@
     </div>
     <p class="ref"><b>Reference</b>montex 0.1.8 (kappa scaled), full/pc, xenon eq, to 80 GWd/t (two lattices to 47.5 and 18). CROMA ESSM 1.0.0.v5, flat P0, Gd-threshold fix (branch). option.kappa: CROMA dfe97083d, after 0.3.2. k only.</p>
   </div>
+  <aside class="notes">
+    <p>핵분열당 에너지, kappa는 연소도 축을 정하는 값입니다. 참조 코드와 비교할 때는 같은 규칙을 써야 하므로, CROMA는 라이브러리 값, McCARD 방식, 스케일 방식을 옵션으로 모두 제공합니다.</p>
+  </aside>
 </section>
 
 <section class="slide" data-title="Libraries on VERA">
@@ -501,6 +543,9 @@
     <p class="so"><span><b>ESSM axial power</b>VERA P3 / P4 axial RMS 0.17 / 0.58 % (was 0.54 / 4.08 %); i-SMR B81 k −123 pcm, axial 2.8 % vs montex (was −290 pcm, 7.0 %)</span><span><b>P1 fix</b>full P1 scattering matrix in the axial MOC source, not its diagonal</span></p>
     <p class="ref"><b>Reference</b>2-D: montex, ENDF/B-VII.1, resonance-scattering kernel on, σ 5–9 pcm. 3-D P3/P4 and the P5 core: KENO-VI values of the VERA benchmark, σ < 1.5 pcm. P1 fix: CROMA integration head dfe97083d, after 0.3.2.</p>
   </div>
+  <aside class="notes">
+    <p>VERA 벤치마크입니다. 2차원 핀셀과 집합체에서 ESSM 오차가 83에서 35, 다시 15 pcm까지 줄었습니다. 3차원 축방향 출력 오차도 P1 산란 개선으로 크게 줄었습니다.</p>
+  </aside>
 </section>
 
 <section class="slide" data-title="VERA P5">
@@ -511,6 +556,9 @@
     <p class="so"><span><b>Accuracy</b>ESSM k RMS 15.2 pcm over 17 states; bank worths −1.4 … +0.7 %; ITC −6.7 vs −5.7 pcm/K</span><span><b>Subgroup</b>k −227 pcm, flat (part is its axial fdm); worths −2.3 … +4.7 %</span></p>
     <p class="ref"><b>Reference</b>KENO-VI, VERA spec Table P5-6 (σ 1.0–1.5 pcm). ESSM: CROMA 0.3.0, axial MOC. Subgroup: CROMA dev build 23c302e18, axial fdm. 17 of 32 states.</p>
   </div>
+  <aside class="notes">
+    <p>VERA P5, Watts Bar 기동 노심입니다. 3차원 전노심을 모든 핀 단위로 계산했습니다. 17개 상태의 k RMS가 15.2 pcm입니다. 제어봉 가치는 -1.4에서 +0.7 퍼센트, 등온온도계수도 참조값과 잘 맞습니다.</p>
+  </aside>
 </section>
 
 <section class="slide" data-title="Libraries on BEAVRS">
@@ -521,6 +569,9 @@
     <p class="so"><span><b>0.3.2 rerun</b>ESSM HZP ARO boron −1.4 ppm (Subgroup −12.3); rod walk −16.9 … +10.8 ppm; bank worth sum +1.9 % (Subgroup +3.2 %)</span></p>
     <p class="ref"><b>Reference</b>measured plant data, BEAVRS release 3.0.2 (MIT), cycle 1 hot zero power: critical boron in five rod states and seven bank worths.</p>
   </div>
+  <aside class="notes">
+    <p>BEAVRS는 실제 발전소 측정값과의 비교입니다. 영출력 임계 붕소 농도 오차가 -1.4 ppm, 제어봉 뱅크 가치 합의 오차가 1.9 퍼센트입니다.</p>
+  </aside>
 </section>
 
 <section class="slide" data-title="CROMA accuracy">
@@ -539,6 +590,9 @@
     <p class="so"><span><b>ESSM</b>APR1400 3-D k −175 pcm, assembly RMS 0.85 %, axial 0.33 % (Subgroup −443 pcm, 2.83 %); APR1400 2-D, 9 states: assembly RMS 0.58 % (Subgroup 2.68 %)</span></p>
     <p class="ref"><b>Reference</b>APR1400: McCARD, ENDF/B-VII.1, 500,000 histories × 500 active cycles, σ 4 pcm (benchmark book). BEAVRS: measured boron letdown, cycle 1 hot full power, 29 points. C5G7-3D: multigroup MCNP, 500 million histories.</p>
   </div>
+  <aside class="notes">
+    <p>APR1400 3차원 노심을 McCARD와 비교했습니다. ESSM으로 집합체 출력 RMS 0.85 퍼센트, 축방향 출력 0.33 퍼센트입니다. BEAVRS 붕소 강하 곡선도 측정값을 잘 따라갑니다.</p>
+  </aside>
 </section>
 
 <section class="slide" data-title="CROMA input">
@@ -560,6 +614,9 @@ core:
       </div>
     </div>
   </div>
+  <aside class="notes">
+    <p>이제 입력 편의성입니다. CROMA 입력은 YAML이고, 스키마가 함께 제공됩니다. VS Code에서 키워드 자동 완성, 설명 표시, 오타 표시가 바로 됩니다. 노심 모델은 한 번만 작성하고, 각 계산 사례에서 include로 불러옵니다. 한 항목만 바꿔 새 사례를 만들 수 있고, 실행 전에 입력만 검사할 수도 있습니다. SPHINCS와 MONTEX도 같은 방식을 지원합니다.</p>
+  </aside>
 </section>
 
 <section class="slide" data-title="HYBRID overview">
@@ -586,6 +643,9 @@ core:
     </div>
     <p class="so"><span><b>In short</b>CROMA computes the physics; HYBRID makes it readable by the core simulator</span></p>
   </div>
+  <aside class="notes">
+    <p>다음은 HYBRID입니다. HYBRID는 수송 계산을 하지 않습니다. CROMA가 계산한 수많은 연소, 분기 상태를 모아 SPHINCS가 읽는 테이블 하나로 만듭니다. CROMA뿐 아니라 MONTEX, DeCART, PRAGMA의 결과도 읽을 수 있습니다. 그리고 만든 테이블로 모든 상태를 다시 풀어 스스로 검증합니다.</p>
+  </aside>
 </section>
 
 <section class="slide" data-title="HYBRID pipeline">
@@ -608,6 +668,9 @@ core:
       <tr><td>History correction</td><td><code>hybrid --dhc …</code></td><td>adds DHC tables to the .hbd</td></tr>
       <tr><td>Check a table</td><td><code>hybrid_test a01.hbd</code></td><td>test</td></tr></table>
   </div>
+  <aside class="notes">
+    <p>HYBRID는 입력 파일이 필요 없습니다. CROMA 출력 파일 하나만 주면 형식을 자동으로 판별하고, 핵종 정리, SPH, 분기 함수 생성, 자체 검증까지 수행해 PASS 또는 FAIL을 알려 줍니다. 노달 2군 테이블, 반경 및 축방향 반사체, 이력 보정 테이블도 명령 하나로 만듭니다.</p>
+  </aside>
 </section>
 
 <section class="slide" data-title="SPH vs DF">
@@ -630,6 +693,9 @@ core:
     </div></div>
     <p class="ref"><b>Reference</b>the transport solution of each problem: CROMA for the i-SMR assembly; a direct whole-core transport code for C5G7 (Cho et al. 2021); MONTEX Monte Carlo, 10 M histories per cycle, σ ≈ 3 pcm, for the checkerboard.</p>
   </div>
+  <aside class="notes">
+    <p>핀 단위 균질화에는 SPH 방법을 씁니다. 불연속 인자와 달리 노심 해석기를 바꿀 필요가 없고, 각 핀의 반응률과 순 누설을 보존합니다. 상태당 16회 이내로 수렴합니다.</p>
+  </aside>
 </section>
 
 <section class="slide" data-title="Tableset">
@@ -659,6 +725,9 @@ core:
     <p class="so"><span><b>Accuracy</b>table reconstruction ≤ 2.8 pcm; depletion trajectory 24–38 pcm vs CROMA</span></p>
     <p class="ref"><b>Reference</b>the lattice code's own k at every tabulated state, re-solved by SPHINCS from the table; CROMA YGN3 16×16 lattices, 47 → 4 groups, 68 burnups to 65 GWd/MTU.</p>
   </div>
+  <aside class="notes">
+    <p>테이블은 핀마다 34개 핵종과 나머지 핵종으로 구성됩니다. 나머지 항을 두어 거시 단면적은 정확히 보존됩니다. 자체 검증 결과, 테이블 재현 오차는 2.8 pcm 이내이고, SPHINCS 연소 궤적은 CROMA 대비 24에서 38 pcm입니다.</p>
+  </aside>
 </section>
 
 <section class="slide" data-title="Reflector">
@@ -684,6 +753,9 @@ core:
     </div>
     <p class="ref"><b>Reference</b>CROMA 2-D, Subgroup, 47 groups, rods out, no xenon; CROMA also produced the cross sections (Lee et al., KNS 2026).</p>
   </div>
+  <aside class="notes">
+    <p>반사체에서는 확산 이론이 수송 전류를 정확히 재현하지 못합니다. HYBRID는 경계면 전류가 수송 해와 같아지도록 반사체 확산 계수를 보정합니다. 닫힌 해로 계산하기 때문에 추가 반복이 없습니다.</p>
+  </aside>
 </section>
 
 <section class="slide" data-title="Reflector APR1400 3-D">
@@ -697,6 +769,9 @@ core:
     </div>
     <p class="ref"><b>Reference</b>CROMA 3-D, V06 (hot full power, 1000 ppm), spacer grids smeared, k 1.00794; SPHINCS used 4-group pin tables from CROMA.</p>
   </div>
+  <aside class="notes">
+    <p>APR1400 3차원에서 집합체 최대 오차가 2.55에서 0.96 퍼센트로, k 오차는 25.9에서 0.2 pcm으로 줄었습니다.</p>
+  </aside>
 </section>
 
 <section class="slide" data-title="Reflector 3-D">
@@ -711,6 +786,9 @@ core:
     <p class="so"><span><b>Accuracy</b>APR1400 assembly max 2.55 → 0.96 %; i-SMR RMS 1.62 → 0.62 %</span> <span><b>Cost</b>closed form, no extra iteration</span></p>
     <p class="ref"><b>Reference</b>MONTEX 3-D Monte Carlo, σ 1–3 pcm; SPHINCS used 4-group pin HBD tables from MONTEX lattice runs.</p>
   </div>
+  <aside class="notes">
+    <p>i-SMR 3차원에서도 집합체 출력 RMS가 1.62에서 0.62 퍼센트로 줄었습니다. 주기 전체에 걸쳐 개선이 유지됩니다.</p>
+  </aside>
 </section>
 
 <section class="slide" data-title="hybrid.make">
@@ -735,6 +813,9 @@ core:
     <p class="so"><span><b>Speed</b>a DHC table set: CROMA 51 s + HYBRID 45 s</span> <span><b>Ease</b>one command, no HYBRID input</span></p>
     <p class="ref"><b>Measured</b> CROMA 0.3.2, one RTX 4090, 16 threads, 47 groups, Subgroup, rays 0.02 cm; the table is the CROMA total time on an idle machine. HYBRID adds about 5 s per table set, 45 s with DHC.</p>
   </div>
+  <aside class="notes">
+    <p>hybrid.make는 CROMA 입력 하나로 CROMA 계산과 HYBRID 처리를 한 번에 수행합니다. 이미 끝난 계산은 재사용합니다. i-SMR 집합체의 경우 분기 테이블은 CROMA 13.6초, 이력 보정까지 포함해도 CROMA 51초, HYBRID 45초면 끝납니다. 명령 하나로 테이블 세트가 완성됩니다.</p>
+  </aside>
 </section>
 
 <section class="slide" data-title="SPHINCS method">
@@ -747,6 +828,9 @@ core:
         <figcaption>2D/1D: 31.8 s vs 303 s for 3-D FDM</figcaption></figure>
     </div>
   </div>
+  <aside class="notes">
+    <p>이제 SPHINCS입니다. SPHINCS는 노심 전체의 모든 연료봉을 직접 계산하는 핀 단위 3차원 노심 해석 코드입니다. 2D/1D 방식으로 3차원 FDM 대비 열 배 가까이 빠릅니다.</p>
+  </aside>
 </section>
 
 <section class="slide" data-title="Lattice depletion vs CROMA">
@@ -758,6 +842,9 @@ core:
     </figure>
     <p class="ref"><b>Reference</b>CROMA 2-D MOC depletion of each lattice, 47 groups condensed to 4, rays 0.02 cm · 8 azimuthal · 3 polar, CMFD; 68 burnups to 65 GWd/MTU; 500 ppm, Tf 960.95 K, Tm 585.4 K, equilibrium xenon on both sides.</p>
   </div>
+  <aside class="notes">
+    <p>YGN3 격자 연소에서 SPHINCS는 CROMA 대비 38 pcm 이내입니다.</p>
+  </aside>
 </section>
 
 <section class="slide" data-title="APR1400 vs McCARD">
@@ -769,6 +856,9 @@ core:
     </figure>
     <p class="ref"><b>Reference</b>McCARD, ENDF/B-VII.1, 500,000 histories × 500 active cycles, σ 4 pcm (benchmark book). SPHINCS HBD tables from MONTEX 2-D lattice runs, 4 groups with SPH.</p>
   </div>
+  <aside class="notes">
+    <p>APR1400 3차원 노심, 9개 상태를 McCARD와 비교했습니다. k는 9개 중 8개 상태에서 49 pcm 이내, 집합체 출력 RMS는 0.6에서 1.5 퍼센트입니다.</p>
+  </aside>
 </section>
 
 <section class="slide" data-title="i-SMR vs Monte Carlo">
@@ -786,6 +876,9 @@ core:
     <p class="so"><span><b>Accuracy</b>APR1400 assembly RMS 0.6–1.5 %; i-SMR k &lt; 100 pcm, assembly RMS &lt; 1 %</span></p>
     <p class="ref"><b>Reference</b>MONTEX 3-D Monte Carlo, 160 M particles per cycle, 25 inactive + 50 active cycles, σ 1–2 pcm; Tf 900 K, Tm 595 K fixed, no T/H, to 20 GWd/MTU. SPHINCS HBD tables from MONTEX lattice runs (σ 4–5 pcm).</p>
   </div>
+  <aside class="notes">
+    <p>i-SMR 3차원 연소를 몬테카를로와 비교했습니다. k 오차는 대부분의 연소도에서 100 pcm 이내, 집합체 출력 RMS는 1 퍼센트 이내, 반경 첨두계수는 1 퍼센트 이내로 맞습니다.</p>
+  </aside>
 </section>
 
 <section class="slide" data-title="Pin and nodal">
@@ -798,6 +891,9 @@ core:
       <figcaption>Same tables, both modes (Lee et al.)</figcaption></figure>
     <p class="ref"><b>Reference</b>2-D cores: CROMA 2-D at BOC, hot full power, rods out, equilibrium xenon (APR1400, OPR1000 500 ppm; i-SMR 0 ppm). i-SMR 3-D: MONTEX Monte Carlo, σ 1–3 pcm, with HBD tables from MONTEX lattice runs.</p>
   </div>
+  <aside class="notes">
+    <p>SPHINCS는 핀 단위 계산과 노달 계산을 하나의 코드에서 지원합니다. 같은 HYBRID 테이블을 쓰고, 입력에서 한 줄만 바꾸면 두 방식을 오갈 수 있습니다.</p>
+  </aside>
 </section>
 
 <section class="slide" data-title="Nodal vs pin rodded">
@@ -812,6 +908,9 @@ core:
     <p class="so"><span><b>Accuracy</b>i-SMR 3-D rods in: pin max &lt; 4 % (nodal 11–13 %)</span></p>
     <p class="ref"><b>Reference</b>MONTEX 3-D Monte Carlo, σ 1–3 pcm, critical rod position searched in MONTEX; both SPHINCS modes with tables from CROMA (MOC XS) or MONTEX (MC XS).</p>
   </div>
+  <aside class="notes">
+    <p>제어봉이 들어간 노심에서 차이가 분명합니다. 핀 출력 최대 오차가 노달은 11에서 13 퍼센트, 핀 단위는 4 퍼센트 이내입니다. 제어봉 운전이 많은 무붕산 SMR에서 핀 단위 계산이 필요한 이유입니다.</p>
+  </aside>
 </section>
 
 <section class="slide" data-title="DHC method">
@@ -829,6 +928,9 @@ core:
       
     </div>
   </div>
+  <aside class="notes">
+    <p>여기서부터는 기능성입니다. 기존 테이블은 기준 운전 이력을 가정합니다. 실제 노심에서는 감속재 온도, 연료 온도, 출력, 제어봉 이력이 기준과 다릅니다. DHC는 이 이력 차이를 단면적에 반영합니다.</p>
+  </aside>
 </section>
 
 <section class="slide" data-title="DHC histories">
@@ -845,6 +947,9 @@ core:
     <p class="so"><span><b>Accuracy</b>rodded histories k RMS 913–1423 → 25–69 pcm; 2-D core, rods in: assembly power RMS 1.22 → 0.30 %</span></p>
     <p class="ref"><b>Reference</b>CROMA 2-D MOC depletion along each history (lattice) and of the 2-D i-SMR core, Subgroup, 47 groups, to 60 GWd/tHM; SPHINCS 8 groups. Same library and chain: checks the two-step chain, not absolute accuracy.</p>
   </div>
+  <aside class="notes">
+    <p>제어봉이 삽입된 이력에서 k 오차가 913에서 1423 pcm 수준이던 것이 25에서 69 pcm으로 줄었습니다. 제어봉이 들어간 2차원 노심에서도 집합체 출력 RMS가 1.22에서 0.30 퍼센트로 줄었습니다.</p>
+  </aside>
 </section>
 
 <section class="slide" data-title="ISC method">
@@ -863,6 +968,9 @@ core:
       </div>
     </div>
   </div>
+  <aside class="notes">
+    <p>ISC는 같은 연소도라도 이력에 따라 달라지는 스펙트럼을 보정합니다. 노드마다 네 개의 지표 핵종, Xe, Sm, Pu-239, U-235를 보고 단면적을 보정합니다.</p>
+  </aside>
 </section>
 
 <section class="slide" data-title="ISC">
@@ -872,6 +980,9 @@ core:
       <figcaption>Histories outside the fit; bars read from the source</figcaption></figure>
     <p class="ref"><b>Reference</b>2-D MOC lattice depletion along each history (0–72 MWd/kgHM, 47 groups). Corrected side: 2-group nodal with ISC, the method of SPHINCS's ISC.</p>
   </div>
+  <aside class="notes">
+    <p>보정에 쓰지 않은 다양한 이력에서도 오차가 크게 줄어듭니다.</p>
+  </aside>
 </section>
 
 <section class="slide" data-title="ISC rods">
@@ -885,6 +996,9 @@ core:
     <p class="so"><span><b>Accuracy</b>rods out 722 → 127 pcm; rods in 360 → 102 pcm; load follow 962 → 180 pcm</span></p>
     <p class="ref"><b>Reference</b>2-D MOC lattice depletion along each history (47 groups). Corrected side: 2-group nodal with ISC, the method of SPHINCS's ISC.</p>
   </div>
+  <aside class="notes">
+    <p>30 GWd/t에서 제어봉을 뺄 때 722에서 127 pcm, 제어봉을 넣을 때 360에서 102 pcm, i-SMR 부하 추종에서는 962에서 180 pcm으로 줄었습니다. 유연 운전 해석에 꼭 필요한 기능입니다.</p>
+  </aside>
 </section>
 
 <section class="slide" data-title="SPHINCS speed">
@@ -901,6 +1015,9 @@ core:
     </div>
     <p class="so"><span><b>Speed</b>i-SMR 3-D core in 4 s, a cycle in 56 s</span></p>
   </div>
+  <aside class="notes">
+    <p>다시 성능입니다. 핀 단위 계산임에도 i-SMR 3차원 노심 한 번은 4초, 열수력 궤환을 포함한 한 주기 연소는 56초입니다. 화면은 실시간 실행입니다.</p>
+  </aside>
 </section>
 
 <section class="slide" data-title="Nodal speed">
@@ -918,6 +1035,9 @@ core:
     <p class="so"><span><b>Speed</b>nodal 4.9 s vs pin-by-pin 93.8 s (19×); memory 0.24 vs 5.9 GB</span><span><b>Rods</b>critical R4 within 14 % of pin-by-pin</span></p>
     <p class="ref"><b>Measured</b>SPHINCS 0.9.8, 16 threads, Threadripper PRO 7985WX: 25 steps to 22 GWd/tHM, R4 search at every step, T/H on. Tables from the practice CROMA runs (pin 4 groups, nodal 2 groups + ADF); nodal axial reflectors from PRAGMA.</p>
   </div>
+  <aside class="notes">
+    <p>노달 계산으로 바꾸면 같은 주기를 4.9초에 끝냅니다. 핀 단위 대비 19배 빠르고, 메모리는 0.24 GB입니다. 설계 초기 탐색은 노달로, 상세 확인은 핀 단위로 나눠 쓸 수 있습니다.</p>
+  </aside>
 </section>
 
 <section class="slide" data-title="SPHINCS ease">
@@ -957,6 +1077,9 @@ core:
     </div>
     <p class="ref"><b>Runs</b>left: i-SMR cycle 1, practice B5 on the production tables, SPHINCS 0.9.8. Right: YGN3 cycle 1 rod-worth deck; A1 … S1 name single rods in ID_MAP.</p>
   </div>
+  <aside class="notes">
+    <p>입력도 간단합니다. 부하 추종은 출력 변화를 표로 주면, 매 단계 제어봉 탐색과 과도 제논을 자동으로 계산합니다. 고착봉 계산은 1/4 노심 입력에서 한 줄로 전노심으로 펼친 뒤, 대상 제어봉을 하나씩 빼며 계산합니다.</p>
+  </aside>
 </section>
 
 <section class="slide" data-title="SPHINCS design">
@@ -973,6 +1096,9 @@ core:
         <div class="fcell"><div class="fimg"><img src="assets/functions/sphincs_fn_coupling.png" alt=""></div><div class="ft">Coupling · preCICE</div><div class="fd">system, CFD and fuel performance codes</div></div>
     </div>
   </div>
+  <aside class="notes">
+    <p>설계 계산은 카드 하나씩으로 수행합니다. 붕소, 제어봉, 출력, ASI 탐색, 온도계수, 제어봉 가치, 주기말까지의 연소, 여러 주기 연속 계산, 부하 추종, 제어봉 이탈 같은 과도 계산, 그리고 외부 코드와의 연계까지 지원합니다. YGN3 12개 주기를 연결해 계산하는 데 1162초면 충분합니다.</p>
+  </aside>
 </section>
 
 <section class="slide" data-title="Built for users">
@@ -1000,6 +1126,9 @@ core:
       </div>
     </div>
   </div>
+  <aside class="notes">
+    <p>코드의 출력도 사용자 중심으로 만들었습니다. CROMA는 계산 전에 입력 오류를 한 번에 모두 알려 줍니다. SPHINCS는 단계마다 한 줄 요약을 출력하고, HYBRID는 자체 검증 결과를 PASS 또는 FAIL로 보여 줍니다.</p>
+  </aside>
 </section>
 
 <section class="slide" data-title="Support">
@@ -1074,6 +1203,9 @@ the smallest deck you may share</span></div>
     </div>
     <p class="ref"><b>Request</b> the same way: what the code should do, and why. A question (“how do I …?”) belongs in Discussions → Q&amp;A, where the answer stays for the next user.</p>
   </div>
+  <aside class="notes">
+    <p>교육 후 사용하시면서 문제가 생기면 rpl-support 저장소에 이슈로 남겨 주십시오. 먼저 기존 이슈를 검색하고, 코드, 버전, 명령, 출력의 마지막 부분을 함께 적어 주시면 빠르게 대응하겠습니다. 공개 저장소이므로 설계 자료는 첨부하지 마십시오.</p>
+  </aside>
 </section>
 
 <section class="slide" data-title="Summary">
@@ -1098,6 +1230,9 @@ the smallest deck you may share</span></div>
       </div>
     </div>
   </div>
+  <aside class="notes">
+    <p>정리하겠습니다. CROMA는 VERA P5에서 15 pcm, 기존 코드보다 200배 빠르고, YAML과 스키마로 입력이 쉽습니다. HYBRID는 입력 없이 테이블을 만들고 스스로 검증합니다. SPHINCS는 모든 핀을 계산하면서 APR1400 3차원에서 49 pcm 이내, 한 주기를 56초에 계산하고, 설계에 필요한 계산을 모두 지원합니다. 참가자 여러분께 6개월 라이선스를 드립니다. 직접 써 보시고 의견을 주십시오.</p>
+  </aside>
 </section>
 
 <section class="slide" data-title="This afternoon">
@@ -1105,9 +1240,9 @@ the smallest deck you may share</span></div>
   <div class="body">
     <div class="row" style="flex:1;gap:36px">
       <div class="col" style="flex:1.1"><h3 class="sub">This afternoon</h3><table class="t cmp"><tr><th>Time</th><th>Session</th><th>What you do</th></tr>
-          <tr><td>13:30 – 14:30</td><td>CROMA</td><td>the input you just saw; lattice depletion and branches; a 2-D core</td></tr>
-          <tr class="pick"><td>15:00 – 17:00</td><td>CROMA → HYBRID → SPHINCS</td><td>a boron-free SMR core, from lattice to 3-D</td></tr>
-          <tr><td>17:00 – 18:00</td><td>Use cases</td><td>Hanyang University: CROMA and SPHINCS in practice</td></tr></table>
+          <tr><td>13:30 – 15:30</td><td>Best practice</td><td>Hanyang University: CROMA and SPHINCS in practice</td></tr>
+          <tr><td>16:30 – 17:00</td><td>CROMA hands-on</td><td>the input you just saw; cross sections; a 2-D core</td></tr>
+          <tr class="pick"><td>17:00 – 18:00</td><td>CROMA → HYBRID → SPHINCS</td><td>a boron-free SMR core, from lattice to 3-D</td></tr></table>
         <p class="mt" style="font-size:22px;color:var(--ink)">Judge <b class="navy">accuracy, speed, ease of use and features</b> with your own hands.</p></div>
       <div class="col dlsm" style="flex:1;gap:22px"><h3 class="sub" style="margin-bottom:0">Next</h3><div class="grp"><div class="gh"><b>CROMA</b><span>in progress</span></div><div class="dl">
         <div class="k">ESSM at Subgroup speed</div><div class="v">3-D with T/H: today 1.6× Subgroup time on a GPU; target about 1.1–1.3×</div>
@@ -1119,6 +1254,9 @@ the smallest deck you may share</span></div>
         <div class="k">Practice feedback</div><div class="v">what you find in the 6-month license goes into the next release</div></div></div></div>
     </div>
   </div>
+  <aside class="notes">
+    <p>오후에는 한양대학교에서 CROMA와 SPHINCS의 실제 활용 사례를 소개하고, 이어서 직접 실습합니다. CROMA 입력과 군정수 생산, 2차원 노심 계산, 그리고 CROMA, HYBRID, SPHINCS로 무붕산 SMR 노심을 격자부터 3차원까지 계산해 보겠습니다. 정확도, 속도, 사용 편의성과 기능을 직접 판단해 주십시오. 감사합니다.</p>
+  </aside>
 </section>
 
 </div>
