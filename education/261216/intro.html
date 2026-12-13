@@ -203,20 +203,6 @@
   .ty-c.on { background: var(--navy); border-top-color: var(--accent); }
   .ty-c.on b { color: #fff; font-size: 48px; } .ty-c.on span { color: #C9D3E0; font-size: 23px; }
   .ty-msg { margin-top: auto; font-size: 30px; color: var(--ink); border-left: 5px solid var(--accent); padding-left: 20px; }
-  .why2 { display: grid; grid-template-columns: 0.8fr 2fr; gap: 50px; flex: 1; align-items: center; }
-  .why-no { border: 2px dashed var(--hair); padding: 34px 30px; }
-  .why-no p { font-size: 34px; color: var(--muted); text-decoration: line-through; text-decoration-color: var(--accent); line-height: 1.3; }
-  .why-no .ty-k { color: var(--muted); }
-  .wy { display: flex; gap: 24px; align-items: flex-start; margin-bottom: 30px; }
-  .wn { flex: none; width: 58px; height: 58px; border-radius: 50%; background: var(--navy); color: #fff; font-size: 28px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
-  .wy b { font-size: 40px; color: var(--navy); } .wy p { font-size: 25px; color: var(--body); margin-top: 2px; }
-  .yrs { display: flex; align-items: stretch; margin-top: 10px; }
-  .yr { flex: 1; border: 1px solid var(--hair); padding: 24px 26px; }
-  .yr .y { font-size: 44px; font-weight: 800; color: var(--muted); line-height: 1; }
-  .yr .t { font-size: 27px; font-weight: 700; color: var(--ink); margin-top: 14px; }
-  .yr .d { font-size: 21px; color: var(--muted); margin-top: 6px; line-height: 1.35; }
-  .yr.on { border: 2px solid var(--accent); } .yr.on .y { color: var(--accent); }
-  .yarr { width: 60px; flex: none; display: flex; align-items: center; justify-content: center; color: var(--navy); font-size: 34px; }
   .cyc { display: flex; align-items: center; justify-content: center; gap: 30px; flex: 1; }
   .cyc > div:not(.ca) { width: 290px; height: 140px; border-radius: 70px; background: var(--faint); border: 2px solid var(--navy); display: flex; flex-direction: column; align-items: center; justify-content: center; }
   .cyc b { font-size: 34px; color: var(--navy); } .cyc span { font-size: 20px; color: var(--muted); }
@@ -292,8 +278,6 @@
   .agl .tt { word-break: keep-all; font-size: 20px; color: var(--ink); line-height: 1.3; }
   .agl .sp { font-size: 17px; color: var(--muted); }
   .agl .ar.br .tt { color: var(--muted); font-size: 17px; }
-  .why-no p { white-space: nowrap; font-size: 32px; }
-  .why-yes .wy { margin-bottom: 56px; }
 .mock{display:block;height:100%;aspect-ratio:16/9;margin:0 auto;border:0;pointer-events:none}
   .cv.end .cv-text { top: 260px; }
   .cv.end .cv-art { top: 120px; }
@@ -325,52 +309,10 @@
     <p>먼저 감사의 말씀을 드립니다. 이번 교육은 한전원자력연료에서 큰 후원을 해 주셨고, 한수원 중앙연구원에서도 후원해 주셨습니다.</p>
     <p>또한 한국원자력연구원을 비롯한 여러 원자력 기관에서 참여해 주셨습니다. 바쁘신 가운데 주한규 교수님께서도 참석해 주셨습니다. 감사드립니다.</p>
     <p>본 교육에 앞서 약 10분간, 이 교육의 취지와 노심설계 코드에 대한 제 생각을 말씀드리겠습니다.</p>
-  </aside>
-</section>
-
-<section class="slide" data-title="New reactor, new code">
-  <div class="hdr"><h2>New reactor, new core, new code</h2><span class="sec">The industry</span></div>
-  <div class="body">
-    <div class="yrs">
-      <div class="yr"><div class="y">Then</div><div class="t">Imported codes</div><div class="d">core design with foreign code systems</div></div>
-      <div class="yarr">→</div>
-      <div class="yr"><div class="y">2008–13</div><div class="t">Own code system</div><div class="d">Korean PWR core design codes, licensed</div></div>
-      <div class="yarr">→</div>
-      <div class="yr"><div class="y">2015</div><div class="t">Exported</div><div class="d">with the APR1400 to Barakah, UAE</div></div>
-      <div class="yarr">→</div>
-      <div class="yr on"><div class="y">Next</div><div class="t">New reactors</div><div class="d">new cores need new codes</div></div>
-    </div>
-    <div class="fgrid c4" style="grid-template-columns:repeat(4,1fr)">
-      <div class="fcell"><div class="fimg"><img src="../../kaist/assets/ismr_plant.png" alt=""></div><div class="ft">Light-water SMR</div><div class="fd">boron-free, load-following</div></div>
-      <div class="fcell"><div class="fimg"><img src="../../kaist/assets/gif4/sfr.png" alt=""></div><div class="ft">Sodium fast reactor</div><div class="fd">hexagonal, fast spectrum</div></div>
-      <div class="fcell"><div class="fimg"><img src="../../kaist/assets/gif4/msr.png" alt=""></div><div class="ft">Molten salt reactor</div><div class="fd">flowing fuel</div></div>
-      <div class="fcell"><div class="fimg"><img src="../../kaist/assets/gif4/vhtr.png" alt=""></div><div class="ft">Very-high-temperature reactor</div><div class="fd">helium, hydrogen production</div></div>
-    </div>
-    <div class="src">Reactor schematics: Generation IV International Forum (gen-4.org)</div>
-  </div>
-  <aside class="notes">
     <p>노물리 계산은 원자력 기술의 출발점이며, 설계, 인허가, 운전 모든 단계에서 필요합니다.</p>
     <p>우리나라는 초기에 노심설계 코드를 도입해서 사용했습니다. 2008년부터 자체 코드 체계를 개발해 인허가를 받았고, 2015년에는 APR1400과 함께 UAE 바라카에 수출했습니다.</p>
     <p>최근에는 SMR, 소듐냉각고속로, 용융염원자로, 초고온가스로처럼 노심 구성이 서로 다른 원자로가 개발되고 있습니다.</p>
     <p>신형 원자로에는 운전 데이터가 없습니다. 검증된 노심해석 코드가 핵심 설계 도구가 됩니다. 새로운 원자로는 새로운 노심을, 새로운 노심은 새로운 코드를 요구합니다. 노물리 소프트웨어 역량이 그만큼 중요한 시점입니다.</p>
-  </aside>
-</section>
-
-<section class="slide" data-title="Why this course">
-  <div class="hdr"><h2>Why this course</h2><span class="sec">Why this course</span></div>
-  <div class="body">
-    <div class="why2">
-      <div class="why-no">
-        <div class="ty-k">Not the goal</div>
-        <p>Advertise one code</p>
-      </div>
-      <div class="why-yes">
-        <div class="wy"><span class="wn">1</span><div><b>Grow the code system together</b></div></div>
-        <div class="wy"><span class="wn">2</span><div><b>A yearly festival for reactor physics</b></div></div>
-      </div>
-    </div>
-  </div>
-  <aside class="notes">
     <p>이 교육은 특정 코드의 우수성을 알리기 위한 자리가 아닙니다.</p>
     <p>국내 노물리 발전에는 코드 체계라는 소프트웨어 역량이 중요합니다. 이 역량을 한 기관이 아니라 산학연 협력으로 발전시키고, 설계, 검증, 연구, 교육 등 다양한 목적으로 활용될 수 있는 기회를 만드는 것이 첫 번째 목표입니다.</p>
     <p>두 번째 목표는 원자로 물리 분야에 매년 열리는 교류의 장을 만드는 것입니다.</p>
