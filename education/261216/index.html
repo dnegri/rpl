@@ -66,9 +66,6 @@
   table.t.cmp.big td, table.t.cmp.big th { font-size: 20px; padding: 11px 12px; }
   table.t.cmp.tight2 td, table.t.cmp.tight2 th { font-size: 17.5px; padding: 4px 9px; }
   .grp { border-top: 3px solid var(--navy); padding-top: 8px; }
-  .grp .gh { display: flex; align-items: baseline; gap: 12px; margin-bottom: 8px; }
-  .grp .gh b { font-size: 23px; color: var(--navy); }
-  .grp .gh span { font-size: 18px; color: var(--muted); }
   .dl { display: grid; grid-template-columns: max-content 1fr; column-gap: 22px; row-gap: 11px; align-items: baseline; }
   .dl .k { font-size: 20px; font-weight: 700; color: var(--ink); white-space: nowrap; }
   .dl .v { font-size: 18.5px; color: var(--muted); line-height: 1.3; }
@@ -143,8 +140,6 @@
   .chips .chip { font-size: 26px; }
   .one { font-size: 22px; }
   .eqbox2 .l { font-size: 22px; }
-  .grp .gh b { font-size: 26px; }
-  .grp .gh span { font-size: 22px; }
   .dl .k { font-size: 24px; }
   .dl .v { font-size: 23px; }
   .fcell .ft { font-size: 23px; }
@@ -1311,32 +1306,6 @@ the smallest deck you may share</span></div>
     <p>저는 이것이 지금 가장 활발하게 살아 있는 코드 체계라고 생각합니다. 지금도 연구와 개발, 활용이 함께 움직이고 있습니다. 앞으로도 최소 25년 이상은 활발히 연구되고, 개발되고, 활용될 것입니다.</p>
     <p>코드는 쓰는 사람이 있어야 살아 있습니다. 여러분이 쓰시면서 찾아 주신 것이 다음 버전이 됩니다.</p>
     <p>그래서 참가자 여러분께 6개월 라이선스를 드립니다. 직접 써 보시고 의견을 주십시오. 첫 기회가 바로 오늘 오후입니다.</p>
-  </aside>
-</section>
-
-<section class="slide" data-title="This afternoon">
-  <div class="hdr"><h2>This afternoon, and next</h2><span class="sec">Summary</span></div>
-  <div class="body">
-    <div class="row" style="flex:1;gap:36px">
-      <div class="col" style="flex:1.1"><h3 class="sub">This afternoon</h3><table class="t cmp"><tr><th>Time</th><th>Session</th><th>What you do</th></tr>
-          <tr><td>13:30 – 15:30</td><td>Best practice</td><td>Hanyang University: CROMA and SPHINCS in practice</td></tr>
-          <tr><td>16:30 – 17:00</td><td>CROMA hands-on</td><td>the input you just saw; cross sections; a 2-D core</td></tr>
-          <tr class="pick"><td>17:00 – 18:00</td><td>CROMA → HYBRID → SPHINCS</td><td>a boron-free SMR core, from lattice to 3-D</td></tr></table>
-        <p class="mt" style="font-size:22px;color:var(--ink)">Judge <b class="navy">accuracy, speed, ease of use and features</b> with your own hands.</p></div>
-      <div class="col dlsm" style="flex:1;gap:22px"><h3 class="sub" style="margin-bottom:0">Next</h3><div class="grp"><div class="gh"><b>CROMA</b><span>in progress</span></div><div class="dl">
-        <div class="k">ESSM at Subgroup speed</div><div class="v">3-D with T/H: today 1.6× Subgroup time on a GPU; target about 1.1–1.3×</div>
-        <div class="k">RSE-MS release</div><div class="v">within 2× Subgroup time, GPU and MPI, Windows; accuracy no worse</div>
-        <div class="k">40–45 groups</div><div class="v">fewer groups from the 47-group library, accuracy kept</div></div></div>
-        <div class="grp"><div class="gh"><b>HYBRID · SPHINCS</b><span>in progress</span></div><div class="dl">
-        <div class="k">ISC</div><div class="v">from the research branch into the release</div>
-        <div class="k">DHC with boron</div><div class="v">boron history axis for PWR assemblies, tested</div>
-        <div class="k">Practice feedback</div><div class="v">what you find in the 6-month license goes into the next release</div></div></div></div>
-    </div>
-  </div>
-  <aside class="notes">
-    <p>오후에는 먼저 한양대학교에서 CROMA와 SPHINCS를 실제로 활용한 사례를 소개합니다. 이어서 직접 실습합니다. CROMA 입력과 군정수 생산, 2차원 노심 계산을 해 보고, 그다음에는 CROMA, HYBRID, SPHINCS로 무붕산 SMR 노심을 격자부터 3차원까지 계산합니다.</p>
-    <p>정확도, 속도, 사용 편의성과 기능을 직접 판단해 주십시오.</p>
-    <p>저희도 개발을 계속합니다. ESSM의 계산 시간을 Subgroup 수준으로 줄이고, ISC를 정식 배포판에 넣는 작업을 하고 있습니다. 써 보시고 주시는 의견은 다음 버전에 반영하겠습니다.</p>
   </aside>
 </section>
 
