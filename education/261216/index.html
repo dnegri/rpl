@@ -240,7 +240,7 @@
       <div class="col"><figure class="fr" style="height:300px"><div class="frame"><img src="assets/hybrid/hybrid_states_to_table.png" alt=""></div><figcaption>HYBRID: no input file, self-test built in</figcaption></figure>
         <ol class="map"><li>Modules</li><li>SPH</li><li>Tables and self-test</li><li>Reflector</li><li>hybrid.make</li></ol></div>
       <div class="col"><figure class="fr" style="height:300px"><div class="frame"><img src="assets/sphincs/kaist_p4_wholecore_pin_power.png" alt=""></div><figcaption>SPHINCS: APR1400 3-D within 49 pcm</figcaption></figure>
-        <ol class="map"><li>Pin-by-pin 3-D</li><li>Accuracy</li><li>Pin and nodal</li><li>DHC</li><li>ISC</li><li>Speed</li><li>Design and input</li></ol></div>
+        <ol class="map"><li>Pin-by-pin 3-D</li><li>Accuracy</li><li>Pin and nodal</li><li>Speed</li><li>DHC</li><li>ISC</li><li>Design and input</li></ol></div>
     </div>
   </div>
   <aside class="notes">
@@ -560,8 +560,8 @@
   </div>
   <aside class="notes">
     <p>집합체에서 잘 맞아도 노심에서 맞는다는 보장은 없습니다. 그래서 핀셀에서 집합체, 3차원 노심으로 단계를 올려 가며 확인합니다.</p>
-    <p>VERA 벤치마크입니다. 2차원 핀셀과 집합체에서 ESSM 오차가 83에서 35, 다시 15 pcm까지 줄었습니다. 3차원 축방향 출력 오차도 P1 산란 개선으로 크게 줄었습니다.</p>
-    <p>작은 문제에서 확인한 정확도가 전노심에서도 유지되는지, 이어서 보겠습니다.</p>
+    <p>VERA 벤치마크입니다. ESSM의 k 오차 RMS는 2차원 격자에서 83, 3차원 P3와 P4에서 35, 3차원 노심 P5에서 15 pcm입니다. 같은 문제에서 Subgroup은 281, 140, 228 pcm입니다. 3차원 축방향 출력 오차도 P1 산란 개선으로 크게 줄었습니다.</p>
+    <p>작은 문제에서 확인한 정확도가 전노심에서도 유지됩니다. 그 전노심 문제가 P5입니다.</p>
   </aside>
 </section>
 
@@ -777,7 +777,7 @@ core:
   <aside class="notes">
     <p>연료와 반사체의 경계에서는 중성자속이 급하게 변합니다. 여기서 생긴 오차는 노심 외곽에 그치지 않고 전체 출력 분포에 영향을 줍니다.</p>
     <p>반사체에서는 확산 이론이 수송 전류를 정확히 재현하지 못합니다. HYBRID는 경계면 전류가 수송 해와 같아지도록 반사체 확산 계수를 보정합니다. 닫힌 해로 계산하기 때문에 추가 반복이 없습니다.</p>
-    <p>연료 테이블과 SPHINCS는 바꾸지 않아도 됩니다. 이 보정이 3차원 노심에서 어떤 효과를 내는지 보겠습니다.</p>
+    <p>연료 테이블과 SPHINCS는 바꾸지 않아도 됩니다. 그 효과를 3차원 노심 두 개에서 확인했습니다.</p>
   </aside>
 </section>
 
@@ -814,7 +814,7 @@ core:
   <aside class="notes">
     <p>i-SMR은 노심이 작아 중성자 누설이 많고, 그만큼 반사체 처리가 중요합니다.</p>
     <p>i-SMR 3차원에서도 집합체 출력 RMS가 1.62에서 0.62 퍼센트로 줄었습니다. 주기 전체에 걸쳐 개선이 유지됩니다.</p>
-    <p>추가 반복 계산 없이 얻은 개선입니다. 그러면 지금까지 본 기능을 사용자가 어떻게 실행하는지 보겠습니다.</p>
+    <p>추가 반복 계산 없이 얻은 개선입니다. 남은 것은 이 기능들을 사용자가 얼마나 쉽게 실행하느냐입니다.</p>
   </aside>
 </section>
 
@@ -924,12 +924,12 @@ core:
       <tr><td>Nodal · <code>MESH = NODE</code></td><td>assembly nodes, 2 groups, SENM</td><td>assembly ADF</td><td>reconstructed from form functions</td><td>HYBRID nodal</td></tr>
       <tr class="pick"><td>Pin-by-pin · <code>MESH = PIN</code> ✓</td><td>every pin, 4–8 groups, FDM</td><td>pin SPH</td><td>solved directly</td><td>HYBRID pin-wise</td></tr></table>
     <figure class="fr mt" style="flex:1"><div class="frame"><img src="assets/methods/nodal_vs_pin.png" alt=""></div>
-      <figcaption>Same tables, both modes (Lee et al.)</figcaption></figure>
+      <figcaption>Pin and assembly power errors, both modes (Lee et al.)</figcaption></figure>
     <p class="ref"><b>Reference</b>2-D cores: CROMA 2-D at BOC, hot full power, rods out, equilibrium xenon (APR1400, OPR1000 500 ppm; i-SMR 0 ppm). i-SMR 3-D: MONTEX Monte Carlo, σ 1–3 pcm, with HBD tables from MONTEX lattice runs.</p>
   </div>
   <aside class="notes">
     <p>초기 탐색에서는 속도가, 최종 확인에서는 상세한 결과가 중요합니다. 목적에 따라 계산 방식을 고를 수 있어야 합니다.</p>
-    <p>SPHINCS는 핀 단위 계산과 노달 계산을 하나의 코드에서 지원합니다. 같은 HYBRID 테이블을 쓰고, 입력에서 한 줄만 바꾸면 두 방식을 오갈 수 있습니다.</p>
+    <p>SPHINCS는 핀 단위 계산과 노달 계산을 하나의 코드에서 지원합니다. HYBRID가 두 방식의 테이블을 모두 만들어 주므로, 입력에서 격자 방식과 테이블만 바꾸면 두 방식을 오갈 수 있습니다.</p>
     <p>두 방식을 같은 노심에서 비교할 수 있으니, 노달을 어디까지 써도 되는지 사용자가 직접 판단할 수 있습니다. 차이가 크게 나는 경우를 보겠습니다.</p>
   </aside>
 </section>
@@ -949,12 +949,54 @@ core:
   <aside class="notes">
     <p>제어봉이 들어가면 그 주변에서 출력이 급하게 변합니다. 핀 출력을 재구성하는 노달 방식에는 어려운 조건입니다.</p>
     <p>제어봉이 들어간 노심에서 차이가 분명합니다. 핀 출력 최대 오차가 노달은 11에서 13 퍼센트, 핀 단위는 4 퍼센트 이내입니다. 제어봉 운전이 많은 무붕산 SMR에서 핀 단위 계산이 필요한 이유입니다.</p>
-    <p>첨두 출력의 오차가 줄면 설계 여유를 더 정확히 평가할 수 있습니다. 그런데 제어봉은 지금의 출력 분포만 바꾸는 것이 아닙니다. 오래 삽입되어 있으면 연료의 연소 이력까지 바꿉니다.</p>
+    <p>첨두 출력의 오차가 줄면 설계 여유를 더 정확히 평가할 수 있습니다. 남는 걱정은 계산 시간입니다. 모든 핀을 계산하면 느릴 것이라고 생각하기 쉽습니다.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="SPHINCS speed">
+  <div class="hdr"><h2>Pin-by-pin: one cycle in 1–2 min</h2><span class="sec">SPHINCS · ④ Speed</span></div>
+  <div class="body">
+    <div class="row" style="flex:1">
+      <div class="col" style="flex:1.05">
+        <figure class="fr" style="flex:1"><div class="frame"><img src="assets/charts/sphincs_cycle_timing.png" alt=""></div>
+          <figcaption>Cycle 1 with T/H, 16 threads; OPR1000, APR1400: manual</figcaption></figure>
+      </div>
+      <div class="col" style="flex:0.95">
+        <figure class="fr" style="flex:1"><div class="frame"><video src="assets/video/sphincs_cycle.mp4" data-poster="assets/video/sphincs_cycle_poster.jpg" muted playsinline data-autoplay></video></div><figcaption>Live run, real time: i-SMR cycle 1</figcaption></figure>
+      </div>
+    </div>
+    <p class="so"><span><b>Speed</b>i-SMR 3-D core in 4 s, a cycle in 56 s</span></p>
+  </div>
+  <aside class="notes">
+    <p>실제로는 빠릅니다. 모든 핀을 계산해도 i-SMR 3차원 노심 한 번은 4초, 열수력 궤환을 포함한 한 주기 연소는 56초입니다. 화면은 실시간 실행입니다.</p>
+    <p>이 정도면 핀 단위 계산을 일상적인 설계 계산으로 쓸 수 있습니다. 그보다 더 빠른 답이 필요할 때도 있습니다.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Nodal speed">
+  <div class="hdr"><h2>Nodal: one cycle in 5 s</h2><span class="sec">SPHINCS · ④ Speed</span></div>
+  <div class="body">
+    <div class="row" style="flex:1">
+      <div class="col" style="flex:1.05">
+        <figure class="fr" style="flex:1"><div class="frame"><img src="assets/sphincs/nodal_vs_pin_speed_bar.png" alt=""></div>
+          <figcaption>i-SMR cycle 1, same deck, mesh and tables switched</figcaption></figure>
+      </div>
+      <div class="col" style="flex:0.95">
+        <figure class="fr" style="flex:1"><div class="frame"><video src="assets/video/sphincs_nodal_cycle.mp4" data-poster="assets/video/sphincs_nodal_cycle_poster.jpg" muted playsinline data-autoplay></video></div><figcaption>Live run, real time: i-SMR cycle 1, nodal</figcaption></figure>
+      </div>
+    </div>
+    <p class="so"><span><b>Speed</b>nodal 4.9 s vs pin-by-pin 93.8 s (19×); memory 0.24 vs 5.9 GB</span><span><b>Rods</b>critical R4 within 14 % of pin-by-pin</span></p>
+    <p class="ref"><b>Measured</b>SPHINCS 0.9.8, 16 threads, Threadripper PRO 7985WX: 25 steps to 22 GWd/tHM, R4 search at every step, T/H on. Tables from the practice CROMA runs (pin 4 groups, nodal 2 groups + ADF); nodal axial reflectors from PRAGMA.</p>
+  </div>
+  <aside class="notes">
+    <p>장전모형 탐색처럼 수많은 후보를 비교할 때는 한 주기에 1분도 길게 느껴집니다.</p>
+    <p>이번 비교는 매 단계 제어봉 위치까지 탐색하는 조건입니다. 핀 단위로 93.8초 걸리는 주기를 노달은 4.9초에 끝냅니다. 19배 빠르고, 메모리는 0.24 GB입니다. 설계 초기 탐색은 노달로, 상세 확인은 핀 단위로 나눠 쓸 수 있습니다.</p>
+    <p>여기까지가 SPHINCS의 정확도와 성능입니다. 그런데 실제 노심은 테이블을 만들 때 가정한 대로만 운전되지 않습니다.</p>
   </aside>
 </section>
 
 <section class="slide" data-title="DHC method">
-  <div class="hdr"><h2>History correction (DHC)</h2><span class="sec">SPHINCS · ④ DHC</span></div>
+  <div class="hdr"><h2>History correction (DHC)</h2><span class="sec">SPHINCS · ⑤ DHC</span></div>
   <div class="body">
     <div class="row" style="flex:1">
       <figure class="fr col" style="flex:1.1"><div class="frame"><img src="assets/sphincs/dhc_history_variable.png" alt=""></div>
@@ -971,12 +1013,12 @@ core:
   </div>
   <aside class="notes">
     <p>여기서부터는 기능성입니다. 기존 테이블은 기준 운전 이력을 가정합니다. 실제 노심에서는 감속재 온도, 연료 온도, 출력, 붕소 농도, 제어봉 이력이 기준과 다릅니다. SPHINCS는 노드마다 이 값들을 연소도로 평균한 이력 변수를 추적하고, DHC는 이 이력 차이를 단면적에 반영합니다.</p>
-    <p>제어봉을 많이 쓰는 무붕산 노심에서는 이 보정이 특히 중요합니다. 효과를 숫자로 보겠습니다.</p>
+    <p>특히 제어봉은 오래 삽입되어 있으면 연료의 연소 이력까지 바꿉니다. 제어봉을 많이 쓰는 무붕산 노심에서 이 보정이 중요한 이유입니다. 효과를 숫자로 보겠습니다.</p>
   </aside>
 </section>
 
 <section class="slide" data-title="DHC histories">
-  <div class="hdr"><h2>DHC: lattice histories and a rodded core</h2><span class="sec">SPHINCS · ④ DHC · result</span></div>
+  <div class="hdr"><h2>DHC: lattice histories and a rodded core</h2><span class="sec">SPHINCS · ⑤ DHC · result</span></div>
   <div class="body">
     <div class="row" style="flex:1;gap:22px">
       <figure class="fr col" style="flex:1.2"><div class="frame"><img src="assets/sphincs/dhc_x8_trends.png" alt=""></div>
@@ -997,7 +1039,7 @@ core:
 </section>
 
 <section class="slide" data-title="ISC method">
-  <div class="hdr"><h2>Spectrum correction (ISC)</h2><span class="sec">SPHINCS · ⑤ ISC</span></div>
+  <div class="hdr"><h2>Spectrum correction (ISC)</h2><span class="sec">SPHINCS · ⑥ ISC</span></div>
   <div class="body">
     <div class="row" style="flex:1">
       <figure class="fr col" style="flex:0.95"><div class="frame"><img src="assets/sphincs/isc_pu239_indicator.png" alt=""></div>
@@ -1020,7 +1062,7 @@ core:
 </section>
 
 <section class="slide" data-title="ISC">
-  <div class="hdr"><h2>ISC: off-nominal histories</h2><span class="sec">SPHINCS · ⑤ ISC · result</span></div>
+  <div class="hdr"><h2>ISC: off-nominal histories</h2><span class="sec">SPHINCS · ⑥ ISC · result</span></div>
   <div class="body">
     <figure class="fr" style="flex:1"><div class="frame"><img src="assets/sphincs/isc_results_two_assemblies.png" alt=""></div>
       <figcaption>Histories outside the fit; bars read from the source</figcaption></figure>
@@ -1034,7 +1076,7 @@ core:
 </section>
 
 <section class="slide" data-title="ISC rods">
-  <div class="hdr"><h2>ISC: moving rods</h2><span class="sec">SPHINCS · ⑤ ISC · result</span></div>
+  <div class="hdr"><h2>ISC: moving rods</h2><span class="sec">SPHINCS · ⑥ ISC · result</span></div>
   <div class="body">
     <div class="row" style="flex:1;gap:24px">
       <figure class="fr col" style="flex:1"><div class="frame"><img src="assets/sphincs/isc_s37_1.png" alt=""></div><figcaption>Rods out at 30 GWd/t: 722 → 127 pcm</figcaption></figure>
@@ -1047,49 +1089,28 @@ core:
   <aside class="notes">
     <p>출력을 자주 바꾸는 원전에서는 제어봉이 계속 움직입니다. 이때 기준 이력만 가정한 테이블은 오차가 크게 벌어집니다.</p>
     <p>30 GWd/t에서 제어봉을 뺄 때 722에서 127 pcm, 제어봉을 넣을 때 360에서 102 pcm, i-SMR 부하 추종에서는 962에서 180 pcm으로 줄었습니다. 유연 운전 해석에 꼭 필요한 기능입니다.</p>
-    <p>여기까지가 이력 보정이었습니다. 다만 기능이 아무리 좋아도 계산이 느리면 실제 업무에 쓰기 어렵습니다.</p>
+    <p>여기까지가 이력 보정이었습니다. 이제 SPHINCS로 어떤 설계 계산을 할 수 있는지 말씀드리겠습니다.</p>
   </aside>
 </section>
 
-<section class="slide" data-title="SPHINCS speed">
-  <div class="hdr"><h2>Pin-by-pin: one cycle in 1–2 min</h2><span class="sec">SPHINCS · ⑥ Speed</span></div>
+<section class="slide" data-title="SPHINCS design">
+  <div class="hdr"><h2>Design calculations, one card each</h2><span class="sec">SPHINCS · ⑦ Design</span></div>
   <div class="body">
-    <div class="row" style="flex:1">
-      <div class="col" style="flex:1.05">
-        <figure class="fr" style="flex:1"><div class="frame"><img src="assets/charts/sphincs_cycle_timing.png" alt=""></div>
-          <figcaption>Cycle 1 with T/H, 16 threads; OPR1000, APR1400: manual</figcaption></figure>
-      </div>
-      <div class="col" style="flex:0.95">
-        <figure class="fr" style="flex:1"><div class="frame"><video src="assets/video/sphincs_cycle.mp4" data-poster="assets/video/sphincs_cycle_poster.jpg" muted playsinline data-autoplay></video></div><figcaption>Live run, real time: i-SMR cycle 1</figcaption></figure>
-      </div>
+    <div class="fgrid c4" style="grid-template-columns:repeat(4,1fr)">
+        <div class="fcell"><div class="fimg"><img src="assets/functions/sphincs_fn_search.png" alt=""></div><div class="ft">Critical searches · %STD</div><div class="fd">boron, rod position, power, ASI to a target</div></div>
+        <div class="fcell"><div class="fimg"><img src="assets/functions/sphincs_fn_coef.png" alt=""></div><div class="ft">Coefficients · %FTC %MTC %ITC</div><div class="fd">i-SMR: −2.3 pcm/K; −69.5 and −71.8 pcm/°C</div></div>
+        <div class="fcell"><div class="fimg"><img src="assets/functions/sphincs_fn_rodworth.png" alt=""></div><div class="ft">Rod worth · %RW</div><div class="fd">i-SMR R4 bank: 1205 pcm</div></div>
+        <div class="fcell"><div class="fimg"><img src="assets/functions/sphincs_fn_depl.png" alt=""></div><div class="ft">Depletion to EOC · %DEP</div><div class="fd">stops at zero boron; YGN3 c1–12 within ±40 ppm</div></div>
+        <div class="fcell"><div class="fimg"><img src="assets/functions/sphincs_fn_multicycle.png" alt=""></div><div class="ft">Multi-cycle · restart</div><div class="fd">12 YGN3 cycles chained in 1162 s</div></div>
+        <div class="fcell"><div class="fimg"><img src="assets/functions/sphincs_fn_loadfollow.png" alt=""></div><div class="ft">Load follow · %FLX</div><div class="fd">100 → 50 → 100 % every day</div></div>
+        <div class="fcell"><div class="fimg"><img src="assets/functions/sphincs_fn_transient.png" alt=""></div><div class="ft">Transient · %TRN</div><div class="fd">rod ejection, rod motion</div></div>
+        <div class="fcell"><div class="fimg"><img src="assets/functions/sphincs_fn_coupling.png" alt=""></div><div class="ft">Coupling · preCICE</div><div class="fd">system, CFD and fuel performance codes</div></div>
     </div>
-    <p class="so"><span><b>Speed</b>i-SMR 3-D core in 4 s, a cycle in 56 s</span></p>
   </div>
   <aside class="notes">
-    <p>다시 성능입니다. 핀 단위 계산임에도 i-SMR 3차원 노심 한 번은 4초, 열수력 궤환을 포함한 한 주기 연소는 56초입니다. 화면은 실시간 실행입니다.</p>
-    <p>이 정도면 핀 단위 계산을 일상적인 설계 계산으로 쓸 수 있습니다. 그보다 더 빠른 답이 필요할 때도 있습니다.</p>
-  </aside>
-</section>
-
-<section class="slide" data-title="Nodal speed">
-  <div class="hdr"><h2>Nodal: one cycle in 5 s</h2><span class="sec">SPHINCS · ⑥ Speed</span></div>
-  <div class="body">
-    <div class="row" style="flex:1">
-      <div class="col" style="flex:1.05">
-        <figure class="fr" style="flex:1"><div class="frame"><img src="assets/sphincs/nodal_vs_pin_speed_bar.png" alt=""></div>
-          <figcaption>i-SMR cycle 1, same deck, mesh and tables switched</figcaption></figure>
-      </div>
-      <div class="col" style="flex:0.95">
-        <figure class="fr" style="flex:1"><div class="frame"><video src="assets/video/sphincs_nodal_cycle.mp4" data-poster="assets/video/sphincs_nodal_cycle_poster.jpg" muted playsinline data-autoplay></video></div><figcaption>Live run, real time: i-SMR cycle 1, nodal</figcaption></figure>
-      </div>
-    </div>
-    <p class="so"><span><b>Speed</b>nodal 4.9 s vs pin-by-pin 93.8 s (19×); memory 0.24 vs 5.9 GB</span><span><b>Rods</b>critical R4 within 14 % of pin-by-pin</span></p>
-    <p class="ref"><b>Measured</b>SPHINCS 0.9.8, 16 threads, Threadripper PRO 7985WX: 25 steps to 22 GWd/tHM, R4 search at every step, T/H on. Tables from the practice CROMA runs (pin 4 groups, nodal 2 groups + ADF); nodal axial reflectors from PRAGMA.</p>
-  </div>
-  <aside class="notes">
-    <p>장전모형 탐색처럼 수많은 후보를 비교할 때는 한 주기에 1분도 길게 느껴집니다.</p>
-    <p>노달 계산으로 바꾸면 같은 주기를 4.9초에 끝냅니다. 핀 단위 대비 19배 빠르고, 메모리는 0.24 GB입니다. 설계 초기 탐색은 노달로, 상세 확인은 핀 단위로 나눠 쓸 수 있습니다.</p>
-    <p>이 빠른 계산을 실제 설계 문제에 바로 쓰려면 입력도 그만큼 쉬워야 합니다.</p>
+    <p>노심 설계에는 여러 종류의 계산이 필요합니다. 계산마다 다른 도구를 쓰면 모델을 서로 맞추는 일부터 부담이 됩니다.</p>
+    <p>설계 계산은 카드 하나씩으로 수행합니다. 붕소, 제어봉, 출력, ASI 탐색, 온도계수, 제어봉 가치, 주기말까지의 연소, 여러 주기 연속 계산, 부하 추종, 제어봉 이탈 같은 과도 계산, 그리고 외부 코드와의 연계까지 지원합니다. YGN3 12개 주기를 연결해 계산하는 데 1162초면 충분합니다.</p>
+    <p>한 코드 안에서 이 계산들을 이어서 할 수 있습니다. 그중 손이 많이 가는 두 가지, 부하 추종과 고착봉 계산의 입력을 예로 보여 드리겠습니다.</p>
   </aside>
 </section>
 
@@ -1132,28 +1153,7 @@ core:
   </div>
   <aside class="notes">
     <p>입력도 간단합니다. 부하 추종은 출력 변화를 표로 주면, 매 단계 제어봉 탐색과 과도 제논을 자동으로 계산합니다. 고착봉 계산은 1/4 노심 입력에서 한 줄로 전노심으로 펼친 뒤, 대상 제어봉을 하나씩 빼며 계산합니다.</p>
-    <p>사용자는 조건만 적고, 반복 작업은 코드가 맡습니다. 같은 원칙을 다른 설계 계산에도 적용했습니다.</p>
-  </aside>
-</section>
-
-<section class="slide" data-title="SPHINCS design">
-  <div class="hdr"><h2>Design calculations, one card each</h2><span class="sec">SPHINCS · ⑦ Design</span></div>
-  <div class="body">
-    <div class="fgrid c4" style="grid-template-columns:repeat(4,1fr)">
-        <div class="fcell"><div class="fimg"><img src="assets/functions/sphincs_fn_search.png" alt=""></div><div class="ft">Critical searches · %STD</div><div class="fd">boron, rod position, power, ASI to a target</div></div>
-        <div class="fcell"><div class="fimg"><img src="assets/functions/sphincs_fn_coef.png" alt=""></div><div class="ft">Coefficients · %FTC %MTC %ITC</div><div class="fd">i-SMR: −2.3 pcm/K; −69.5 and −71.8 pcm/°C</div></div>
-        <div class="fcell"><div class="fimg"><img src="assets/functions/sphincs_fn_rodworth.png" alt=""></div><div class="ft">Rod worth · %RW</div><div class="fd">i-SMR R4 bank: 1205 pcm</div></div>
-        <div class="fcell"><div class="fimg"><img src="assets/functions/sphincs_fn_depl.png" alt=""></div><div class="ft">Depletion to EOC · %DEP</div><div class="fd">stops at zero boron; YGN3 c1–12 within ±40 ppm</div></div>
-        <div class="fcell"><div class="fimg"><img src="assets/functions/sphincs_fn_multicycle.png" alt=""></div><div class="ft">Multi-cycle · restart</div><div class="fd">12 YGN3 cycles chained in 1162 s</div></div>
-        <div class="fcell"><div class="fimg"><img src="assets/functions/sphincs_fn_loadfollow.png" alt=""></div><div class="ft">Load follow · %FLX</div><div class="fd">100 → 50 → 100 % every day</div></div>
-        <div class="fcell"><div class="fimg"><img src="assets/functions/sphincs_fn_transient.png" alt=""></div><div class="ft">Transient · %TRN</div><div class="fd">rod ejection, rod motion</div></div>
-        <div class="fcell"><div class="fimg"><img src="assets/functions/sphincs_fn_coupling.png" alt=""></div><div class="ft">Coupling · preCICE</div><div class="fd">system, CFD and fuel performance codes</div></div>
-    </div>
-  </div>
-  <aside class="notes">
-    <p>노심 설계에는 여러 종류의 계산이 필요합니다. 계산마다 다른 도구를 쓰면 모델을 서로 맞추는 일부터 부담이 됩니다.</p>
-    <p>설계 계산은 카드 하나씩으로 수행합니다. 붕소, 제어봉, 출력, ASI 탐색, 온도계수, 제어봉 가치, 주기말까지의 연소, 여러 주기 연속 계산, 부하 추종, 제어봉 이탈 같은 과도 계산, 그리고 외부 코드와의 연계까지 지원합니다. YGN3 12개 주기를 연결해 계산하는 데 1162초면 충분합니다.</p>
-    <p>한 코드 안에서 이 계산들을 이어서 할 수 있습니다. 계산이 많아질수록 결과를 빨리 읽고 판단하는 것도 중요해집니다.</p>
+    <p>사용자는 조건만 적고, 반복 작업은 코드가 맡습니다. 입력이 쉬운 만큼 출력도 읽기 쉬워야 합니다.</p>
   </aside>
 </section>
 
@@ -1289,7 +1289,7 @@ the smallest deck you may share</span></div>
     </div>
   </div>
   <aside class="notes">
-    <p>정리하겠습니다. CROMA는 VERA P5에서 15 pcm, 기존 코드보다 200배 빠르고, YAML과 스키마로 입력이 쉽습니다. HYBRID는 입력 없이 테이블을 만들고 스스로 검증합니다. SPHINCS는 모든 핀을 계산하면서 APR1400 3차원에서 49 pcm 이내, 한 주기를 56초에 계산하고, 설계에 필요한 계산을 모두 지원합니다. 참가자 여러분께 6개월 라이선스를 드립니다. 직접 써 보시고 의견을 주십시오.</p>
+    <p>정리하겠습니다. CROMA는 VERA P5에서 15 pcm, 기존 코드보다 200배 빠르고, YAML과 스키마로 입력이 쉽습니다. HYBRID는 입력 없이 테이블을 만들고 스스로 검증합니다. SPHINCS는 모든 핀을 계산하면서 APR1400 3차원 9개 상태 중 8개에서 49 pcm 이내, 한 주기를 56초에 계산하고, 설계에 필요한 계산을 모두 지원합니다. 참가자 여러분께 6개월 라이선스를 드립니다. 직접 써 보시고 의견을 주십시오.</p>
     <p>첫 기회가 바로 오늘 오후입니다.</p>
   </aside>
 </section>
