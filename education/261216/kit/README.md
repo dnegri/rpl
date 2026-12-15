@@ -1,7 +1,7 @@
 # CROMA 실습 키트 — i-SMR, SKN3 (APR1400)
 
 강의 실습용 CROMA 입력 모음. 모델(재료·셀·핀·집합체·격자)을 파일로 한 번만 두고, 계산 케이스는
-`include:`로 모델을 불러 바꿀 것만 쓴다. 기준 코드: **CROMA 0.3.2**, SPHINCS 0.9.8.
+`include:`로 모델을 불러 바꿀 것만 쓴다. 기준 코드: **CROMA 0.3.4**, SPHINCS 0.9.9. (아래 "검증"은 0.3.2 때 한 것이고, 0.3.4에서는 25개 케이스 모두 입력 검사를 통과했다.)
 
 ## 구성
 
@@ -66,9 +66,9 @@ material:                          # 재료 하나만 바꾸기 (농축도)
 | ismr | A00 A01 A21 A45 A55 A65 B81 B82 BL1 BL2 E11 E18 H42 I42 M18 M19 (17×17, octant) | `corefollow/ismr/higa/croma_make/*_HFP.yaml` (PRAGMA HIGA 입력에서 변환, 원자수밀도) |
 | skn3 | A0 B0 B1 B2 B3 C0 C1 C2 C3 (16×16, quarter, 1주기) | `corefollow/apr1400/skn3/croma_make/0[1-9]_dec_DCD_APR1400_*_edu.yaml` |
 
-- 라이브러리: CROMA 0.3.2는 DeCART의 `decart.lib`를 직접 받지 않으므로 그 대응 라이브러리
-  `/opt/bin/croma-sg-47g-decart.h5`를 쓴다(같은 결과: 같은 집합체를 0.3.1 + `decart.lib`와 0.3.2 + 대응
-  라이브러리로 돌린 k 295개의 차이 최대 0.1 pcm, 출력 자릿수).
+- 라이브러리: CROMA 0.3.4는 DeCART의 `decart.lib`를 직접 읽는다(`/opt/bin/decart.lib`). 0.3.2용 대응
+  라이브러리 `croma-sg-47g-decart.h5`는 0.3.4에서 퇴역되어 입력 단계에서 거부된다. 결과는 같다(같은
+  집합체를 0.3.1 + `decart.lib`와 0.3.2 + 대응 라이브러리로 돌린 k 295개의 차이 최대 0.1 pcm, 출력 자릿수).
 - SKN3의 두 번째 제어봉(CRS)의 분기 id는 `CR2 VARIATION …`이다. HYBRID는 분기 id로 제어봉 종류를 읽으므로,
   원본처럼 두 제어봉이 같은 id(`CONTROLLED VARIATION`)를 쓰면 한 종류로 섞인다.
 - 재료 값은 원본 그대로다. 원본에서 같은 id(`UO2N`, `UO2Z`, `UO2G`)가 집합체마다 다른 조성을 가졌던
