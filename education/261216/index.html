@@ -378,17 +378,17 @@
     <div class="row mt" style="flex:1;gap:24px">
       <figure class="fr col" style="flex:1"><div class="frame"><img src="assets/methods/cmfd_evidence.png" alt=""></div>
         <figcaption>CMR inside CMFD: 937 → 582 s</figcaption></figure>
-      <figure class="fr col" style="flex:1"><div class="frame"><img src="assets/charts/croma_ismr_speed.png" alt=""></div>
-        <figcaption>i-SMR, 295 states: one CPU core 1 h 51 min, 490× the GPU</figcaption></figure>
+      <figure class="fr col" style="flex:1"><div class="frame"><img src="assets/charts/croma_ismr_speed.png?v=0334" alt=""></div>
+        <figcaption>i-SMR, 295 states: one CPU core 1 h 51 min, 533× the GPU (12.5 s)</figcaption></figure>
       <figure class="fr col" style="flex:1"><div class="frame"><img src="assets/charts/croma_gpu_sharing.png" alt=""></div>
         <figcaption>4 decks on one RTX 4090: 20.5 s instead of 47 s</figcaption></figure>
     </div>
-    <p class="ref"><b>On the GPU</b>MOC sweep, resonance, 3-D CMFD, axial. On the host: cross sections, T/H, boron search, depletion. D̂ makes CMFD currents equal MOC's: converged, CMFD reproduces MOC exactly.</p>
+    <p class="ref"><b>On the GPU</b>MOC sweep, resonance, 3-D CMFD, axial. On the host: cross sections, T/H, boron search, depletion. D̂ makes CMFD currents equal MOC's: converged, CMFD reproduces MOC exactly. i-SMR speed: CROMA 0.3.4, crpl RTX 4090 / Threadripper PRO 7985WX, idle, min of 3; the one-core time is the conventional code's.</p>
   </div>
   <aside class="notes">
     <p>이 속도의 비결은 핀셀 CMFD와 GPU입니다.</p>
     <p>MOC만으로 반복하면 수렴이 매우 느립니다. CMFD는 MOC의 전류를 그대로 재현하도록 보정해서, 수렴하고 나면 MOC 해와 정확히 같습니다. 그러면서 외부 반복은 약 250회에서 25회로 줄어듭니다.</p>
-    <p>그리고 MOC 스윕, 공명 계산, 3차원 CMFD를 모두 GPU에서 수행합니다. i-SMR 295개 상태를 계산하는 데 CPU 코어 하나로는 1시간 51분이 걸립니다. GPU는 이보다 490배 빠릅니다.</p>
+    <p>그리고 MOC 스윕, 공명 계산, 3차원 CMFD를 모두 GPU에서 수행합니다. i-SMR 295개 상태를 계산하는 데 CPU 코어 하나로는 1시간 51분이 걸립니다. 최신 0.3.4에서 GPU 한 장으로는 12.5초, 533배 빠릅니다.</p>
     <p>정확도는 그대로 두고 시간만 줄인 것입니다. 그 여유를 더 상세한 물리 모델에 쓸 수 있습니다.</p>
   </aside>
 </section>
@@ -483,16 +483,16 @@
   <div class="body">
     <div class="row" style="flex:1">
       <figure class="fr col" style="flex:1">
-        <div class="frame"><img src="assets/charts/essm_vs_subgroup_rms.png" alt=""></div>
-        <figcaption>k error RMS per test set: ESSM lower in every set</figcaption>
+        <div class="frame"><img src="assets/charts/essm_vs_subgroup_rms.png?v=0334" alt=""></div>
+        <figcaption>k error RMS per test set, CROMA 0.3.4: ESSM lower in every set</figcaption>
       </figure>
     </div>
-    <p class="so"><span><b>Accuracy</b>ESSM lower RMS in all ten sets; i-SMR 24 pcm (Subgroup 243)</span> <span><b>Cost</b>ESSM 1.0–1.6× Subgroup on a GPU, 1.6× with T/H</span> <span><b>Access</b>ESSM library public</span></p>
-    <p class="ref"><b>Reference</b>montex Monte Carlo, ENDF/B-VII.1, resonance-scattering kernel on, for every set: lattices σ 5–11 pcm; i-SMR depletion 600,000 histories × 200 active cycles, full · pc · none; APR1400 2-D core σ 3–5 pcm.</p>
+    <p class="so"><span><b>Accuracy</b>ESSM lower RMS in all ten sets; APR1400 checkerboards 58 pcm (was 93), 2-D core 86 pcm, assembly RMS 0.78 % (was 1.49 %); i-SMR depletion 24 pcm (Subgroup 243)</span> <span><b>Cost</b>ESSM 1.0–1.6× Subgroup on a GPU, 1.6× with T/H</span> <span><b>Access</b>ESSM library public</span></p>
+    <p class="ref"><b>Reference</b>montex Monte Carlo, ENDF/B-VII.1, resonance-scattering kernel on, for every set: lattices σ 5–11 pcm; i-SMR depletion 600,000 histories × 200 active cycles, full · pc · none; APR1400 2-D core σ 3–5 pcm. ESSM: CROMA 0.3.4, ESSM library 1.0.1 (fast_inflow default); Subgroup: decart.lib, unchanged in 0.3.4; i-SMR depletion: CROMA 0.3.2.</p>
   </div>
   <aside class="notes">
     <p>이번에는 시험 묶음별로 나누어 Subgroup과 비교했습니다. 익숙한 방법을 바꾸려면 그만한 이득이 있어야 하니까요.</p>
-    <p>열 개 묶음 모두에서 ESSM의 오차가 더 작습니다. i-SMR에서는 243 pcm이 24 pcm으로, 열 배 줄었습니다. 이 정확도를 공개 라이브러리로 얻을 수 있다는 점이 사용자에게는 큰 장점입니다.</p>
+    <p>열 개 묶음 모두에서 ESSM의 오차가 더 작습니다. i-SMR에서는 243 pcm이 24 pcm으로, 열 배 줄었습니다. 최신 0.3.4에서는 APR1400 체커보드 오차가 93에서 58 pcm으로, 2차원 노심은 96에서 86 pcm으로 더 줄었고, 집합체 출력 오차는 1.49에서 0.78 퍼센트로 절반이 됐습니다. 이 정확도를 공개 라이브러리로 얻을 수 있다는 점이 사용자에게는 큰 장점입니다.</p>
     <p>단면적 이야기는 여기까지 하고, 이제 시간에 따라 연료 조성이 변하는 연소 계산으로 넘어가겠습니다.</p>
   </aside>
 </section>
@@ -510,19 +510,19 @@
       </div>
       <div class="col" style="flex:1">
         <table class="t cmp tight2"><tr><th>Gd lattice, 1000 MWd/tU steps</th><th>What it does</th><th class="num">k at 4000</th></tr>
-          <tr><td><code>pc</code> (default)</td><td>rates held constant in the step</td><td class="num">−1000 pcm</td></tr>
+          <tr><td><code>pc</code></td><td>rates held constant in the step</td><td class="num">−1000 pcm</td></tr>
           <tr class="pick"><td><code>gd_treatment: quadratic</code></td><td>Gd rates follow N(Gd155 + Gd157)</td><td class="num">+27 pcm</td></tr>
           <tr class="pick"><td><code>integrator: qeqi</code></td><td>rates follow past transports, 10 sub-steps</td><td class="num">−50 pcm</td></tr>
           <tr class="pick"><td><code>type: semi</code> + both</td><td>one transport per step</td><td class="num">−291 pcm</td></tr></table>
       </div>
     </div>
     <p class="so"><span><b>Accuracy</b>≤ 0.8 pcm vs the 1444-nuclide chain; Gd at 1000 MWd/tU steps +27 pcm</span></p>
-    <p class="ref"><b>Reference</b>≤ 0.8 pcm: CROMA with the full 1444-nuclide ENDF/B-VII.1 chain, 9 assembly depletions, 215 states. k at 4000: montex, same YGN3 Gd lattice in 100 MWd/tU steps (full · pc · none), σ 9–15 pcm; montex shares these integrators and keys.</p>
+    <p class="ref"><b>Reference</b>≤ 0.8 pcm: CROMA with the full 1444-nuclide ENDF/B-VII.1 chain, 9 assembly depletions, 215 states. k at 4000: montex, same YGN3 Gd lattice in 100 MWd/tU steps (full · pc · none), σ 9–15 pcm; montex shares these integrators and keys. Default in CROMA 0.3.4: qeqi on a CROMA library (ESSM), pc on decart.lib.</p>
   </div>
   <aside class="notes">
     <p>주기 길이와 출력 분포를 제대로 예측하려면 연료 조성의 변화를 정확히 따라가야 합니다.</p>
     <p>CROMA는 CRAM을 써서 연소 사슬을 끊지 않고 그대로 풉니다. 295개 핵종 사슬로 계산해도 1444개 전체 사슬과 0.8 pcm 이내로 맞습니다.</p>
-    <p>Gd 집합체는 보통 연소 간격을 잘게 나눠야 합니다. CROMA는 Gd 반응률의 변화를 이차 근사로 따라가기 때문에, 1000 MWd/tU로 크게 잡아도 오차가 27 pcm입니다. 그만큼 수송 계산 횟수를 줄일 수 있습니다.</p>
+    <p>Gd 집합체는 보통 연소 간격을 잘게 나눠야 합니다. CROMA는 Gd 반응률의 변화를 이차 근사로 따라가기 때문에, 1000 MWd/tU로 크게 잡아도 오차가 27 pcm입니다. 그만큼 수송 계산 횟수를 줄일 수 있습니다. 0.3.4부터는 ESSM 라이브러리를 쓰면 qeqi가 기본입니다. 긴 간격으로 연소할 때는 처음 몇 단계를 짧게 잡아 주십시오.</p>
     <p>그런데 연소 계산을 서로 비교할 때 놓치기 쉬운 것이 하나 있습니다.</p>
   </aside>
 </section>
@@ -560,12 +560,12 @@
       <figure class="fr col" style="flex:1"><div class="frame"><img src="assets/methods/vera_rms_sets.png" alt=""></div>
         <figcaption>RMS by test set: ESSM 83 → 35 → 15 pcm</figcaption></figure>
     </div>
-    <p class="so"><span><b>ESSM axial power</b>VERA P3 / P4 axial RMS 0.17 / 0.58 % (was 0.54 / 4.08 %); i-SMR B81 k −123 pcm, axial 2.8 % vs montex (was −290 pcm, 7.0 %)</span><span><b>P1 fix</b>full P1 scattering matrix in the axial MOC source, not its diagonal</span></p>
-    <p class="ref"><b>Reference</b>2-D: montex, ENDF/B-VII.1, resonance-scattering kernel on, σ 5–9 pcm. 3-D P3/P4 and the P5 core: KENO-VI values of the VERA benchmark, σ < 1.5 pcm. P1 fix: CROMA integration head dfe97083d, after 0.3.2.</p>
+    <p class="so"><span><b>ESSM axial power</b>VERA P3 / P4 axial RMS 0.17 / 0.58 % (was 0.54 / 4.08 %); P4 k −8 … +8 pcm vs KENO over 11 rod positions; i-SMR B81 k −77 pcm, axial 2.8 % vs montex (was −290 pcm, 7.0 %)</span><span><b>P1 fix</b>full P1 scattering matrix in the axial MOC source, not its diagonal</span></p>
+    <p class="ref"><b>Reference</b>2-D: montex, ENDF/B-VII.1, resonance-scattering kernel on, σ 5–9 pcm. 3-D P3/P4 and the P5 core: KENO-VI values of the VERA benchmark, σ < 1.5 pcm. P1 fix: CROMA integration head dfe97083d, after 0.3.2 (axial RMS). P4 k and B81 k: CROMA 0.3.4, ESSM library 1.0.1.</p>
   </div>
   <aside class="notes">
     <p>VERA 벤치마크입니다. 집합체에서 잘 맞는다고 노심에서도 맞는다는 보장은 없습니다. 그래서 핀셀에서 집합체로, 다시 3차원 노심으로 단계를 올려 가며 확인했습니다.</p>
-    <p>ESSM의 k 오차 RMS는 2차원 격자에서 83, 3차원 P3와 P4에서 35, 3차원 노심 P5에서 15 pcm입니다. 같은 문제에서 Subgroup은 281, 140, 228 pcm입니다. 3차원 축방향 출력 오차도 P1 산란을 개선해서 크게 줄었습니다.</p>
+    <p>ESSM의 k 오차 RMS는 2차원 격자에서 83, 3차원 P3와 P4에서 35, 3차원 노심 P5에서 15 pcm입니다. 같은 문제에서 Subgroup은 281, 140, 228 pcm입니다. 3차원 축방향 출력 오차도 P1 산란을 개선해서 크게 줄었습니다. 최신 0.3.4에서 P4의 k 오차는 제어봉 위치 11곳 모두 ±8 pcm 이내이고, i-SMR B81은 -77 pcm입니다.</p>
     <p>마지막의 P5가 전노심 문제입니다. 조금 더 자세히 보시겠습니다.</p>
   </aside>
 </section>
@@ -573,15 +573,46 @@
 <section class="slide" data-title="VERA P5">
   <div class="hdr"><h2>VERA P5: Watts Bar startup, 15 pcm</h2><span class="sec">CROMA · ⑥ Core benchmarks</span></div>
   <div class="body">
-    <figure class="fr" style="flex:1"><div class="frame"><img src="assets/croma/vera_p5.png?v=y2" alt=""></div>
+    <figure class="fr" style="flex:1"><div class="frame"><img src="assets/croma/vera_p5.png?v=0334" alt=""></div>
       <figcaption>Full 3-D core, every pin: criticals, single banks in, ITC pair</figcaption></figure>
-    <p class="so"><span><b>Accuracy</b>ESSM k RMS 15.2 pcm over 17 states; bank worths −1.4 … +0.7 %; ITC −6.7 vs −5.7 pcm/K</span><span><b>Subgroup</b>k −227 pcm, flat (part is its axial fdm); worths −2.3 … +4.7 %</span></p>
-    <p class="ref"><b>Reference</b>KENO-VI, VERA spec Table P5-6 (σ 1.0–1.5 pcm). ESSM: CROMA 0.3.0, axial MOC. Subgroup: CROMA dev build 23c302e18, axial fdm. 17 of 32 states.</p>
+    <p class="so"><span><b>Accuracy</b>ESSM k RMS 14.7 pcm over 17 states; bank worths −0.9 … 0.0 %; ITC −6.7 vs −5.7 pcm/K</span><span><b>Subgroup</b>k −227 pcm, flat (part is its axial fdm); worths −2.3 … +4.7 %</span></p>
+    <p class="ref"><b>Reference</b>KENO-VI, VERA spec Table P5-6 (σ 1.0–1.5 pcm). ESSM: CROMA 0.3.4, ESSM library 1.0.1, axial MOC. Subgroup: CROMA dev build 23c302e18, axial fdm. 17 of 32 states.</p>
   </div>
   <aside class="notes">
     <p>Watts Bar 기동 노심입니다. 3차원 전노심을 모든 핀 단위로 계산했습니다. 임계 상태, 제어봉가, 온도계수처럼 설계자가 늘 확인하는 값이 모두 들어 있습니다.</p>
-    <p>32개 상태 가운데 17개를 계산했고, k RMS가 15.2 pcm입니다. 제어봉가 오차는 -1.4에서 +0.7 퍼센트이고, 등온온도계수는 참조값 -5.7에 대해 -6.7 pcm/K입니다.</p>
-    <p>다만 여기서 기준은 몬테카를로 계산값입니다. 같은 핵자료를 쓰는 계산끼리는 핵자료에서 오는 오차가 드러나지 않습니다. 결국 마지막 시험은 측정값입니다.</p>
+    <p>32개 상태 가운데 17개를 계산했고, k RMS가 14.7 pcm입니다. 제어봉가 오차는 -0.9에서 0.0 퍼센트이고, 등온온도계수는 참조값 -5.7에 대해 -6.7 pcm/K입니다.</p>
+    <p>같은 방법을 상용 노심인 APR1400에도 적용해 보았습니다.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="APR1400 vs McCARD (CROMA)">
+  <div class="hdr"><h2>APR1400 cores vs McCARD</h2><span class="sec">CROMA · ⑥ Core benchmarks</span></div>
+  <div class="body">
+    <div class="row" style="flex:1;gap:32px">
+      <div class="col" style="flex:1.35">
+        <table class="t" style="font-size:16px"><tr><th>Core</th><th class="num">McCARD k</th><th class="num">Δk, pcm</th><th class="num">Assembly RMS, %</th><th class="num">Assembly max, %</th></tr>
+          <tr><td>APR03 V01</td><td class="num">1.22261</td><td class="num">−122</td><td class="num">0.71</td><td class="num">+1.49</td></tr>
+          <tr><td>APR03 V02</td><td class="num">1.14693</td><td class="num">−83</td><td class="num">0.29</td><td class="num">+0.77</td></tr>
+          <tr><td>APR03 V03</td><td class="num">1.13808</td><td class="num">−205</td><td class="num">0.73</td><td class="num">+1.42</td></tr>
+          <tr><td>APR03 V04</td><td class="num">1.03687</td><td class="num">+12</td><td class="num">0.52</td><td class="num">+1.08</td></tr>
+          <tr><td>APR03 V05</td><td class="num">1.02305</td><td class="num">−116</td><td class="num">0.38</td><td class="num">+0.71</td></tr>
+          <tr><td>APR03 V06</td><td class="num">1.01523</td><td class="num">−221</td><td class="num">0.57</td><td class="num">−1.28</td></tr>
+          <tr><td>APR03 V07</td><td class="num">0.91050</td><td class="num">+36</td><td class="num">0.60</td><td class="num">+1.56</td></tr>
+          <tr><td>APR03 V08</td><td class="num">0.93015</td><td class="num">−133</td><td class="num">0.26</td><td class="num">−0.50</td></tr>
+          <tr><td>APR03 V09</td><td class="num">0.92316</td><td class="num">−228</td><td class="num">0.43</td><td class="num">−0.88</td></tr>
+          <tr class="hl"><td>APR04 3-D</td><td class="num">1.21765</td><td class="num">−144</td><td class="num">0.57</td><td class="num">+1.42</td></tr></table>
+      </div>
+      <div class="col" style="flex:0.65;justify-content:center;gap:18px">
+        <div class="dl dlsm"><div class="k">2-D, 9 cores</div><div class="v">k −118 pcm mean, RMS 148 (was −155, 180)</div><div class="k">Assembly</div><div class="v">RMS 0.50 % mean (was 0.58 %)</div><div class="k">3-D APR04</div><div class="v">k −144 pcm (was −175), assembly RMS 0.57 % (was 0.85 %)</div></div>
+      </div>
+    </div>
+    <p class="so"><span><b>Accuracy</b>APR1400 2-D cores k −118 pcm mean, assembly RMS 0.50 %; 3-D APR04 k −144 pcm, assembly RMS 0.57 %</span></p>
+    <p class="ref"><b>Reference</b>McCARD continuous-energy Monte Carlo, APR1400 benchmark (RPL-INERI-CA-004 Rev.01); assembly powers by the benchmark's analyze.py. CROMA 0.3.4, ESSM library 1.0.1; "was": CROMA 0.3.2, library 1.0.0.</p>
+  </div>
+  <aside class="notes">
+    <p>상용 노심인 APR1400에도 같은 ESSM을 적용했습니다. 참조해는 독립된 몬테카를로 코드인 McCARD입니다.</p>
+    <p>2차원 노심 9개에서 k 오차는 평균 -118 pcm이고, 집합체 출력 오차는 평균 0.5 퍼센트입니다. 3차원 전노심 APR04에서는 k가 -144 pcm, 집합체 출력 RMS가 0.57 퍼센트입니다. 최신 0.3.4에서 9개 노심 모두 k 오차가 줄었습니다.</p>
+    <p>다만 여기까지의 기준은 모두 몬테카를로 계산값입니다. 같은 핵자료를 쓰는 계산끼리는 핵자료에서 오는 오차가 드러나지 않습니다. 결국 마지막 시험은 측정값입니다.</p>
   </aside>
 </section>
 
@@ -743,18 +774,18 @@ core:
           <tr><td>Self-test, CROMA YGN-3 fuel, 432 states — k reconstruction</td><td class="num">−0.07 … +2.8 pcm</td></tr>
           <tr><td>Self-test, i-SMR assemblies A1 / A8 — SPH reconstruction</td><td class="num">−0.20 / −0.24 pcm</td></tr>
           <tr><td>34 YGN-3 lattices, 0–65 GWd/MTU — reconstruction</td><td class="num">0.1 pcm</td></tr>
-          <tr><td>Same, SPHINCS depletion trajectory vs CROMA</td><td class="num">24–38 pcm</td></tr>
+          <tr><td>Same, SPHINCS depletion trajectory vs CROMA</td><td class="num">7–12 pcm</td></tr>
           <tr><td>Radial reflector, YGN-3 quarter core — full-core self-test</td><td class="num">1.3 pcm</td></tr>
           <tr><td>APR1400 2-D core, HZP 1000 ppm — assembly power RMS</td><td class="num">0.45–1.16 %</td></tr>
         </table></div>
     </div>
-    <p class="so"><span><b>Accuracy</b>table reconstruction ≤ 2.8 pcm; depletion trajectory 24–38 pcm vs CROMA</span></p>
-    <p class="ref"><b>Reference</b>the lattice code's own k at every tabulated state, re-solved by SPHINCS from the table; CROMA YGN3 16×16 lattices, 47 → 4 groups, 68 burnups to 65 GWd/MTU.</p>
+    <p class="so"><span><b>Accuracy</b>table reconstruction ≤ 2.8 pcm; depletion trajectory 7–12 pcm vs CROMA</span></p>
+    <p class="ref"><b>Reference</b>the lattice code's own k at every tabulated state, re-solved by SPHINCS from the table; CROMA YGN3 16×16 lattices, 47 → 4 groups, 68 burnups to 65 GWd/MTU. Trajectory: CROMA 0.3.4, HYBRID 0.9.9, SPHINCS 0.9.9.</p>
   </div>
   <aside class="notes">
     <p>이렇게 보정한 단면적을 테이블에 담습니다. 모든 핵종을 따로 넣으면 테이블이 너무 커지고, 너무 줄이면 정확도를 잃습니다.</p>
     <p>HYBRID는 핀마다 34개 핵종을 따로 두고, 나머지는 하나로 묶습니다. 나머지 항이 있어서 거시 단면적은 정확히 보존됩니다.</p>
-    <p>자체 검증에서 테이블 재현 오차는 2.8 pcm 이내이고, SPHINCS 연소 궤적은 CROMA 대비 24에서 38 pcm입니다.</p>
+    <p>자체 검증에서 테이블 재현 오차는 2.8 pcm 이내이고, SPHINCS 연소 궤적은 CROMA 대비 7에서 12 pcm입니다.</p>
     <p>연료는 이렇게 준비됩니다. 남은 것은 노심 가장자리, 반사체입니다.</p>
   </aside>
 </section>
@@ -834,22 +865,22 @@ core:
         <table class="t mt" style="font-size:16px"><tr><th></th><th class="num">Runs</th><th class="num">Cases</th><th class="num">CROMA</th><th class="num">Per case</th></tr>
           <tr><td colspan="5" style="color:var(--navy)"><b>i-SMR I42</b> <span class="muted">17×17, Gd, 0–55 GWd/tHM, 1 rod type</span></td></tr>
           <tr><td>Branch tables</td><td class="num">1</td><td class="num">295</td><td class="num">13.6 s</td><td class="num">46 ms</td></tr>
-          <tr><td>DHC histories</td><td class="num">9</td><td class="num">590</td><td class="num">37.4 s</td><td class="num">63 ms</td></tr>
-          <tr class="hl"><td>Total with DHC</td><td class="num">10</td><td class="num">885</td><td class="num">51.0 s</td><td class="num">58 ms</td></tr>
+          <tr><td>DHC histories</td><td class="num">9</td><td class="num">590</td><td class="num">36.7 s</td><td class="num">62 ms</td></tr>
+          <tr class="hl"><td>Total with DHC</td><td class="num">10</td><td class="num">885</td><td class="num">50.3 s</td><td class="num">57 ms</td></tr>
           <tr><td colspan="5" style="color:var(--navy)"><b>APR1400 (SKN3) B1</b> <span class="muted">16×16, Gd, 0–60 GWd/tHM, 2 rod types</span></td></tr>
-          <tr><td>Branch tables</td><td class="num">1</td><td class="num">432</td><td class="num">13.0 s</td><td class="num">30 ms</td></tr>
-          <tr><td>DHC histories</td><td class="num">15</td><td class="num">1110</td><td class="num">42.5 s</td><td class="num">38 ms</td></tr>
-          <tr class="hl"><td>Total with DHC</td><td class="num">16</td><td class="num">1542</td><td class="num">55.5 s</td><td class="num">36 ms</td></tr></table>
+          <tr><td>Branch tables</td><td class="num">1</td><td class="num">432</td><td class="num">13.6 s</td><td class="num">31 ms</td></tr>
+          <tr><td>DHC histories</td><td class="num">15</td><td class="num">1110</td><td class="num">42.6 s</td><td class="num">38 ms</td></tr>
+          <tr class="hl"><td>Total with DHC</td><td class="num">16</td><td class="num">1542</td><td class="num">56.2 s</td><td class="num">36 ms</td></tr></table>
       </div>
       <figure class="fr col" style="flex:1.15"><div class="frame"><video src="assets/video/croma_dhc_set.mp4" data-poster="assets/video/croma_dhc_set_poster.jpg" muted playsinline data-autoplay></video></div>
         <figcaption>Live run, real time: <code>hybrid.make --dhc I42.yaml</code>: 10 CROMA runs, then HYBRID to <code>RESULT: PASS</code> in 1 min 54 s (shared server)</figcaption></figure>
     </div>
-    <p class="so"><span><b>Speed</b>a DHC table set: CROMA 51 s + HYBRID 45 s</span> <span><b>Ease</b>one command, no HYBRID input</span></p>
-    <p class="ref"><b>Measured</b> CROMA 0.3.2, one RTX 4090, 16 threads, 47 groups, Subgroup, rays 0.02 cm; the table is the CROMA total time on an idle machine. HYBRID adds about 5 s per table set, 45 s with DHC.</p>
+    <p class="so"><span><b>Speed</b>a DHC table set: CROMA 50 s + HYBRID 16 s</span> <span><b>Ease</b>one command, no HYBRID input</span></p>
+    <p class="ref"><b>Measured</b> CROMA 0.3.4 + HYBRID 0.9.9, one RTX 4090, 16 threads, 47 groups, Subgroup (decart.lib, integrator pc), rays 0.02 cm; the table is the CROMA total time on an idle machine. HYBRID takes 16 s (I42) and 25 s (B1) with DHC. The video was recorded with 0.3.2.</p>
   </div>
   <aside class="notes">
     <p>hybrid.make가 한 번에 해 줍니다. CROMA 입력 하나만 주면 CROMA 계산과 HYBRID 처리를 이어서 수행합니다. 이미 끝난 계산은 재사용합니다.</p>
-    <p>i-SMR 집합체의 경우, 분기 테이블에 필요한 CROMA 계산이 13.6초입니다. 이력 보정까지 포함하면 CROMA 51초, HYBRID 45초입니다. 화면의 실시간 실행은 공용 서버에서 1분 54초 걸렸습니다.</p>
+    <p>i-SMR 집합체의 경우, 분기 테이블에 필요한 CROMA 계산이 13.6초입니다. 이력 보정까지 포함하면 CROMA 50초, HYBRID 16초입니다. 화면의 실시간 실행은 공용 서버에서 1분 54초 걸렸습니다.</p>
     <p>실제 설계에서는 집합체 종류마다 이 일을 반복합니다. 설계가 바뀌어도 부담 없이 테이블을 다시 만들 수 있습니다.</p>
     <p>테이블이 준비됐으니, 이제 3차원 노심을 계산할 차례입니다.</p>
   </aside>
@@ -876,14 +907,14 @@ core:
   <div class="hdr"><h2>Assembly depletion vs CROMA</h2><span class="sec">SPHINCS · ② Accuracy</span></div>
   <div class="body">
     <figure class="fr" style="flex:1">
-      <div class="frame"><img src="assets/sphincs/sphincs_vs_croma_lattice_depletion.png" alt=""></div>
-      <figcaption>YGN3 lattices: SPHINCS within 38 pcm of CROMA</figcaption>
+      <div class="frame"><img src="assets/sphincs/sphincs_vs_croma_lattice_depletion.png?v=0334" alt=""></div>
+      <figcaption>YGN3 lattices: SPHINCS within 13 pcm of CROMA</figcaption>
     </figure>
-    <p class="ref"><b>Reference</b>CROMA 2-D MOC depletion of each lattice, 47 groups condensed to 4, rays 0.02 cm · 8 azimuthal · 3 polar, CMFD; 68 burnups to 65 GWd/MTU; 500 ppm, Tf 960.95 K, Tm 585.4 K, equilibrium xenon on both sides.</p>
+    <p class="ref"><b>Reference</b>CROMA 2-D MOC depletion of each lattice, 47 groups condensed to 4, rays 0.02 cm · 8 azimuthal · 3 polar, CMFD; 68 burnups to 65 GWd/MTU; 500 ppm, Tf 960.95 K, Tm 585.4 K, equilibrium xenon on both sides. CROMA 0.3.4, HYBRID 0.9.9, SPHINCS 0.9.9.</p>
   </div>
   <aside class="notes">
     <p>가장 단순한 비교입니다. 격자 하나를 연소시키면서, 테이블을 만들어 준 CROMA의 결과를 SPHINCS가 그대로 따라가는지 봅니다.</p>
-    <p>YGN3 격자에서 차이는 38 pcm 이내입니다. 47군을 4군으로 줄였는데도 연소 전 구간에서 이 정도입니다.</p>
+    <p>YGN3 격자 34개에서 차이는 13 pcm 이내입니다. 47군을 4군으로 줄였는데도 연소 전 구간에서 이 정도입니다.</p>
   </aside>
 </section>
 
@@ -987,18 +1018,18 @@ core:
   <div class="body">
     <div class="row" style="flex:1">
       <div class="col" style="flex:1.05">
-        <figure class="fr" style="flex:1"><div class="frame"><img src="assets/sphincs/nodal_vs_pin_speed_bar.png" alt=""></div>
+        <figure class="fr" style="flex:1"><div class="frame"><img src="assets/sphincs/nodal_vs_pin_speed_bar.png?v=0334" alt=""></div>
           <figcaption>i-SMR cycle 1, same deck, mesh and tables switched</figcaption></figure>
       </div>
       <div class="col" style="flex:0.95">
         <figure class="fr" style="flex:1"><div class="frame"><video src="assets/video/sphincs_nodal_cycle.mp4" data-poster="assets/video/sphincs_nodal_cycle_poster.jpg" muted playsinline data-autoplay></video></div><figcaption>Live run, real time: i-SMR cycle 1, nodal</figcaption></figure>
       </div>
     </div>
-    <p class="so"><span><b>Speed</b>nodal 4.9 s vs pin-by-pin 93.8 s (19×); memory 0.24 vs 5.9 GB</span><span><b>Rods</b>critical R4 within 14 % of pin-by-pin</span></p>
-    <p class="ref"><b>Measured</b>SPHINCS 0.9.8, 16 threads, Threadripper PRO 7985WX: 25 steps to 22 GWd/tHM, R4 search at every step, T/H on. Tables from the practice CROMA runs (pin 4 groups, nodal 2 groups + ADF); nodal axial reflectors from PRAGMA.</p>
+    <p class="so"><span><b>Speed</b>nodal 4.1 s vs pin-by-pin 76.4 s (19×); memory 0.23 vs 6.0 GB</span><span><b>Rods</b>critical R4 within 14 % of pin-by-pin</span></p>
+    <p class="ref"><b>Measured</b>SPHINCS 0.9.9, 16 threads, Threadripper PRO 7985WX: 25 steps to 22 GWd/tHM, R4 search at every step, T/H on. Tables from the practice CROMA runs (pin 4 groups, nodal 2 groups + ADF); nodal axial reflectors from PRAGMA.</p>
   </div>
   <aside class="notes">
-    <p>그럴 때는 노달로 바꾸시면 됩니다. 매 단계 제어봉 위치까지 탐색하는 조건에서, 핀 단위로 93.8초 걸리는 주기를 4.9초에 끝냅니다. 19배 빠르고, 메모리는 0.24 GB입니다.</p>
+    <p>그럴 때는 노달로 바꾸시면 됩니다. 매 단계 제어봉 위치까지 탐색하는 조건에서, 핀 단위로 76.4초 걸리는 주기를 4.1초에 끝냅니다. 19배 빠르고, 메모리는 0.23 GB입니다.</p>
     <p>초기 탐색은 노달로, 상세 확인은 핀 단위로 나눠 쓰시면 좋습니다.</p>
     <p>정확도와 성능은 여기까지입니다. 이제 기능성으로 넘어가겠습니다.</p>
   </aside>
