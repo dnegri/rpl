@@ -1,0 +1,2 @@
+# Laptop: compute on the CPU (the kit decks ask for a GPU).
+option: {device: cpu}

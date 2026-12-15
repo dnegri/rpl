@@ -1,0 +1,5 @@
+# yaml-language-server: $schema=https://dnegri.github.io/croma/schema/croma.schema.json
+# Practice A1: one i-SMR assembly (I42, 17x17 with Gd), one state, library ESSM.
+include: [lib_essm.yaml, ../../kit/ismr/model/model.yaml, ../../kit/ismr/state/hfp.yaml, ../../kit/ismr/option/solver.yaml, laptop.yaml]
+core:
+  lp_map: [[I42]]

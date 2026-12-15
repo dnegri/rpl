@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=https://dnegri.github.io/croma/schema/croma.schema.json
+# Lecture-grade table settings: 25 burnup points to 44 GWd/tHM and coarser rays, so one
+# assembly finishes in about 2 minutes on a laptop. The production settings are in
+# kit/ismr/option/xs.yaml (60 points, ray spacing 0.02, 16 azimuthal x 4 polar angles).
+# Keep the small first steps (0.01, 0.04, 0.45): without them the gadolinia burnout is
+# off by thousands of pcm, while 2-4 GWd steps after 8 GWd cost under 130 pcm.
+option:
+  ray: {spacing: 0.05, azimuthal: 8, polar: 3}
+depletion:
+  unit: GWD
+  type: corrector
+  burnup: [0, 0.01, 0.04, 0.45, 0.5, 7*1, 6*2, 4*3, 3*4]   # 0, 0.01, 0.05, 0.5, 1..8, 10..20, 23..32, 36..44
+branch:
+- id: TFUEL_VARIATION
+  burnup: [0, 0.01, 0.04, 0.45, 0.5, 7*1, 6*2, 4*3, 3*4]
+  variations:
+  - type: fuel_temp
+    conditions: [570.0]
+- id: TMOD_VARIATION
+  burnup: [0, 0.01, 0.04, 0.45, 0.5, 7*1, 6*2, 4*3, 3*4]
+  variations:
+  - type: mod_temp
+    conditions: [570.0]
+- id: CR_VARIATION
+  burnup: [0, 0.01, 0.04, 0.45, 0.5, 7*1, 6*2, 4*3, 3*4]
+  variations:
+  - type: material
+    conditions:
+    - [MOD1, AIC]
+    - [MOD2, AIR]
+    - [MOD3, SS304]
+- id: CR_VARIATION_TMOD
+  burnup: [0, 0.01, 0.04, 0.45, 0.5, 7*1, 6*2, 4*3, 3*4]
+  variations:
+  - type: material
+    conditions:
+    - [MOD1, AIC]
+    - [MOD2, AIR]
+    - [MOD3, SS304]
+  - type: mod_temp
+    conditions: [570.0]

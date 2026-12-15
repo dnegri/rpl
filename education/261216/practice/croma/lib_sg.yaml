@@ -1,0 +1,2 @@
+# Library for the practice: Subgroup (decart.lib in practice/lib/; CROMA 0.3.4 reads it directly).
+library: {path: decart.lib}

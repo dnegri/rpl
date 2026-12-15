@@ -1,0 +1,27 @@
+# Nodal variant of xs_pin.yaml: the same ids, the assembly-homogenized 2-group tables
+# (*.hom.hbd, one node per assembly) and the node mesh. Records merge by id.
+include: [xs_pin.yaml]
+xs_set:
+  mesh: NODE
+  num_group: 2
+  fuel_set:
+    - {id: A00, path: ../xs/A00.hom.hbd}
+    - {id: A01, path: ../xs/A01.hom.hbd}
+    - {id: A21, path: ../xs/A21.hom.hbd}
+    - {id: A45, path: ../xs/A45.hom.hbd}
+    - {id: A55, path: ../xs/A55.hom.hbd}
+    - {id: A65, path: ../xs/A65.hom.hbd}
+    - {id: B81, path: ../xs/B81.hom.hbd}
+    - {id: B82, path: ../xs/B82.hom.hbd}
+    - {id: BL1, path: ../xs/BL1.hom.hbd}
+    - {id: BL2, path: ../xs/BL2.hom.hbd}
+    - {id: E18, path: ../xs/E18.hom.hbd}
+    - {id: H42, path: ../xs/H42.hom.hbd}
+    - {id: I42, path: ../xs/I42.hom.hbd}
+    - {id: M18, path: ../xs/M18.hom.hbd}
+  refl_set:
+    - {id: RE, path: ../xs/radial.004.hom.hbd}
+    - {id: RC, path: ../xs/radial.011.hom.hbd}
+    - {id: RX, path: ../xs/radial.012.hom.hbd}
+    - {id: RB, path: ../xs/axial.001.hom.hbd}
+    - {id: RT, path: ../xs/axial.026.hom.hbd}

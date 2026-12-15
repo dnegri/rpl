@@ -1,0 +1,2 @@
+# Cycle 1 core on the node mesh: c01.yaml with the nodal tablesets.
+include: [c01.yaml, xs_node.yaml]

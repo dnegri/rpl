@@ -1,0 +1,38 @@
+# Tablesets built in xs/ (practice B1): pin-wise fuel tables and the reflectors.
+# The ids are the kit's assembly names; the batches below stack each fuel under a blanket.
+xs_set:
+  num_group: 4
+  fuel_set:
+    - {id: A00, path: ../xs/A00.hbd}
+    - {id: A01, path: ../xs/A01.hbd}
+    - {id: A21, path: ../xs/A21.hbd}
+    - {id: A45, path: ../xs/A45.hbd}
+    - {id: A55, path: ../xs/A55.hbd}
+    - {id: A65, path: ../xs/A65.hbd}
+    - {id: B81, path: ../xs/B81.hbd}
+    - {id: B82, path: ../xs/B82.hbd}
+    - {id: BL1, path: ../xs/BL1.hbd}
+    - {id: BL2, path: ../xs/BL2.hbd}
+    - {id: E18, path: ../xs/E18.hbd}
+    - {id: H42, path: ../xs/H42.hbd}
+    - {id: I42, path: ../xs/I42.hbd}
+    - {id: M18, path: ../xs/M18.hbd}
+  refl_set:
+    - {id: RE, path: ../xs/radial.004.hbd}   # radial minicore node 4  (cell R1: edge)
+    - {id: RC, path: ../xs/radial.011.hbd}   # radial minicore node 11 (cell R2: corner)
+    - {id: RX, path: ../xs/radial.012.hbd}   # radial minicore node 12 (cell R3)
+    - {id: RB, path: ../xs/axial.001.hbd}    # axial column, bottom plane
+    - {id: RT, path: ../xs/axial.026.hbd}    # axial column, top plane
+batch:
+  - {id: A00, assembly: SMR, height: [230.0, 10.0], fuel_set: [A00, BL1]}
+  - {id: A01, assembly: SMR, height: [230.0, 10.0], fuel_set: [A01, BL1]}
+  - {id: A21, assembly: SMR, height: [230.0, 10.0], fuel_set: [A21, BL1]}
+  - {id: A45, assembly: SMR, height: [230.0, 10.0], fuel_set: [A45, BL1]}
+  - {id: A55, assembly: SMR, height: [230.0, 10.0], fuel_set: [A55, BL1]}
+  - {id: A65, assembly: SMR, height: [230.0, 10.0], fuel_set: [A65, BL1]}
+  - {id: B81, assembly: SMR, height: [230.0, 10.0], fuel_set: [B81, BL1]}
+  - {id: B82, assembly: SMR, height: [230.0, 10.0], fuel_set: [B82, BL1]}
+  - {id: H42, assembly: SMR, height: [230.0, 10.0], fuel_set: [H42, BL1]}
+  - {id: I42, assembly: SMR, height: [230.0, 10.0], fuel_set: [I42, BL1]}
+  - {id: E18, assembly: SMR, height: [230.0, 10.0], fuel_set: [E18, BL2]}
+  - {id: M18, assembly: SMR, height: [230.0, 10.0], fuel_set: [M18, BL2]}

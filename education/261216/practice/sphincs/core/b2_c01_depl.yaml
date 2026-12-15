@@ -1,0 +1,31 @@
+# Practice B2: cycle 1 depletion at full power. i-SMR is soluble-boron free, so each step
+# finds the critical position of bank R4 (search: ROD). The restart feeds cycle 2.
+include: [c01.yaml]
+solution:
+  solver: 2D1DA
+  log_file: b2_c01_depl.log
+
+---
+
+steady_state:
+  b10_abundance: 19.9
+  search: ROD
+  xenon: EQ
+  samarium: TR
+  relative_power: 1.0
+  feedback_tm: true
+  feedback_dm: true
+  feedback_tf: true
+  boron: 0.1
+  pressure: 155.0
+  rod_id: [R4]
+  rod_pos: [50.0]
+  output: [P2D, P1D, COR, ROD]
+  write_restart: c01.rst
+
+---
+
+depletion:
+  search: ROD
+  unit: MWD
+  time: [50.0, 450.0, 500.0, 1000.0, 1000.0, 1000.0, 1000.0, 1000.0, 1000.0, 1000.0, 1000.0, 1000.0, 1000.0, 1000.0, 1000.0, 1000.0, 1000.0, 1000.0, 1000.0, 1000.0, 1000.0, 1000.0, 1000.0, 1000.0]

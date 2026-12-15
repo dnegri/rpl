@@ -1,0 +1,6 @@
+# yaml-language-server: $schema=https://dnegri.github.io/croma/schema/croma.schema.json
+# Cross-section tables of assembly H42 (lecture grade; kit source: 155A888488_HFP.yaml).
+include: [../../croma/lib_essm.yaml, ../../../kit/ismr/model/model.yaml, ../../../kit/ismr/state/hfp.yaml,
+          ../../../kit/ismr/option/solver.yaml, ../../croma/laptop.yaml, xs_light.yaml]
+core:
+  lp_map: [[H42]]

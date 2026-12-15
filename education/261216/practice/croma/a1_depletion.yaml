@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=https://dnegri.github.io/croma/schema/croma.schema.json
+# Practice A1: the same assembly depleted to 22 GWd/tHM: watch the Gd burn out (k rises, then falls).
+include: [lib_essm.yaml, ../../kit/ismr/model/model.yaml, ../../kit/ismr/state/hfp.yaml, ../../kit/ismr/option/solver.yaml, laptop.yaml]
+core:
+  lp_map: [[I42]]
+depletion:
+  unit: GWD
+  type: corrector
+  burnup: [0, 0.5, 1.5, 4*2, 3*4]      # 0, 0.5, 2, 4, 6, 8, 10, 14, 18, 22 GWd/tHM

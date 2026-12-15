@@ -1,0 +1,43 @@
+# Practice B3: cycle 2. Fresh H42, I42, E18, M18 come in; the rest is cycle-1 fuel moved
+# from where the shuffle map says, after 30 days in the pool. Needs c01.rst from B2.
+include: [ismr-higa.yaml, xs_pin.yaml]
+core:
+  cycle: 2
+  part: 4
+  asbuilt_id: [ISMR, BATCH, "2"]
+  shuffle_file:
+    - {id: "1", file: c01.rst, step: 24, decay_days: 30.0}
+  # each entry: <file> <column> <row> <rotation>, or 0 <fresh batch> 0
+  shuffle_map:
+    - ["1",   F, "8", "0", "0", H42, "0", "0", I42, "0", "0", E18, "0", "1",   H, "8", "2"]
+    - ["0", H42, "0", "1",   J, "5", "2", "0", I42, "0", "0", E18, "0", "1",   J, "6", "2"]
+    - ["0", I42, "0", "0", I42, "0", "0", E18, "0", "1",   G, "9", "2", "1",   H, "7", "2"]
+    - [          "0", E18, "0", "0", E18, "0", "1",   J, "7", "2", "0", M18, "0"]
+    - [          "1",   H, "8", "1", "1",   F, "9", "2", "1",   G, "8", "2"]
+solution:
+  solver: 2D1DA
+  log_file: b3_c02_depl.log
+
+---
+
+steady_state:
+  b10_abundance: 19.9
+  search: ROD
+  xenon: EQ
+  samarium: TR
+  relative_power: 1.0
+  feedback_tm: true
+  feedback_dm: true
+  feedback_tf: true
+  boron: 0.1
+  pressure: 155.0
+  rod_id: [R4]
+  rod_pos: [50.0]
+  output: [P2D, P1D, COR, ROD]
+
+---
+
+depletion:
+  search: ROD
+  unit: MWD
+  time: [50.0, 450.0, 500.0, 1000.0, 1000.0, 1000.0, 1000.0, 1000.0, 1000.0, 1000.0, 1000.0, 1000.0, 1000.0, 1000.0, 1000.0, 1000.0, 1000.0, 1000.0, 1000.0, 1000.0, 1000.0, 1000.0, 1000.0, 1000.0]

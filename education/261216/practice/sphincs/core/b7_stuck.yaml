@@ -1,0 +1,46 @@
+# Practice B7: stuck rod. All banks fully in, then one R4 rod (renamed R41) is pulled out
+# as if stuck: its worth is the reactivity lost from the shutdown margin. A stuck rod
+# breaks the symmetry, so this runs on the full core (part: 1).
+include: [c01.yaml]
+core:
+  part: 1
+rod:
+  control_rod:
+    - {id: R41, absorber: 1, tip: 0, follower: 0, absorber_length: 240.0, tip_length: 0.0,
+       finger_type: 4, overlap: 120.0}
+  id_map:
+    - [            .,   S,   S,   S,   .]
+    - [       S,   S,  R1,   S,  R1,   S,   S]
+    - [  .,   S,  R2,   S,  R3,   S,  R2,   S,   .]
+    - [  S,  R1,   S,  R4,   S,  R4,   S,  R1,   S]
+    - [  S,   S,  R3,   S,   S,   S,  R3,   S,   S]
+    - [  S,  R1,   S,  R4,   S, R41,   S,  R1,   S]
+    - [  .,   S,  R2,   S,  R3,   S,  R2,   S,   .]
+    - [       S,   S,  R1,   S,  R1,   S,   S]
+    - [            .,   S,   S,   S,   .]
+solution:
+  solver: 2D1DA
+  log_file: b7_stuck.log
+
+---
+
+# Hot zero power, no feedback, poisons frozen: the static balance a shutdown margin uses.
+steady_state:
+  b10_abundance: 19.9
+  search: KEFF
+  xenon: FX
+  samarium: FX
+  relative_power: 0.0
+  feedback_tm: false
+  feedback_dm: false
+  feedback_tf: false
+  boron: 0.0
+  pressure: 155.0
+  rod_id: [R1, R2, R3, R4, R41, S]
+  rod_pos: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+  output: [COR, ROD]
+
+---
+
+rod_worth:
+  target: [R41]

@@ -1,0 +1,16 @@
+# Cycle 1 core: the plant model, the pin-wise tablesets and the fresh loading pattern.
+include: [ismr-higa.yaml, xs_pin.yaml]
+core:
+  cycle: 1
+  part: 4
+  asbuilt_id: [ISMR, BATCH, "2"]
+  lp_map:
+    - [          A01, A01, A00, A01, A01]
+    - [     A00, A21, A55, A45, A55, A21, A00]
+    - [A01, A21, A45, B82, A65, B82, A45, A21, A01]
+    - [A01, A55, B82, B81, B81, B81, B82, A55, A01]
+    - [A00, A45, A65, B81, B81, B81, A65, A45, A00]
+    - [A01, A55, B82, B81, B81, B81, B82, A55, A01]
+    - [A01, A21, A45, B82, A65, B82, A45, A21, A01]
+    - [     A00, A21, A55, A45, A55, A21, A00]
+    - [          A01, A01, A00, A01, A01]

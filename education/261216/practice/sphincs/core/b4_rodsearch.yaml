@@ -1,0 +1,44 @@
+# Practice B4: beginning of cycle 1. First all rods out (ARO) to see the excess reactivity,
+# then the critical position of bank R4 at 100 %, 75 % and 50 % power.
+include: [c01.yaml]
+solution:
+  solver: 2D1DA
+  log_file: b4_rodsearch.log
+
+---
+
+steady_state:
+  search: KEFF
+  relative_power: 1.0
+  b10_abundance: 19.9
+  xenon: EQ
+  samarium: TR
+  feedback_tm: true
+  feedback_dm: true
+  feedback_tf: true
+  boron: 0.0
+  pressure: 155.0
+  output: [P2D, COR]
+
+---
+
+steady_state:
+  search: ROD
+  rod_id: [R4]
+  rod_pos: [100.0]
+  relative_power: 1.0
+  output: [P1D, COR, ROD]
+
+---
+
+steady_state:
+  search: ROD
+  relative_power: 0.75
+  output: [COR, ROD]
+
+---
+
+steady_state:
+  search: ROD
+  relative_power: 0.5
+  output: [COR, ROD]
